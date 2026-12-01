@@ -89,3 +89,18 @@ Non fare commit né push senza che l'utente lo chieda.
   definizione o una convenzione (es. "un test ha successo se rileva un
   errore"), si usa quella.
 - I file in `appunti/` sono materiale di lavoro: non vanno nello zip di consegna.
+- **Scrivere con humanizer.** Ogni testo scritto per un deliverable (sezioni
+  `.tex`, paragrafo sull'AI, messaggi di consegna) passa dalla skill
+  `humanizer` (`/humanizer:humanizer`) prima di essere dato per finito. In
+  modalità file si cambia solo la prosa: codici RF/RNF/TC/UC, soglie, numeri,
+  comandi LaTeX e commenti restano identici. Dopo la riscrittura si ricompila e
+  si controlla che nessun fatto sia cambiato. Chi non ha il plugin usa la lista
+  di tratti da evitare in `appunti/contesto_e_skill_gemini.md`.
+- **Un solo LLM per il gruppo.** Da D5 tutti scrivono con lo stesso modello
+  (Gemini). Claude resta revisore terzo: legge, confronta con slide e D1–D3 e
+  scrive il rapporto in `appunti/Dx/revisione.md`, senza modificare i `.tex`.
+- **Tracciare gli errori dell'AI mentre si trovano.** Chi usa un LLM annota in
+  `appunti/Dx/errori_ai.md`: sezione, cosa aveva scritto l'AI, cosa risultava
+  dal controllo (slide o D1–D3), correzione. La sezione "Uso di strumenti di
+  intelligenza artificiale" dell'introduzione riporta solo errori annotati e
+  verificati, come chiede la slide 23 di IS_01.
