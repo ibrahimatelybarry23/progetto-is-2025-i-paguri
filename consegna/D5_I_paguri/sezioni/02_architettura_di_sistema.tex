@@ -1,4 +1,24 @@
-\section{Architettura di sistema}
-% Attività 1 (slide 8): decidere cosa sarà realizzato a livello hardware e cosa a livello software.
-% TODO: dispositivi Android, sensori (GPS, magnetometro, fotocamera, microfono), server,
-%       rete; confini tra hardware e software. Coerenza con D1 e con la Sezione 7 del D4.
+\section{Architettura del Sistema}
+
+\subsection{Architettura di sistema: ripartizione Hardware e Software}
+L'applicazione si basa su un'architettura \textbf{Client--Server} pensata per lavorare senza problemi anche in assenza di rete continua (\texttt{RF-08}, \texttt{RNF-06}), una situazione del tutto normale durante le uscite in montagna. Sul telefono, l'app Android (scritta in Java) gestisce la raccolta dei dati, i controlli sui campi e il salvataggio in locale; il server centrale si occupa invece dell'accesso degli utenti, dell'archivio storico degli anni passati (\texttt{RF-07}), dei permessi di visibilità tra i gruppi (\texttt{RF-03}, \texttt{RF-04}) e della sincronizzazione (\texttt{RF-10}) tramite chiamate HTTPS (\texttt{RNF-12}).
+
+Dal punto di vista \textbf{hardware}, il client sfrutta i sensori e le componenti già presenti sullo smartphone:
+\begin{itemize}
+    \item il modulo GNSS/GPS per registrare le coordinate geografiche dei rilievi (\texttt{RF-16});
+    \item magnetometro, accelerometro e giroscopio per ricavare orientamento e inclinazione sul terreno (\texttt{RF-18}, \texttt{RF-19});
+    \item fotocamera e microfono per allegare foto e note vocali alle schede (\texttt{RF-22}, \texttt{RF-23});
+    \item memoria interna e interfacce di rete (Wi-Fi o dati mobili) per conservare i rilievi sul dispositivo e inviarli non appena torna la copertura.
+\end{itemize}
+Lato server ci si appoggia a un server applicativo con archiviazione persistente, dimensionato per reggere almeno 70 utenti collegati nello stesso momento (\texttt{RNF-04}).
+
+Sul piano \textbf{software}, il carico è distribuito tra dispositivo mobile e servizi remoti. Sul telefono, l'app legge i sensori attraverso le API Android (\texttt{LocationManager} e \texttt{SensorManager}), visualizza le mappe offline di OpenStreetMap tramite \emph{osmdroid} o \emph{MapLibre} (\texttt{RF-14}) e memorizza schede, bozze e file multimediali in un database SQLite gestito con \textbf{Room} (\texttt{RF-09}). Ogni elemento salvato tiene traccia del proprio stato (\emph{Bozza}, \emph{In coda}, \emph{Sincronizzato}), così che un worker in background possa riallinearlo con il server appena la connessione riprende (\texttt{RF-10}, \texttt{RNF-05}). Sul server girano invece i servizi RESTful HTTPS dedicati all'autenticazione istituzionale (\texttt{RF-01}), al controllo degli accessi per ruolo, gruppo e disciplina (\texttt{RF-02}--\texttt{RF-04}), all'archivio pluriennale (\texttt{RF-07}) e all'inoltro delle segnalazioni SOS (\texttt{RF-28}).
+
+\paragraph{Requisiti minimi e scelte tecnologiche.}
+Come già stabilito nel D1 e nel D4, l'app richiede uno smartphone con almeno \textbf{Android 8.0 (API 26)} (\texttt{RNF-13}), equipaggiato con GPS, fotocamera, microfono e sensori inerziali/magnetici. Le scelte tecniche principali sono:
+\begin{itemize}
+    \item \textbf{Ambiente client:} sviluppo in Java su Android Studio (\texttt{RNF-14}), così da accedere direttamente a \texttt{SensorManager}, GPS e fotocamera senza strati intermedi.
+    \item \textbf{Database locale:} SQLite con Android Jetpack \textbf{Room}, utile sia per non perdere dati in caso di spegnimento improvviso sul campo (\texttt{RNF-07}), sia per consultare le specie in locale senza rete (\texttt{RNF-03}).
+    \item \textbf{Mappe offline:} libreria basata su OpenStreetMap (\emph{osmdroid} o \emph{MapLibre}), con pacchetti cartografici scaricati prima dell'uscita (\texttt{RF-14}).
+    \item \textbf{Comunicazione Client--Server:} scambio dati in JSON su HTTPS (\texttt{RNF-12}), con sincronizzazione automatica al ritorno della rete (\texttt{RF-10}, \texttt{RNF-05}).
+\end{itemize}
