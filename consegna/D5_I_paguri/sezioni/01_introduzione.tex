@@ -1,7 +1,27 @@
 \section{Introduzione}
-% DA VERIFICARE: l'elenco ufficiale delle sezioni del D5 non è nelle slide a disposizione.
-% Le sezioni 2-7 seguono le cinque attività di progettazione (slide 8 e 56 di 2026_IS_09)
-% più gli attributi di qualità (slide 45-55). Confermare con il docente o con il gruppo.
-% TODO: scopo del documento, riferimenti (D1, D2, D3, D4, slide), definizioni
-%       (sottosistema, modulo, coesione, accoppiamento: slide 14, 45-55),
-%       uso di strumenti di intelligenza artificiale (IS_01, slide 23).
+
+\subsection{Scopo del documento}
+Questo documento rappresenta il deliverable D5 (\emph{Documento di Progettazione}) del progetto di Ingegneria del Software 2026/2027, realizzato dal gruppo \emph{I paguri}. Al suo interno sono raccolte le scelte architetturali, la suddivisione in sottosistemi, le strutture dati, i diagrammi UML e le schermate dell'applicazione Android pensata per supportare il Laboratorio in Campo degli studenti del secondo anno di Scienze Ambientali.
+
+Il lavoro traduce in soluzioni concrete le specifiche del Documento dei Requisiti (D3): copre i 27 requisiti funzionali a priorità Alta e Media (da \texttt{RF-01} a \texttt{RF-32}, lasciando fuori i cinque a priorità Bassa \texttt{RF-17}, \texttt{RF-20}, \texttt{RF-24}, \texttt{RF-27} e \texttt{RF-31} come possibili sviluppi futuri) e tutti i 19 requisiti non funzionali (\texttt{RNF-01}--\texttt{RNF-19}). Oltre a guidare il team durante lo sviluppo (deliverable D6 e D7), il documento permette al docente di esaminare e valutare l'impostazione tecnica adottata.
+
+\subsection{Riferimenti}
+\begin{itemize}
+    \item \textbf{D0 -- Definizione dei gruppi di lavoro:} composizione del gruppo \emph{I paguri} e profili dei singoli componenti.
+    \item \textbf{D1 -- Studio di fattibilità:} analisi del contesto, confronto con gli stakeholder, esame delle app già esistenti e prima individuazione degli strumenti.
+    \item \textbf{D2 -- Piano di Progetto:} organizzazione paritetica del team, pianificazione delle attività, gestione dei rischi e strumenti di lavoro (Git/GitHub, LaTeX).
+    \item \textbf{D3 -- Documento dei Requisiti:} specifica dei casi d'uso (\texttt{UC01}--\texttt{UC15}), dei requisiti funzionali (\texttt{RF-01}--\texttt{RF-32}) e di quelli non funzionali (\texttt{RNF-01}--\texttt{RNF-19}).
+    \item \textbf{D4 -- Piano di Testing:} strategia di verifica, criteri di copertura e tracciamento dei casi di test (\texttt{TC-01}--\texttt{TC-76}).
+    \item \textbf{Materiale didattico del corso:} slide delle lezioni sulla progettazione architetturale (\texttt{2026\_IS\_09}) e sulla modellazione UML (\texttt{2026\_IS\_10}, \texttt{2026\_IS\_11}).
+\end{itemize}
+
+\subsection{Struttura del documento}
+Seguendo le indicazioni del corso, il deliverable è organizzato in sei capitoli:
+\begin{itemize}
+    \item \textbf{Capitolo 1 -- Introduzione:} chiarisce lo scopo del documento, i riferimenti utilizzati e l'organizzazione dei contenuti.
+    \item \textbf{Capitolo 2 -- Architettura del Sistema:} spiega come il sistema si divide tra hardware e software, motiva le scelte tecnologiche e scompone l'app nei suoi sottosistemi principali.
+    \item \textbf{Capitolo 3 -- Modello dei Dati e del Controllo:} entra nel dettaglio delle strutture dati locali e remote, dello schema relazionale e della gestione di sincronizzazione e versionamento.
+    \item \textbf{Capitolo 4 -- Modelli UML:} raccoglie i diagrammi strutturali e comportamentali, soffermandosi sui diagrammi di sequenza dei flussi principali.
+    \item \textbf{Capitolo 5 -- Progettazione dell'Interfaccia Utente:} mostra i wireframe e i percorsi di navigazione dedicati a Studente e Docente.
+    \item \textbf{Capitolo 6 -- Glossario:} elenca e definisce i termini tecnici e di dominio usati lungo il testo.
+\end{itemize}
