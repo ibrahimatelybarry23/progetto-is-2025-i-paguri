@@ -1,0 +1,69 @@
+\section{Schedule del testing: tempo e risorse allocate}
+
+Seguendo il modello ibrido descritto nel D2 (Sezione~2), i test si svolgono parallelamente allo sviluppo del codice, in tre fasi legate alle scadenze del corso.
+
+\subsection{Fasi di lavoro e calendario}
+
+\begin{itemize}
+    \item \textbf{Fase 1, preparazione e stesura dei test (25/11/2026 -- 07/12/2026):} mentre si completa la progettazione (D5), si configura l'ambiente su Android Studio (JUnit, JaCoCo e i simulatori per GPS e fotocamera) e si scrivono i casi di test funzionali a partire dai requisiti del D3.
+    \item \textbf{Fase 2, test di unità e integrazione continua (08/12/2026 -- 23/12/2026):} man mano che si scrivono le classi dell'app, si creano ed eseguono i relativi test di unità. Si verifica anche il funzionamento congiunto di database locale, sensori e fotocamera. Questa fase si chiude con la versione 1.0 del codice (D6, 23/12/2026), puntando alla soglia dell'80\% di copertura delle decisioni.
+    \item \textbf{Fase 3, test di sistema, prove sul campo e collaudo (24/12/2026 -- 20/01/2027):} si prova l'applicazione completa su telefoni reali, simulando l'uso all'aperto in modalità aereo; si verifica la tenuta del server con JMeter; si completano i test di accettazione basati sui casi d'uso del D3 e si riesegue l'intera serie di test prima della versione 1.1 (D7, 20/01/2027) e della demo finale.
+\end{itemize}
+
+\subsection{Pianificazione delle attività}
+
+La tabella riassume le attività di test previste, la loro collocazione temporale e le scadenze associate.
+
+\begin{longtblr}[
+  label=none,
+  entry=none
+]{
+  width=\linewidth,
+  rowhead=1,
+  colspec={X[0.8,c] X[2.4,l] X[1.2,c] X[1,c]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+ID & Attività & Periodo & Consegna \\
+T1 & Configurazione strumenti di test (JUnit, JaCoCo, mock) & 25/11 -- 30/11/2026 & D4 \\
+T2 & Scrittura dei dati di test e del registro a partire dai TC-01 -- TC-76 del D4 & 01/12 -- 07/12/2026 & D5 \\
+T3 & Test di unità su logica, controlli (RF-11) e DB Room & 08/12 -- 15/12/2026 & D6 \\
+T4 & Test di integrazione (sensori, fotocamera, salvataggi) & 16/12 -- 22/12/2026 & D6 \\
+T5 & Verifica della copertura con JaCoCo e collaudo release v1.0 & 23/12/2026 & \textbf{D6 (23/12)} \\
+T6 & Test non funzionali (tempi di risposta, schermo al sole, permessi) & 27/12 -- 05/01/2027 & D7 \\
+T7 & Prove di sistema all'aperto (raccolta offline e sincronizzazione) & 06/01 -- 14/01/2027 & D7 \\
+T8 & Test di regressione finale, verifica correzioni e prova demo & 15/01 -- 20/01/2027 & \textbf{D7 (20/01)} \\
+\end{longtblr}
+
+\subsection{Distribuzione del lavoro nel gruppo}
+
+Per evitare che chi scrive il codice sia influenzato nel testarlo, si adottano verifiche incrociate: ogni membro del team partecipa al collaudo di componenti scritti da altri. L'impegno complessivo previsto per il testing è di circa \textbf{45 ore}, suddivise tra i componenti del gruppo:
+
+\begin{longtblr}[
+  label=none,
+  entry=none
+]{
+  width=\linewidth,
+  rowhead=1,
+  colspec={X[1.5,l] X[1.5,l] X[2.5,l] X[0.6,c]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+Membro & Ruolo nel test & Compiti principali & Ore \\
+Taj Uddin & Responsabile QA & Gestione della suite di test, controllo copertura JaCoCo e tracciamento bug. & 11 h \\
+Claudia Cogoni & Test logica e dati & Test di unità su Room, sincronizzazione (RF-10) e validazione input (RF-11). & 9 h \\
+Damiano Scarpa & Test interfaccia & Prove sui form di inserimento (RF-06), usabilità e visibilità all'aperto. & 8 h \\
+Nicola Sossai & Test hardware & Integrazione con GPS (RF-16), bussola/clinometro (RF-18, RF-19) e fotocamera (RF-23). & 9 h \\
+Ibrahima Tely Barry & Test di accettazione & Verifica scenari d'uso (RF-01--RF-04), prova SOS (RF-28), test con Postman/JMeter e demo. & 8 h \\
+\textbf{Totale} & & & \textbf{45 h} \\
+\end{longtblr}
+
+\subsection{Criteri di uscita e sospensione}
+Una fase di test si considera superata quando valgono le condizioni seguenti:
+\begin{itemize}
+    \item \textbf{Criteri di uscita per la v1.0 (D6):} tutti i test P1 devono passare con successo, la copertura delle decisioni deve essere almeno dell'80\% e non devono esserci bug bloccanti aperti.
+    \item \textbf{Criteri di uscita per la v1.1 (D7 / Demo):} tutti i test di regressione (P1 e P2) devono risultare superati (esito negativo), la prova completa sul campo (raccolta dati offline e successivo invio) deve andare a buon fine e la demo deve essere collaudata.
+    \item \textbf{Criteri di sospensione:} se una build va in crash subito all'avvio o corrompe il database locale, i test vengono sospesi finché lo sviluppatore non corregge il problema.
+\end{itemize}
