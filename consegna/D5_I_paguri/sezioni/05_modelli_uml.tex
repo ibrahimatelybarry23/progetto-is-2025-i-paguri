@@ -1,5 +1,92 @@
 \section{Modelli UML dei sottosistemi}
+\usepackage{graphicx} % Assicurati che sia nel preambolo
 % Attività 4 (slide 8): modelli UML per la progettazione dei singoli sottosistemi.
 % Le slide 56 indicano questa attività come "Next": i diagrammi da usare vanno
 % confermati con le slide successive. Riferimento: i casi d'uso UC01-UC15 del D3.
 % TODO: diagramma delle classi, diagrammi di sequenza e di stato per i sottosistemi principali.
+Disclaimer: i seguenti schemi ULM sono stati realizzati con riferimento alla sezione 2.2 del documento D3.
+
+dato che la struttura di scambio dati è un modello a (*Repository*, *Distribuito* o a *Macchina Astratta*) .
+Inoltre il sistema è (centralizzato o basato sugli eventi).
+% 4 diagrammi:
+
+%% diagramma di sequenza (fondamentale!!) descrivono la logica di uno scenario corrispondente a un caso d'uso, mostrando gli oggetti coinvolti e la sequenza temporale dei messaggi (sincroni, asincroni, condizionali, iterazioni) che si scambiano
+
+la prima cosa da fare è individuare il comportamento descritto dal caso d'uso (use case). Per ogni caso d'uso, si indentifica l'attore, gli oggetti coinvolti, i messaggi/metodi e l'ordine temporale.
+Sezione Utenti:
+
+UC01 – Autenticarsi
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{% <-- Adatta alla larghezza della pagina
+    \begin{tikzpicture}[node distance=2.2cm, auto, >=Stealth]
+      % 1. Componenti
+      \node (user) {\textbf{:Utente}};
+      \node (ui) [right=of user] {\textbf{:SchermataLogin}};
+      \node (auth) [right=of ui] {\textbf{:GestoreAuth}};
+      \node (storage) [right=of auth] {\textbf{:MemoriaLocale}};
+
+      % 2. Linee della vita
+      \draw[dashed] (user) -- ++(0,-4.5);
+      \draw[dashed] (ui) -- ++(0,-4.5);
+      \draw[dashed] (auth) -- ++(0,-4.5);
+      \draw[dashed] (storage) -- ++(0,-4.5);
+
+      % 3. Messaggi
+      \draw[->] ([yshift=-1.0cm]user.south) -- node[above, font=\small] {faiLogin(email, pw)} ([yshift=-1.0cm]ui.south);
+      \draw[->] ([yshift=-2.0cm]ui.south) -- node[above, font=\small] {verificaCredenziali(email, pw)} ([yshift=-2.0cm]auth.south);
+      \draw[->] ([yshift=-3.0cm]auth.south) -- node[above, font=\small] {salvaSessione(token)} ([yshift=-3.0cm]storage.south);
+      \draw[->, dashed] ([yshift=-4.0cm]auth.south) -- node[above, font=\small] {esitoLogin(successo)} ([yshift=-4.0cm]ui.south);
+    \end{tikzpicture}%
+  }
+  \caption{Diagramma di Sequenza - RF-01 Autenticazione}
+\end{figure}
+
+UC02 – Gestire i gruppi
+
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small, >=Stealth]
+    % Linee della vita (Attori e nodi)
+    \node (docente) [draw, rectangle, fill=gray!15, minimum width=2.4cm, minimum height=0.7cm] {Docente};
+    \node (app) [draw, rectangle, fill=gray!15, right=2.2cm of docente, minimum width=2.4cm, minimum height=0.7cm] {App UI};
+    \node (server) [draw, rectangle, fill=gray!15, right=2.2cm of app, minimum width=2.4cm, minimum height=0.7cm] {Server};
+
+    % Asse temporale (Linee tratteggiate verticali)
+    \draw [dashed, gray] (docente.south) -- ++(0,-6.5);
+    \draw [dashed, gray] (app.south) -- ++(0,-6.5);
+    \draw [dashed, gray] (server.south) -- ++(0,-6.5);
+
+    % Messaggi di invio iniziali
+    \draw [->, thick] ($(docente.south)+(0,-0.7)$) -- node[above, font=\footnotesize] {1: creaGruppo(nome, disciplina, studenti)} ($(app.south)+(0,-0.7)$);
+    \draw [->, thick] ($(app.south)+(0,-1.5)$) -- node[above, font=\footnotesize] {2: salvaGruppo(datiGruppo)} ($(server.south)+(0,-1.5)$);
+
+    % Blocco Frammento Combinato (ALT)
+    \draw[thick] ($(docente.south)+(-0.5,-2.1)$) rectangle ($(server.south)+(0.5,-6.0)$);
+    \node[anchor=north west, font=\bfseries\tiny, fill=gray!30, draw] at ($(docente.south)+(-0.5,-2.1)$) {alt};
+
+    % Ramo 1: Connessione OK
+    \node[anchor=north west, font=\itshape\tiny] at ($(docente.south)+(-0.4,-2.5)$) {[Connessione disponibile]};
+    \draw [<-, thick, dashed] ($(app.south)+(0,-3.2)$) -- node[above, font=\footnotesize] {3a: confermaSalvataggio (200 OK)} ($(server.south)+(0,-3.2)$);
+    \draw [<-, thick, dashed] ($(docente.south)+(0,-3.9)$) -- node[above, font=\footnotesize] {4a: mostraGruppoCreato()} ($(app.south)+(0,-3.9)$);
+
+    % Separatore tratteggiato nel blocco ALT
+    \draw[dashed, thick] ($(docente.south)+(-0.5,-4.4)$) -- ($(server.south)+(0.5,-4.4)$);
+
+    % Ramo 2: No Connessione
+    \node[anchor=north west, font=\itshape\tiny] at ($(docente.south)+(-0.4,-4.6)$) {[Connessione assente]};
+    \draw [<-, thick, dashed] ($(docente.south)+(0,-5.4)$) -- node[above, font=\footnotesize] {3b: mostraAvviso("Salvato solo in locale")} ($(app.south)+(0,-5.4)$);
+
+\end{tikzpicture}
+\end{center}
+
+
+UC03 – Organizzare un’uscita
+
+
+%% Diagramma delle Classi: modella la struttura statica del sistema, definendo classi, attributi, metodi e relazioni (associazioni con molteplicità, aggregazioni, composizioni ed ereditarietà)
+
+%% Diagrammi di Stato (Statechart): rappresentano il ciclo di vita degli oggetti di una classe attraverso stati, eventi e transizioni (incluse eventuali azioni entry/exit)
+
+%% Vista fisica: Component Diagram (organizzazione fisica e dipendenze tra componenti software/package) e Deployment / Distribution Diagram (allocazione di hardware e software sui nodi a run-time, come dispositivo client, server applicativo e database)
