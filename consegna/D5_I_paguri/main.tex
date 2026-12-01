@@ -1,0 +1,21 @@
+% !TEX program = xelatex
+% Compilare con XeLaTeX (o LuaLaTeX):  latexmk
+\documentclass[a4paper,11pt]{article}
+\input{preambolo}
+
+\begin{document}
+
+\input{frontespizio}   % copertina
+\input{informazioni}   % tabella "Document Informations"
+\input{storico}        % tabella "Document History"
+\input{indice}         % indice
+
+\input{sezioni/01_introduzione}
+\input{sezioni/02_architettura_di_sistema}
+\input{sezioni/03_architettura_software}
+\input{sezioni/04_strutture_dati}
+\input{sezioni/05_modelli_uml}
+\input{sezioni/06_interfaccia_utente}
+\input{sezioni/07_qualita_della_progettazione}
+
+\end{document}
