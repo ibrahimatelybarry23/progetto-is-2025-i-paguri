@@ -1,37 +1,65 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+
+% Grafici TikZ
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+
+% Macro per i diagrammi di sequenza (definite una sola volta)
+\providecommand{\ucmsg}[4]{\draw[-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+\providecommand{\ucret}[4]{\draw[dashed,-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+
+\title{Sarmate.net}
+\author{}
+\date{}
+
+\begin{document}
+
 \section{Modelli UML dei sottosistemi}
-\usepackage{graphicx} % Assicurati che sia nel preambolo
 % Attività 4 (slide 8): modelli UML per la progettazione dei singoli sottosistemi.
 % Le slide 56 indicano questa attività come "Next": i diagrammi da usare vanno
 % confermati con le slide successive. Riferimento: i casi d'uso UC01-UC15 del D3.
 % TODO: diagramma delle classi, diagrammi di sequenza e di stato per i sottosistemi principali.
-Disclaimer: i seguenti schemi ULM sono stati realizzati con riferimento alla sezione 2.2 del documento D3.
+\subsection{Diagrammi di Sequenza}
+I diagrammi UML riportati di seguito sono stati realizzati con riferimento alla sezione 2.2 del documento D3.
 
-dato che la struttura di scambio dati è un modello a (*Repository*, *Distribuito* o a *Macchina Astratta*) .
-Inoltre il sistema è (centralizzato o basato sugli eventi).
+Dato che la struttura di scambio dati è un modello a \emph{Repository} e che il sistema è centralizzato, i diagrammi di sequenza mostrano l'interazione tra gli attori, l'applicazione client e il server centrale.
 % 4 diagrammi:
 
 %% diagramma di sequenza (fondamentale!!) descrivono la logica di uno scenario corrispondente a un caso d'uso, mostrando gli oggetti coinvolti e la sequenza temporale dei messaggi (sincroni, asincroni, condizionali, iterazioni) che si scambiano
 
-la prima cosa da fare è individuare il comportamento descritto dal caso d'uso (use case). Per ogni caso d'uso, si indentifica l'attore, gli oggetti coinvolti, i messaggi/metodi e l'ordine temporale.
+La prima cosa da fare è individuare il comportamento descritto dal caso d'uso (use case). Per ogni caso d'uso, si indentifica l'attore, gli oggetti coinvolti, i messaggi/metodi e l'ordine temporale.
 Sezione Utenti:
 
-UC01 – Autenticarsi
+\medskip
+\noindent\textbf{UC01 – Autenticarsi}\par\nopagebreak\smallskip
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \resizebox{\textwidth}{!}{% <-- Adatta alla larghezza della pagina
-    \begin{tikzpicture}[node distance=2.2cm, auto, >=Stealth]
-      % 1. Componenti
-      \node (user) {\textbf{:Utente}};
-      \node (ui) [right=of user] {\textbf{:SchermataLogin}};
-      \node (auth) [right=of ui] {\textbf{:GestoreAuth}};
-      \node (storage) [right=of auth] {\textbf{:MemoriaLocale}};
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+      node distance=2.2cm,
+      auto,
+      >=Stealth,
+      box/.style={draw, rounded corners=2pt, minimum width=2.8cm, minimum height=0.8cm, font=\bfseries}
+    ]
+      % 1. Componenti con riquadri coerenti agli altri diagrammi
+      \node (user) [box, fill=blue!8] {:Utente};
+      \node (ui) [box, fill=green!10, right=of user] {:SchermataLogin};
+      \node (auth) [box, fill=green!10, right=of ui] {:GestoreAuth};
+      \node (storage) [box, fill=orange!12, right=of auth] {:MemoriaLocale};
 
-      % 2. Linee della vita
-      \draw[dashed] (user) -- ++(0,-4.5);
-      \draw[dashed] (ui) -- ++(0,-4.5);
-      \draw[dashed] (auth) -- ++(0,-4.5);
-      \draw[dashed] (storage) -- ++(0,-4.5);
+      % 2. Linee della vita (partono da .south per non attraversare i riquadri)
+      \draw[dashed, gray] (user.south) -- ++(0,-4.5);
+      \draw[dashed, gray] (ui.south) -- ++(0,-4.5);
+      \draw[dashed, gray] (auth.south) -- ++(0,-4.5);
+      \draw[dashed, gray] (storage.south) -- ++(0,-4.5);
 
       % 3. Messaggi
       \draw[->] ([yshift=-1.0cm]user.south) -- node[above, font=\small] {faiLogin(email, pw)} ([yshift=-1.0cm]ui.south);
@@ -40,53 +68,1337 @@ UC01 – Autenticarsi
       \draw[->, dashed] ([yshift=-4.0cm]auth.south) -- node[above, font=\small] {esitoLogin(successo)} ([yshift=-4.0cm]ui.south);
     \end{tikzpicture}%
   }
-  \caption{Diagramma di Sequenza - RF-01 Autenticazione}
 \end{figure}
 
-UC02 – Gestire i gruppi
-
-
+\medskip
+\noindent\textbf{UC02 – Gestire i gruppi}\par\nopagebreak\smallskip
 \begin{center}
-\begin{tikzpicture}[font=\sffamily\small, >=Stealth]
-    % Linee della vita (Attori e nodi)
-    \node (docente) [draw, rectangle, fill=gray!15, minimum width=2.4cm, minimum height=0.7cm] {Docente};
-    \node (app) [draw, rectangle, fill=gray!15, right=2.2cm of docente, minimum width=2.4cm, minimum height=0.7cm] {App UI};
-    \node (server) [draw, rectangle, fill=gray!15, right=2.2cm of app, minimum width=2.4cm, minimum height=0.7cm] {Server};
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+    % Linee della vita (Attori e nodi) - colori uniformati agli altri schemi
+    \node (docente) [draw, rounded corners=2pt, fill=blue!8, minimum width=2.4cm, minimum height=0.8cm] {\textbf{:Docente}};
+    \node (app) [draw, rounded corners=2pt, fill=green!10, right=4.8cm of docente, minimum width=2.4cm, minimum height=0.8cm] {\textbf{:AppUI}};
+    \node (server) [draw, rounded corners=2pt, fill=orange!12, right=4.8cm of app, minimum width=2.4cm, minimum height=0.8cm] {\textbf{:Server}};
 
     % Asse temporale (Linee tratteggiate verticali)
-    \draw [dashed, gray] (docente.south) -- ++(0,-6.5);
-    \draw [dashed, gray] (app.south) -- ++(0,-6.5);
-    \draw [dashed, gray] (server.south) -- ++(0,-6.5);
+    \draw [dashed, gray] (docente.south) -- ++(0,-7.0);
+    \draw [dashed, gray] (app.south) -- ++(0,-7.0);
+    \draw [dashed, gray] (server.south) -- ++(0,-7.0);
 
     % Messaggi di invio iniziali
-    \draw [->, thick] ($(docente.south)+(0,-0.7)$) -- node[above, font=\footnotesize] {1: creaGruppo(nome, disciplina, studenti)} ($(app.south)+(0,-0.7)$);
-    \draw [->, thick] ($(app.south)+(0,-1.5)$) -- node[above, font=\footnotesize] {2: salvaGruppo(datiGruppo)} ($(server.south)+(0,-1.5)$);
+    \draw [->, thick] ($(docente.south)+(0,-0.8)$) -- node[above, font=\footnotesize] {1: creaGruppo(nome, disciplina, studenti)} ($(app.south)+(0,-0.8)$);
+    \draw [->, thick] ($(app.south)+(0,-1.6)$) -- node[above, font=\footnotesize] {2: salvaGruppo(datiGruppo)} ($(server.south)+(0,-1.6)$);
 
     % Blocco Frammento Combinato (ALT)
-    \draw[thick] ($(docente.south)+(-0.5,-2.1)$) rectangle ($(server.south)+(0.5,-6.0)$);
-    \node[anchor=north west, font=\bfseries\tiny, fill=gray!30, draw] at ($(docente.south)+(-0.5,-2.1)$) {alt};
+    \draw[thick] ($(docente.south)+(-1.0,-2.1)$) rectangle ($(server.south)+(1.0,-6.5)$);
+    \node[anchor=north west, font=\bfseries\tiny, fill=gray!30, draw] at ($(docente.south)+(-1.0,-2.1)$) {alt};
 
     % Ramo 1: Connessione OK
-    \node[anchor=north west, font=\itshape\tiny] at ($(docente.south)+(-0.4,-2.5)$) {[Connessione disponibile]};
-    \draw [<-, thick, dashed] ($(app.south)+(0,-3.2)$) -- node[above, font=\footnotesize] {3a: confermaSalvataggio (200 OK)} ($(server.south)+(0,-3.2)$);
-    \draw [<-, thick, dashed] ($(docente.south)+(0,-3.9)$) -- node[above, font=\footnotesize] {4a: mostraGruppoCreato()} ($(app.south)+(0,-3.9)$);
+    \node[anchor=north west, font=\tiny] at ($(docente.south)+(0.15,-2.55)$) {[Connessione disponibile]};
+    \draw [<-, thick, dashed] ($(app.south)+(0,-3.4)$) -- node[above, font=\footnotesize] {3a: confermaSalvataggio(200 OK)} ($(server.south)+(0,-3.4)$);
+    \draw [<-, thick, dashed] ($(docente.south)+(0,-4.2)$) -- node[above, font=\footnotesize] {4a: mostraGruppoCreato()} ($(app.south)+(0,-4.2)$);
 
     % Separatore tratteggiato nel blocco ALT
-    \draw[dashed, thick] ($(docente.south)+(-0.5,-4.4)$) -- ($(server.south)+(0.5,-4.4)$);
+    \draw[dashed, thick] ($(docente.south)+(-1.0,-4.7)$) -- ($(server.south)+(1.0,-4.7)$);
 
     % Ramo 2: No Connessione
-    \node[anchor=north west, font=\itshape\tiny] at ($(docente.south)+(-0.4,-4.6)$) {[Connessione assente]};
-    \draw [<-, thick, dashed] ($(docente.south)+(0,-5.4)$) -- node[above, font=\footnotesize] {3b: mostraAvviso("Salvato solo in locale")} ($(app.south)+(0,-5.4)$);
+    \node[anchor=north west, font=\tiny] at ($(docente.south)+(0.15,-4.85)$) {[Connessione assente]};
+    \draw [<-, thick, dashed] ($(docente.south)+(0,-5.8)$) -- node[above, font=\footnotesize] {3b: mostraAvviso(``Salvato solo in locale'')} ($(app.south)+(0,-5.8)$);
 
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \end{center}
 
+\medskip
+\noindent\textbf{UC03 – Organizzare un’uscita}\par\nopagebreak\smallskip
 
-UC03 – Organizzare un’uscita
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xD{2}
+      \def\xC{10.5}
+      \def\xS{19}
+      \def\ybot{-17.4}
 
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xD,0) {\textbf{:Docente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.2cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Server}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xD,-0.4) -- (\xD,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+
+      % ===== FASE 1: AVVIO (alt) =====
+      \draw[thick] (0.3,-1.0) rectangle (20.7,-4.9);
+      \draw[thick,fill=gray!30] (0.3,-1.0) rectangle (1.5,-1.5);
+      \node[font=\scriptsize\bfseries] at (0.9,-1.25) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-1.25) {[1a. Modifica uscita gi\`a pubblicata, prosegue dal passo 4]};
+      \ucmsg{-2.0}{\xD}{\xC}{1a. selezionaUscitaPubblicata(idUscita)}
+      \draw[dashed,thick] (0.3,-2.5) -- (20.7,-2.5);
+      \node[font=\scriptsize,anchor=west] at (0.4,-2.75) {[Creazione nuova uscita (scenario principale)]};
+      \ucmsg{-3.25}{\xD}{\xC}{1. selezionaNuovaUscita()}
+      \ucret{-3.9}{\xC}{\xD}{2. richiediDataEArea()}
+      \ucmsg{-4.55}{\xD}{\xC}{3. inserisciDataEArea(data, area)}
+
+      % ===== FASE 2: CONFIGURAZIONE =====
+      \node[draw,fill=gray!15,font=\scriptsize\bfseries,inner sep=2pt] at (\xC,-5.4) {Configurazione uscita su mappa};
+      \ucret{-6.1}{\xC}{\xD}{4. mostraMappa(area)}
+      \ucmsg{-7.0}{\xD}{\xC}{5. tracciaItinerarioEStop(itinerario, stop)}
+      \ucmsg{-7.9}{\xD}{\xC}{6. assegnaStopAGruppi(stop, idGruppi)}
+      \ucmsg{-8.8}{\xD}{\xC}{7. impostaRegoleGPS(mappaAttiva, limitazioniGPS)}
+
+      % ===== FASE 3: PUBBLICAZIONE =====
+      \node[draw,fill=gray!15,font=\scriptsize\bfseries,inner sep=2pt] at (\xC,-9.6) {Pubblicazione};
+      \ucmsg{-10.3}{\xD}{\xC}{8. pubblicaUscita()}
+
+      % alt connessione disponibile / non disponibile
+      \draw[thick] (0.3,-11.0) rectangle (20.7,-17.0);
+      \draw[thick,fill=gray!30] (0.3,-11.0) rectangle (1.5,-11.5);
+      \node[font=\scriptsize\bfseries] at (0.9,-11.25) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-11.25) {[Connessione disponibile]};
+      \ucmsg{-12.1}{\xC}{\xS}{9. salvaUscita(datiUscita)}
+      % messaggio a se stesso sul server
+      \draw[-{Stealth[length=2mm]}] (\xS,-12.6) -- ++(-1.3,0) -- ++(0,-0.4) -- ++(1.3,0);
+      \node[font=\scriptsize,anchor=east] at (\xS-1.4,-12.8) {rendiDisponibileAiGruppi(idUscita)};
+      \ucret{-13.5}{\xS}{\xC}{confermaSalvataggio()}
+      \ucret{-14.1}{\xC}{\xD}{mostraEsito(``Uscita pubblicata'')}
+      \draw[dashed,thick] (0.3,-14.6) -- (20.7,-14.6);
+      \node[font=\scriptsize,anchor=west] at (0.4,-14.85) {[8a. Connessione non disponibile]};
+      % messaggio a se stessa sull'app
+      \draw[-{Stealth[length=2mm]}] (\xC,-15.4) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-15.6) {conservaSulDispositivo(datiUscita)};
+      \ucret{-16.4}{\xC}{\xD}{mostraAvviso(``Uscita non pubblicata: connessione assente'')}
+    \end{tikzpicture}%
+  }
+\end{figure}
+
+
+\medskip
+\noindent\textbf{UC04 – Caricare liste tassonomiche e materiali}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xD{2}
+      \def\xC{10.5}
+      \def\xS{19}
+      \def\ybot{-13}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xD,0) {\textbf{:Docente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.2cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Server}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xD,-0.4) -- (\xD,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+
+      % ===== FASE 1: APERTURA SEZIONE MATERIALI =====
+      \ucmsg{-1.8}{\xD}{\xC}{1. apriSezioneMateriali(idUscita)}
+      \ucmsg{-2.5}{\xC}{\xS}{richiediMaterialiEsistenti(idUscita)}
+      \ucret{-3.2}{\xS}{\xC}{restituisciMateriali(liste, dispense)}
+      \ucret{-3.9}{\xC}{\xD}{2. mostraListeEMateriali()}
+
+      % ===== FASE 2: CARICAMENTO E VERIFICA FORMATO =====
+      \ucmsg{-4.8}{\xD}{\xC}{3. caricaFile(file)}
+      % messaggio a se stessa
+      \draw[-{Stealth[length=2mm]}] (\xC,-5.5) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-5.7) {4. verificaFormato(file)};
+
+      % ===== alt: formato non valido / valido =====
+      \draw[thick] (0.3,-6.4) rectangle (20.7,-12.7);
+      \draw[thick,fill=gray!30] (0.3,-6.4) rectangle (1.5,-6.9);
+      \node[font=\scriptsize\bfseries] at (0.9,-6.65) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-6.65) {[4a. Formato del file non valido]};
+      \ucret{-7.5}{\xC}{\xD}{4a. mostraErrore(``Formato non valido'')}
+      \draw[-{Stealth[length=2mm]}] (\xC,-8.1) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-8.3) {scartaFile(file) [file non importato]};
+      \draw[dashed,thick] (0.3,-9.1) -- (20.7,-9.1);
+      \node[font=\scriptsize,anchor=west] at (0.4,-9.35) {[Formato valido]};
+
+      % ===== FASE 3: SELEZIONE E SALVATAGGIO =====
+      \ucmsg{-10.0}{\xD}{\xC}{5. selezionaListeEVariabili(liste, variabiliChimiche)}
+      \ucmsg{-10.8}{\xC}{\xS}{6. salvaMaterialiUscita(idUscita, file, liste, variabili)}
+      \ucret{-11.5}{\xS}{\xC}{confermaSalvataggio()}
+      \ucret{-12.2}{\xC}{\xD}{mostraEsito(``Materiali associati all'uscita'')}
+    \end{tikzpicture}%
+  }
+\end{figure}
+
+\medskip
+\noindent\textbf{UC05 – Compilare una scheda di rilevamento}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xSt{2}
+      \def\xC{10.5}
+      \def\xM{19}
+      \def\ybot{-21.8}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xSt,0) {\textbf{:Studente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.2cm,minimum height=0.8cm] at (\xM,0) {\textbf{:ServizioMeteo}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xSt,-0.4) -- (\xSt,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xM,-0.4) -- (\xM,\ybot);
+
+      % ===== FASE 1: AVVIO E SCELTA DISCIPLINA (passi 1-4) =====
+      \ucmsg{-1.4}{\xSt}{\xC}{1. selezionaNuovoRilevamento(idStop)}
+      \ucret{-2.1}{\xC}{\xSt}{2. richiediDisciplina()}
+      \ucmsg{-2.8}{\xSt}{\xC}{3. scegliDisciplina(disciplina)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-3.3) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-3.5) {precompilaMetadati(data, ora, gruppo, stop)};
+      \ucret{-4.3}{\xC}{\xSt}{4. mostraScheda(campiDisciplina, metadati)}
+
+      % ===== FASE 2: COMPILAZIONE ED ESTENSIONI (passo 5) =====
+      \ucmsg{-5.1}{\xSt}{\xC}{5. compilaCampi(dati)}
+
+      % Blocco opt: punto di estensione
+      \draw[thick] (1.2,-5.6) rectangle (13.8,-6.7);
+      \draw[thick,fill=gray!30] (1.2,-5.6) rectangle (2.3,-6.05);
+      \node[font=\scriptsize\bfseries] at (1.75,-5.82) {opt};
+      \node[font=\scriptsize,anchor=west] at (2.5,-5.82) {[Punto di estensione del passo 5: UC07, UC08, UC09]};
+      \node[font=\scriptsize,anchor=west] at (1.5,-6.35) {Acquisizione allegati / misurazioni strumentali / coordinate};
+
+      % ===== FASE 3: BOZZA (5a) o SALVATAGGIO DEFINITIVO (6-10) =====
+      \draw[thick] (0.3,-7.2) rectangle (20.8,-21.4);
+      \draw[thick,fill=gray!30] (0.3,-7.2) rectangle (1.5,-7.7);
+      \node[font=\scriptsize\bfseries] at (0.9,-7.45) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-7.45) {[5a. Lo studente interrompe e salva come bozza]};
+
+      \ucmsg{-8.3}{\xSt}{\xC}{5a. salvaComeBozza()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-8.8) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-9.0) {salvaInElencoBozze(scheda)};
+      \ucret{-9.8}{\xC}{\xSt}{confermaBozzaSalvata()}
+
+      \draw[dashed,thick] (0.3,-10.4) -- (20.8,-10.4);
+      \node[font=\scriptsize,anchor=west] at (0.4,-10.65) {[Scenario principale: salvataggio definitivo]};
+
+      \ucmsg{-11.3}{\xSt}{\xC}{6. premiSalva()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-11.8) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-12.0) {7. validaCampi(obbligatori, formati, unit\`a)};
+
+      % ===== alt annidato 1: validazione (7a / campi validi) =====
+      \draw[thick] (0.7,-12.6) rectangle (20.4,-21.0);
+      \draw[thick,fill=gray!30] (0.7,-12.6) rectangle (1.9,-13.1);
+      \node[font=\scriptsize\bfseries] at (1.3,-12.85) {alt};
+      \node[font=\scriptsize,anchor=west] at (2.1,-12.85) {[7a. Campi mancanti o errati]};
+
+      \ucret{-13.6}{\xC}{\xSt}{7a. evidenziaErrori()}
+
+      \draw[dashed,thick] (0.7,-14.5) -- (20.4,-14.5);
+      \node[font=\scriptsize,anchor=west] at (0.8,-14.75) {[Campi validi]};
+
+      % ===== alt annidato 2: parametri ambientali (8 / 8a) =====
+      \draw[thick] (8.5,-15.2) rectangle (20.0,-18.5);
+      \draw[thick,fill=gray!30] (8.5,-15.2) rectangle (9.7,-15.7);
+      \node[font=\scriptsize\bfseries] at (9.1,-15.45) {alt};
+      \node[font=\scriptsize,anchor=west] at (9.9,-15.45) {[8. Fonte ambientale disponibile]};
+
+      \ucmsg{-16.2}{\xC}{\xM}{8. richiediParametriAmbientali(coord)}
+      \ucret{-16.8}{\xM}{\xC}{restituisciParametri(dati, fonte, orario)}
+
+      \draw[dashed,thick] (8.5,-17.2) -- (20.0,-17.2);
+      \node[font=\scriptsize,anchor=west] at (8.6,-17.45) {[8a. Nessuna fonte disponibile]};
+      \draw[-{Stealth[length=2mm]}] (\xC,-17.8) -- ++(1.1,0) -- ++(0,-0.35) -- ++(-1.1,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.2,-17.97) {procediSenzaParametri()};
+
+      % ===== passi 9 e 10: salvataggio locale e coda di sincronizzazione =====
+      \draw[-{Stealth[length=2mm]}] (\xC,-19.0) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-19.2) {9. salvaSchedaSulDispositivo(scheda)};
+      \ucret{-19.9}{\xC}{\xSt}{9. confermaSalvataggio()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-20.3) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-20.5) {10. accodaPerSincronizzazione(scheda)};
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} dopo il messaggio 7a lo studente corregge i campi al passo 5 oppure salva la scheda come bozza.\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC06 – Registrare un punto geografico}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xSt{2}
+      \def\xC{10.5}
+      \def\xG{19}
+      \def\ybot{-12.2}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xSt,0) {\textbf{:Studente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.2cm,minimum height=0.8cm] at (\xG,0) {\textbf{:SensoriGPS}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xSt,-0.4) -- (\xSt,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xG,-0.4) -- (\xG,\ybot);
+
+      % ===== PASSO 1 =====
+      \ucmsg{-1.4}{\xSt}{\xC}{1. richiediRegistrazionePosizione()}
+
+      % ===== ALT: GPS (2) / MANUALE (2a) =====
+      \draw[thick] (0.3,-2.3) rectangle (20.8,-6.9);
+      \draw[thick,fill=gray!30] (0.3,-2.3) rectangle (1.5,-2.8);
+      \node[font=\scriptsize\bfseries] at (0.9,-2.55) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-2.55) {[GPS disponibile e acquisizione consentita]};
+
+      \ucmsg{-3.4}{\xC}{\xG}{2. leggiPosizione()}
+      \ucret{-4.1}{\xG}{\xC}{restituisciCoordinate(lat, lon)}
+
+      \draw[dashed,thick] (0.3,-4.6) -- (20.8,-4.6);
+      \node[font=\scriptsize,anchor=west] at (0.4,-4.85) {[2a. GPS non disponibile o acquisizione non consentita dal docente]};
+
+      \ucret{-5.6}{\xC}{\xSt}{2a. richiediCoordinateManuali()}
+      \ucmsg{-6.4}{\xSt}{\xC}{2a. inserisciCoordinate(lat, lon)}
+
+      % ===== PASSI 3-5 =====
+      \ucret{-7.5}{\xC}{\xSt}{3. mostraCoordinateSuMappa(lat, lon)}
+      \ucmsg{-8.3}{\xSt}{\xC}{4. aggiungiOsservazioni(osservazioni)}
+      \ucmsg{-9.1}{\xSt}{\xC}{5. confermaRegistrazione()}
+
+      % ===== PASSO 6 =====
+      \draw[-{Stealth[length=2mm]}] (\xC,-9.7) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-9.9) {6. salvaPunto(coord, data, gruppo, osservazioni)};
+
+      \draw[-{Stealth[length=2mm]}] (\xC,-10.5) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-10.7) {accodaPerSincronizzazione(punto)};
+
+      \ucret{-11.6}{\xC}{\xSt}{mostraPuntoSalvatoSuMappa()}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} il messaggio 1 pu\`o anche essere richiamato da UC08.\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC07 – Misurare la giacitura}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xSt{2}
+      \def\xC{10.5}
+      \def\xS{19}
+      \def\ybot{-17.6}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xSt,0) {\textbf{:Studente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.4cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Sensori (Mag/Acc)}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xSt,-0.4) -- (\xSt,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+
+      % ===== PASSO 1 =====
+      \ucmsg{-1.3}{\xSt}{\xC}{1. selezionaMisuraGiacitura()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-2.1) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-2.3) {verificaSensori()};
+
+      % ===== ALT ESTERNO: 2a / 2 =====
+      \draw[thick] (0.3,-2.9) rectangle (20.8,-16.3);
+      \draw[thick,fill=gray!30] (0.3,-2.9) rectangle (1.5,-3.4);
+      \node[font=\scriptsize\bfseries] at (0.9,-3.15) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-3.15) {[2a. Dispositivo privo dei sensori necessari]};
+
+      \ucret{-4.0}{\xC}{\xSt}{2a. abilitaSoloInserimentoManuale()}
+      \ucmsg{-4.7}{\xSt}{\xC}{2a. inserisciGiacitura(dir, incl)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-5.2) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-5.4) {salvaInScheda(modalit\`a=manuale)};
+
+      \draw[dashed,thick] (0.3,-6.0) -- (20.8,-6.0);
+      \node[font=\scriptsize,anchor=west] at (0.4,-6.25) {[2. Sensori disponibili]};
+
+      % ===== PASSO 2 =====
+      \ucmsg{-7.0}{\xC}{\xS}{2. attivaBussolaEClinometro()}
+      \ucret{-7.7}{\xS}{\xC}{streamValori(direzione, inclinazione)}
+      \ucret{-8.4}{\xC}{\xSt}{2. mostraValoriTempoReale()}
+
+      % ===== ALT ANNIDATO: 3a / 3-5 =====
+      \draw[thick] (0.7,-9.0) rectangle (20.4,-15.9);
+      \draw[thick,fill=gray!30] (0.7,-9.0) rectangle (1.9,-9.5);
+      \node[font=\scriptsize\bfseries] at (1.3,-9.25) {alt};
+      \node[font=\scriptsize,anchor=west] at (2.1,-9.25) {[3a. Lo studente sceglie l'inserimento manuale]};
+
+      \ucmsg{-10.1}{\xSt}{\xC}{3a. scegliInserimentoManuale()}
+      \ucmsg{-10.8}{\xSt}{\xC}{3a. inserisciGiacitura(dir, incl)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-11.3) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-11.5) {3a. salvaInScheda(modalit\`a=manuale)};
+
+      \draw[dashed,thick] (0.7,-12.1) -- (20.4,-12.1);
+      \node[font=\scriptsize,anchor=west] at (0.8,-12.35) {[3--5. Acquisizione tramite sensori]};
+
+      \ucmsg{-13.1}{\xSt}{\xC}{3. appoggiaDispositivo() (azione fisica)}
+      \ucret{-13.8}{\xS}{\xC}{aggiornaLettura(direzione, inclinazione)}
+      \ucmsg{-14.5}{\xSt}{\xC}{4. confermaMisura()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-15.0) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-15.2) {5. salvaInScheda(modalit\`a=sensori)};
+
+      % ===== POSTCONDIZIONE =====
+      \ucret{-17.0}{\xC}{\xSt}{mostraGiacituraInScheda()}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} la misura parte dalla scheda di geologia (estensione di UC05 al passo 5).\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC08 – Aggiungere foto e note}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xSt{2}
+      \def\xC{10.5}
+      \def\xS{19}
+      \def\ybot{-19.2}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xSt,0) {\textbf{:Studente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.6cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Sensori (Cam/Mic/GPS)}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xSt,-0.4) -- (\xSt,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+
+      % ===== PASSO 1 =====
+      \ucmsg{-1.3}{\xSt}{\xC}{1. scegliTipoContenuto(tipo)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-2.1) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-2.3) {verificaPermessi()};
+
+      % ===== ALT: PERMESSO NEGATO (2a) / CONCESSO (2-7) =====
+      \draw[thick] (0.3,-2.9) rectangle (20.8,-18.6);
+      \draw[thick,fill=gray!30] (0.3,-2.9) rectangle (1.5,-3.4);
+      \node[font=\scriptsize\bfseries] at (0.9,-3.15) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-3.15) {[2a. Permesso di fotocamera o microfono negato]};
+
+      \ucret{-4.0}{\xC}{\xSt}{2a. spiegaPermesso()}
+
+      \draw[dashed,thick] (0.3,-4.9) -- (20.8,-4.9);
+      \node[font=\scriptsize,anchor=west] at (0.4,-5.15) {[Permessi concessi]};
+
+      % ===== PASSI 2-3 =====
+      \ucret{-5.9}{\xC}{\xSt}{2. apriStrumento(tipo)}
+      \ucmsg{-6.6}{\xSt}{\xC}{3. acquisisciContenuto(tipo)}
+      \ucmsg{-7.3}{\xC}{\xS}{richiediMedia()}
+      \ucret{-8.2}{\xS}{\xC}{restituisciMedia()}
+
+      % ===== PASSO 4 =====
+      \ucmsg{-9.0}{\xC}{\xS}{4. leggiPosizioneStop() <<include UC06>>}
+      \ucret{-9.7}{\xS}{\xC}{restituisciCoordinate()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-10.2) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-10.4) {associaMetadati(coord, data, ora)};
+
+      % ===== OPT 1: NOTA E INFO STRUTTURATE (5) =====
+      \draw[thick] (0.8,-11.1) rectangle (20.3,-12.4);
+      \draw[thick,fill=gray!30] (0.8,-11.1) rectangle (1.9,-11.55);
+      \node[font=\scriptsize\bfseries] at (1.35,-11.32) {opt};
+      \node[font=\scriptsize,anchor=west] at (2.1,-11.32) {[5. Nota e informazioni strutturate]};
+      \ucmsg{-12.0}{\xSt}{\xC}{5. inserisciNotaEInfo(nota, vociMenu)}
+
+      % ===== OPT 2: ANNOTAZIONI SULLA FOTO (5a) =====
+      \draw[thick] (0.8,-12.8) rectangle (20.3,-15.0);
+      \draw[thick,fill=gray!30] (0.8,-12.8) rectangle (1.9,-13.25);
+      \node[font=\scriptsize\bfseries] at (1.35,-13.02) {opt};
+      \node[font=\scriptsize,anchor=west] at (2.1,-13.02) {[5a. Scritte o disegni sulla foto]};
+      \ucmsg{-13.9}{\xSt}{\xC}{5a. aggiungiAnnotazioni(scritte, disegni)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-14.3) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-14.5) {5a. salvaConservandoOriginale()};
+
+      % ===== PASSI 6-7 =====
+      \ucmsg{-15.6}{\xSt}{\xC}{6. confermaContenuto()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-16.1) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-16.3) {7. salvaEAssociaARilevamento(contenuto)};
+      \draw[-{Stealth[length=2mm]}] (\xC,-16.9) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-17.1) {accodaPerSincronizzazione(contenuto)};
+      \ucret{-18.0}{\xC}{\xSt}{mostraContenutoNelRilevamento()}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Note:} il tipo di contenuto \`e foto, nota testuale o nota vocale (estensione di UC05 al passo 5); il messaggio \texttt{richiediMedia()} riguarda solo foto e nota vocale; nel ramo 2a il sistema torna alla scheda e il caso d'uso termina.\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC09 – Cercare il nome di una specie}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.92\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xSt{2}
+      \def\xC{9.5}
+      \def\ybot{-11.2}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xSt,0) {\textbf{:Studente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xSt,-0.4) -- (\xSt,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+
+      % ===== PASSO 1 E RICERCA LOCALE =====
+      \ucmsg{-1.4}{\xSt}{\xC}{1. digitaPrimeLettere(prefisso)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-2.2) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-2.4) {2. cercaNelleListeLocali(prefisso)};
+
+      % ===== ALT: 2a / 2-4 =====
+      \draw[thick] (0.3,-3.0) rectangle (18,-10.0);
+      \draw[thick,fill=gray!30] (0.3,-3.0) rectangle (1.5,-3.5);
+      \node[font=\scriptsize\bfseries] at (0.9,-3.25) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-3.25) {[2a. Nessuna corrispondenza trovata]};
+
+      \ucret{-4.2}{\xC}{\xSt}{2a. mostraNessunRisultato()}
+      \ucmsg{-5.0}{\xSt}{\xC}{2a. scriviNomeManuale(nome)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-5.5) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-5.7) {2a. inserisciNomeInScheda(nome)};
+
+      \draw[dashed,thick] (0.3,-6.4) -- (18,-6.4);
+      \node[font=\scriptsize,anchor=west] at (0.4,-6.65) {[Corrispondenze trovate]};
+
+      \ucret{-7.4}{\xC}{\xSt}{2. mostraNomiCorrispondenti(elenco)}
+      \ucmsg{-8.2}{\xSt}{\xC}{3. selezionaNomeCorretto(nome)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-8.7) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-8.9) {4. inserisciNomeInScheda(nome)};
+
+      % ===== POSTCONDIZIONE =====
+      \ucret{-10.6}{\xC}{\xSt}{mostraNomeNellaScheda()}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} in questo caso solo due attori sono coinvolti, in quanto si tratta di un uso in locale (estensione di UC05 al passo 5; liste scaricate con UC04).\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC10 – Modificare un rilevamento}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xSt{2}
+      \def\xC{9.5}
+      \def\ybot{-20.4}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xSt,0) {\textbf{:Studente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xSt,-0.4) -- (\xSt,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+
+      % ===== PASSI 1-3 =====
+      \ucmsg{-1.2}{\xSt}{\xC}{1. apriElencoRilevamentiGruppo()}
+      \ucret{-1.9}{\xC}{\xSt}{mostraElencoRilevamenti(lista)}
+      \ucmsg{-2.7}{\xSt}{\xC}{2. cercaFiltraOrdinaElenco(criteri)}
+      \ucret{-3.4}{\xC}{\xSt}{aggiornaElenco(listaFiltrata)}
+      \ucmsg{-4.2}{\xSt}{\xC}{3. selezionaERichiediModifica(id)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-4.7) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-4.9) {verificaPermessiModifica(id)};
+
+      % ===== ALT ESTERNO: 3a / 4-8 =====
+      \draw[thick] (0.3,-5.6) rectangle (19.0,-20.0);
+      \draw[thick,fill=gray!30] (0.3,-5.6) rectangle (1.5,-6.1);
+      \node[font=\scriptsize\bfseries] at (0.9,-5.85) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-5.85) {[3a. Rilevamento in sola lettura (es. dati di chimica di un altro gruppo)]};
+
+      \ucret{-6.8}{\xC}{\xSt}{3a. negaModifica(``Sola lettura'')}
+
+      \draw[dashed,thick] (0.3,-7.4) -- (19.0,-7.4);
+      \node[font=\scriptsize,anchor=west] at (0.4,-7.65) {[Rilevamento modificabile (del proprio gruppo)]};
+
+      % ===== PASSI 4-7 =====
+      \ucret{-8.4}{\xC}{\xSt}{4. mostraScheda(valoriAttuali)}
+      \ucmsg{-9.1}{\xSt}{\xC}{5. modificaCampi(nuoviDati)}
+      \ucmsg{-9.8}{\xSt}{\xC}{6. salva()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-10.3) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-10.5) {7. validaDati(campi, formati, unit\`a)};
+
+      % ===== ALT ANNIDATO: ESITO VALIDAZIONE =====
+      \draw[thick] (0.7,-11.5) rectangle (18.6,-17.0);
+      \draw[thick,fill=gray!30] (0.7,-11.5) rectangle (1.9,-12.0);
+      \node[font=\scriptsize\bfseries] at (1.3,-11.75) {alt};
+      \node[font=\scriptsize,anchor=west] at (2.1,-11.75) {[Dati mancanti o errati]};
+
+      \ucret{-12.6}{\xC}{\xSt}{evidenziaErrori()}
+
+      \draw[dashed,thick] (0.7,-13.2) -- (18.6,-13.2);
+      \node[font=\scriptsize,anchor=west] at (0.8,-13.45) {[Dati validi]};
+
+      % ===== PASSO 8 =====
+      \draw[-{Stealth[length=2mm]}] (\xC,-13.9) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-14.1) {8. salvaNuovaVersione(autore, data)};
+      \draw[-{Stealth[length=2mm]}] (\xC,-14.7) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-14.9) {conservaVersioniPrecedenti()};
+      \draw[-{Stealth[length=2mm]}] (\xC,-15.5) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-15.7) {accodaPerSincronizzazione(modifica)};
+      \ucret{-16.5}{\xC}{\xSt}{confermaAggiornamento()}
+
+      % ===== OPT: STORICO VERSIONI (8a) =====
+      \draw[thick] (0.7,-17.4) rectangle (18.6,-19.6);
+      \draw[thick,fill=gray!30] (0.7,-17.4) rectangle (1.8,-17.85);
+      \node[font=\scriptsize\bfseries] at (1.25,-17.62) {opt};
+      \node[font=\scriptsize,anchor=west] at (2.0,-17.62) {[8a. Consultazione dello storico delle versioni]};
+      \ucmsg{-18.5}{\xSt}{\xC}{8a. richiediStoricoVersioni(id)}
+      \ucret{-19.2}{\xC}{\xSt}{mostraStoricoVersioni(versioni)}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Note:} la validazione al passo 7 avviene come nel passo 7 di UC05; dopo \texttt{evidenziaErrori()} lo studente corregge i campi al passo 5.\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC11 – Consultare dati, mappa e materiali}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xU{2}
+      \def\xC{10.5}
+      \def\xS{19}
+      \def\ybot{-19.4}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xU,0) {\textbf{:Utente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.2cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Server}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xU,-0.4) -- (\xU,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+
+      % ===== PASSO 1 =====
+      \ucmsg{-1.3}{\xU}{\xC}{1. scegliSezione(dati, mappa, materiali)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-1.8) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-2.0) {verificaPermessi(sezione)};
+
+      % ===== ALT ESTERNO: 2b / CONSENTITO =====
+      \draw[thick] (0.3,-2.6) rectangle (20.8,-18.9);
+      \draw[thick,fill=gray!30] (0.3,-2.6) rectangle (1.5,-3.1);
+      \node[font=\scriptsize\bfseries] at (0.9,-2.85) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-2.85) {[2b. Mappa disattivata dal docente per l'uscita (utente studente)]};
+
+      \ucret{-3.8}{\xC}{\xU}{2b. nascondiMappa(``Mappa non disponibile'')}
+
+      \draw[dashed,thick] (0.3,-4.4) -- (20.8,-4.4);
+      \node[font=\scriptsize,anchor=west] at (0.4,-4.65) {[Contenuto consentito dai permessi]};
+
+      % ===== PASSO 2 =====
+      \draw[-{Stealth[length=2mm]}] (\xC,-5.3) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-5.5) {caricaContenutiLocali(sezione)};
+      \ucret{-6.4}{\xC}{\xU}{2. mostraContenuti(sezione)}
+
+      % ===== OPT: 2a =====
+      \draw[thick] (0.7,-7.0) rectangle (20.4,-15.2);
+      \draw[thick,fill=gray!30] (0.7,-7.0) rectangle (1.8,-7.45);
+      \node[font=\scriptsize\bfseries] at (1.25,-7.22) {opt};
+      \node[font=\scriptsize,anchor=west] at (2.0,-7.22) {[2a. Richiesta dati di anni precedenti o storico di un luogo]};
+
+      \ucmsg{-8.2}{\xU}{\xC}{2a. richiediStorico(criteri)}
+
+      % ===== ALT ANNIDATO: CONNESSO / OFFLINE =====
+      \draw[thick] (1.1,-8.8) rectangle (20.0,-14.8);
+      \draw[thick,fill=gray!30] (1.1,-8.8) rectangle (2.3,-9.3);
+      \node[font=\scriptsize\bfseries] at (1.7,-9.05) {alt};
+      \node[font=\scriptsize,anchor=west] at (2.5,-9.05) {[Dispositivo connesso]};
+
+      \ucmsg{-10.0}{\xC}{\xS}{2a. scaricaDatiStorici(criteri)}
+      \ucret{-10.8}{\xS}{\xC}{2a. restituisciDatiStorici()}
+      \ucret{-11.6}{\xC}{\xU}{2a. mostraDatiStorici()}
+
+      \draw[dashed,thick] (1.1,-12.3) -- (20.0,-12.3);
+      \node[font=\scriptsize,anchor=west] at (1.2,-12.55) {[Dispositivo non connesso]};
+
+      \ucret{-13.5}{\xC}{\xU}{2a. segnalaConnessioneNecessaria()}
+
+      % ===== PASSI 3-4 =====
+      \ucmsg{-16.0}{\xU}{\xC}{3. filtraOrdinaOSeleziona(criteri)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-16.5) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-16.7) {leggiDettagli(selezione)};
+      \ucret{-17.7}{\xC}{\xU}{4. mostraDettagli(elemento)}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} la consultazione \`e in sola lettura, quindi i dati non vengono modificati.\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC12 – Sincronizzare i dati}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xU{2}
+      \def\xC{10.5}
+      \def\xS{19}
+      \def\ybot{-18.6}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xU,0) {\textbf{:Utente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.2cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Server}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xU,-0.4) -- (\xU,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+
+      % ===== PASSI 1-2 =====
+      \draw[-{Stealth[length=2mm]}] (\xC,-1.2) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-1.4) {1. rilevaConnessione()};
+      \ucmsg{-2.4}{\xC}{\xS}{2. inviaDatiInCoda(dati)}
+
+      % ===== ALT ESTERNO: 2a / CONNESSIONE ATTIVA =====
+      \draw[thick] (0.3,-3.0) rectangle (20.8,-18.2);
+      \draw[thick,fill=gray!30] (0.3,-3.0) rectangle (1.5,-3.5);
+      \node[font=\scriptsize\bfseries] at (0.9,-3.25) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-3.25) {[2a. Connessione interrotta durante l'invio]};
+
+      \draw[-{Stealth[length=2mm]}] (\xC,-4.0) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-4.2) {2a. mantieniInCoda(dati)};
+
+      \draw[dashed,thick] (0.3,-5.6) -- (20.8,-5.6);
+      \node[font=\scriptsize,anchor=west] at (0.4,-5.85) {[Connessione attiva]};
+
+      % ===== PASSO 3 =====
+      % ALT ANNIDATO: 3a / REGISTRAZIONE
+      \draw[thick] (0.7,-6.4) rectangle (20.4,-12.6);
+      \draw[thick,fill=gray!30] (0.7,-6.4) rectangle (1.9,-6.9);
+      \node[font=\scriptsize\bfseries] at (1.3,-6.65) {alt};
+      \node[font=\scriptsize,anchor=west] at (2.1,-6.65) {[3a. Stesso dato modificato su pi\`u dispositivi]};
+
+      \draw[-{Stealth[length=2mm]}] (\xS,-7.5) -- ++(-1.3,0) -- ++(0,-0.4) -- ++(1.3,0);
+      \node[font=\scriptsize,anchor=east] at (\xS-1.4,-7.7) {3a. gestisciConflitto()};
+
+      \draw[dashed,thick] (0.7,-9.0) -- (20.4,-9.0);
+      \node[font=\scriptsize,anchor=west] at (0.8,-9.25) {[Nessun conflitto]};
+
+      \draw[-{Stealth[length=2mm]}] (\xS,-10.0) -- ++(-1.3,0) -- ++(0,-0.4) -- ++(1.3,0);
+      \node[font=\scriptsize,anchor=east] at (\xS-1.4,-10.2) {3. registraDati(dati)};
+      \ucret{-11.5}{\xS}{\xC}{3. confermaRicezione()}
+
+      % ===== PASSO 4 =====
+      \ucmsg{-13.5}{\xC}{\xS}{4. richiediModifiche(ultimaSync)}
+      \ucret{-14.3}{\xS}{\xC}{4. restituisciModifiche(dati)}
+
+      % ===== PASSO 5 =====
+      \draw[-{Stealth[length=2mm]}] (\xC,-15.0) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-15.2) {5. aggiornaStatoDati()};
+      \draw[-{Stealth[length=2mm]}] (\xC,-15.9) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-16.1) {5. aggiornaDataUltimaSync()};
+
+      % ===== POSTCONDIZIONE =====
+      \ucret{-17.4}{\xC}{\xU}{mostraEsito(``Dati allineati'')}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} nel ramo 2a la sincronizzazione riprende al ritorno della connessione; nel ramo 3a la modalit\`a di gestione del conflitto \`e ancora da definire (RF-10).\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC13 – Generare ed esportare un report}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xU{2}
+      \def\xC{9.5}
+      \def\ybot{-23.4}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.2cm,minimum height=0.8cm] at (\xU,0) {\textbf{:Utente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xU,-0.4) -- (\xU,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+
+      % ===== PASSI 1-2 =====
+      \ucmsg{-1.3}{\xU}{\xC}{1. selezionaUscitaGruppoDisciplina()}
+      \ucmsg{-2.1}{\xU}{\xC}{2. scegliContenuti(dati, tabelle, foto, note)}
+
+      % ===== ALT: 3a (OFFLINE) / ONLINE =====
+      \draw[thick] (0.3,-2.7) rectangle (18.0,-7.6);
+      \draw[thick,fill=gray!30] (0.3,-2.7) rectangle (1.5,-3.2);
+      \node[font=\scriptsize\bfseries] at (0.9,-2.95) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-2.95) {[3a. Dispositivo offline]};
+
+      \draw[-{Stealth[length=2mm]}] (\xC,-3.6) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-3.8) {3a. generaReportLocale()};
+
+      \draw[dashed,thick] (0.3,-4.7) -- (18.0,-4.7);
+      \node[font=\scriptsize,anchor=west] at (0.4,-4.95) {[Dispositivo online]};
+
+      \draw[-{Stealth[length=2mm]}] (\xC,-5.5) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-5.7) {3. generaReport()};
+
+      \ucret{-7.0}{\xC}{\xU}{3. mostraAnteprima(report)}
+
+      % ===== OPT: 3b (SINTESI LLM LOCALE) =====
+      \draw[thick] (0.3,-7.9) rectangle (18.0,-13.6);
+      \draw[thick,fill=gray!30] (0.3,-7.9) rectangle (1.4,-8.35);
+      \node[font=\scriptsize\bfseries] at (0.85,-8.12) {opt};
+      \node[font=\scriptsize,anchor=west] at (1.6,-8.12) {[3b. Sintesi con modello linguistico locale, se disponibile]};
+
+      \ucmsg{-9.0}{\xU}{\xC}{3b. richiediSintesi()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-9.5) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-9.7) {3b. generaSintesi()};
+      \ucret{-10.8}{\xC}{\xU}{3b. proponiTesto(bozza)}
+      \ucmsg{-11.6}{\xU}{\xC}{3b. rivediEModificaTesto(testo)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-12.1) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-12.3) {3b. integraNelReport(testo)};
+
+      % ===== VERIFICA PERMESSO =====
+      \draw[-{Stealth[length=2mm]}] (\xC,-14.0) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-14.2) {verificaPermessoEsportazione()};
+
+      % ===== ALT: 4a / 4-6 =====
+      \draw[thick] (0.3,-14.9) rectangle (18.0,-22.9);
+      \draw[thick,fill=gray!30] (0.3,-14.9) rectangle (1.5,-15.4);
+      \node[font=\scriptsize\bfseries] at (0.9,-15.15) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-15.15) {[4a. Utente senza permesso di esportazione]};
+
+      \ucret{-16.1}{\xC}{\xU}{4a. nascondiOpzioneEsportazione()}
+
+      \draw[dashed,thick] (0.3,-16.7) -- (18.0,-16.7);
+      \node[font=\scriptsize,anchor=west] at (0.4,-16.95) {[Utente con permesso di esportazione]};
+
+      \ucmsg{-17.8}{\xU}{\xC}{4. scegliFormato(formato)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-18.6) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-18.8) {5. creaFile(report, formato)};
+      \ucret{-19.9}{\xC}{\xU}{5. filePronto(file)}
+      \ucmsg{-20.7}{\xU}{\xC}{6. salvaOCondividi(file)}
+      \draw[-{Stealth[length=2mm]}] (\xC,-21.2) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-21.4) {6. usaAppDelDispositivo(file)};
+      \ucret{-22.4}{\xC}{\xU}{confermaOperazione()}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} nel ramo 3a il report contiene solo i dati presenti sul dispositivo e la data dell'ultima sincronizzazione; al passo 4 i formati sono PDF per il report, CSV o Excel per i dati; i dati originali non vengono modificati.\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC14 – Inviare un SOS}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xSt{2}
+      \def\xC{8}
+      \def\xG{14}
+      \def\xS{20}
+      \def\xD{26}
+      \def\ybot{-17.8}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.0cm,minimum height=0.8cm] at (\xSt,0) {\textbf{:Studente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=gray!15,minimum width=3.0cm,minimum height=0.8cm] at (\xG,0) {\textbf{:SensoriGPS}};
+      \node[draw,rounded corners=2pt,fill=gray!15,minimum width=3.0cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Server}};
+      \node[draw,rounded corners=2pt,fill=orange!12,minimum width=3.0cm,minimum height=0.8cm] at (\xD,0) {\textbf{:Docente}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xSt,-0.4) -- (\xSt,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xG,-0.4) -- (\xG,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+      \draw[dashed,gray] (\xD,-0.4) -- (\xD,\ybot);
+
+      % ===== PASSI 1-2 =====
+      \ucmsg{-1.2}{\xSt}{\xC}{1. premiPulsanteSOS()}
+      \ucret{-2.0}{\xC}{\xSt}{2. richiediConferma()}
+
+      % ===== ALT ESTERNO: 3a / 3-6 =====
+      \draw[thick] (0.3,-2.6) rectangle (28.0,-17.4);
+      \draw[thick,fill=gray!30] (0.3,-2.6) rectangle (1.5,-3.1);
+      \node[font=\scriptsize\bfseries] at (0.9,-2.85) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-2.85) {[3a. Lo studente annulla]};
+
+      \ucmsg{-3.8}{\xSt}{\xC}{3a. annulla()}
+      \ucret{-4.6}{\xC}{\xSt}{3a. chiudiRichiesta()}
+
+      \draw[dashed,thick] (0.3,-5.5) -- (28.0,-5.5);
+      \node[font=\scriptsize,anchor=west] at (0.4,-5.75) {[Lo studente conferma]};
+
+      % ===== PASSI 3-4 =====
+      \ucmsg{-6.5}{\xSt}{\xC}{3. confermaInvio()}
+      \ucmsg{-7.3}{\xC}{\xG}{4. leggiPosizione()}
+      \ucret{-8.1}{\xG}{\xC}{restituisciCoordinate(lat, lon)}
+
+      % ===== ALT ANNIDATO: 5a / 5-6 =====
+      \draw[thick] (0.7,-8.7) rectangle (27.6,-17.0);
+      \draw[thick,fill=gray!30] (0.7,-8.7) rectangle (1.9,-9.2);
+      \node[font=\scriptsize\bfseries] at (1.3,-8.95) {alt};
+      \node[font=\scriptsize,anchor=west] at (2.1,-8.95) {[5a. Connessione non disponibile]};
+
+      \draw[-{Stealth[length=2mm]}] (\xC,-9.7) -- ++(1.2,0) -- ++(0,-0.4) -- ++(-1.2,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.3,-9.9) {5a. accodaAvviso(coord)};
+      \ucret{-11.0}{\xC}{\xSt}{6. mostraStato(``In attesa'')}
+
+      \draw[dashed,thick] (0.7,-11.6) -- (27.6,-11.6);
+      \node[font=\scriptsize,anchor=west] at (0.8,-11.85) {[Connessione disponibile]};
+
+      \ucmsg{-12.6}{\xC}{\xS}{5. inviaAvviso(coord)}
+      \ucret{-13.4}{\xC}{\xSt}{6. mostraStato(``Inviato'')}
+      \ucmsg{-14.2}{\xS}{\xD}{5. notificaSOS(coord)}
+      \ucret{-15.0}{\xD}{\xS}{confermaRicezione()}
+      \ucret{-15.8}{\xS}{\xC}{notificaConsegna()}
+      \ucret{-16.6}{\xC}{\xSt}{6. mostraStato(``Ricevuto'')}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} nel ramo 3a nessun avviso viene inviato; nel ramo 5a l'avviso viene inviato appena possibile.\par}
+\end{figure}
+
+\medskip
+\noindent\textbf{UC15 – Comunicare in chat}\par\nopagebreak\smallskip
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\small]
+      % Posizioni X delle linee della vita
+      \def\xU{2}
+      \def\xC{9}
+      \def\xS{16}
+      \def\xDest{22.5}
+      \def\ybot{-14.8}
+
+      % Intestazioni
+      \node[draw,rounded corners=2pt,fill=blue!8,minimum width=3.0cm,minimum height=0.8cm] at (\xU,0) {\textbf{:Utente}};
+      \node[draw,rounded corners=2pt,fill=green!10,minimum width=3.6cm,minimum height=0.8cm] at (\xC,0) {\textbf{:AppClient}};
+      \node[draw,rounded corners=2pt,fill=gray!15,minimum width=3.0cm,minimum height=0.8cm] at (\xS,0) {\textbf{:Server}};
+      \node[draw,rounded corners=2pt,fill=gray!15,minimum width=3.0cm,minimum height=0.8cm] at (\xDest,0) {\textbf{:Destinatari}};
+
+      % Linee della vita
+      \draw[dashed,gray] (\xU,-0.4) -- (\xU,\ybot);
+      \draw[dashed,gray] (\xC,-0.4) -- (\xC,\ybot);
+      \draw[dashed,gray] (\xS,-0.4) -- (\xS,\ybot);
+      \draw[dashed,gray] (\xDest,-0.4) -- (\xDest,\ybot);
+
+      % ===== PASSI 1-4 =====
+      \ucmsg{-1.3}{\xU}{\xC}{1. apriChat()}
+      \draw[-{Stealth[length=2mm]}] (\xC,-1.8) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-2.0) {filtraPerPermessi(utente)};
+      \ucret{-2.9}{\xC}{\xU}{2. mostraConversazioni(consentite)}
+      \ucmsg{-3.7}{\xU}{\xC}{3. scegliDestinatari(destinatari)}
+      \ucmsg{-4.5}{\xU}{\xC}{4. scriviEInvia(testo)}
+
+      % ===== ALT: 5a / 5 =====
+      \draw[thick] (0.3,-5.1) rectangle (24.3,-14.4);
+      \draw[thick,fill=gray!30] (0.3,-5.1) rectangle (1.5,-5.6);
+      \node[font=\scriptsize\bfseries] at (0.9,-5.35) {alt};
+      \node[font=\scriptsize,anchor=west] at (1.7,-5.35) {[5a. Dispositivo offline]};
+
+      \draw[-{Stealth[length=2mm]}] (\xC,-6.1) -- ++(1.3,0) -- ++(0,-0.4) -- ++(-1.3,0);
+      \node[font=\scriptsize,anchor=west] at (\xC+1.4,-6.3) {5a. accodaMessaggio(messaggio)};
+      \ucret{-7.2}{\xC}{\xU}{5a. mostraStato(``In attesa di invio'')}
+
+      \draw[dashed,thick] (0.3,-8.2) -- (24.3,-8.2);
+      \node[font=\scriptsize,anchor=west] at (0.4,-8.45) {[Dispositivo online]};
+
+      \ucmsg{-9.2}{\xC}{\xS}{5. inviaMessaggio(testo)}
+      \ucret{-10.0}{\xC}{\xU}{5. mostraStato(``Inviato'')}
+      \ucmsg{-10.8}{\xS}{\xDest}{5. consegnaMessaggio(testo)}
+      \ucret{-11.6}{\xDest}{\xS}{confermaConsegna()}
+      \ucret{-12.4}{\xS}{\xC}{notificaConsegna()}
+      \ucret{-13.2}{\xC}{\xU}{5. mostraStato(``Consegnato'')}
+    \end{tikzpicture}%
+  }
+  \par\smallskip
+  {\footnotesize\raggedright\textit{Nota:} nel ramo 5a il messaggio viene inviato al ritorno della connessione.\par}
+\end{figure}
 
 %% Diagramma delle Classi: modella la struttura statica del sistema, definendo classi, attributi, metodi e relazioni (associazioni con molteplicità, aggregazioni, composizioni ed ereditarietà)
 
+% Grafici TikZ
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,shapes.multipart}
+
+% Macro per i diagrammi di sequenza (definite una sola volta)
+\providecommand{\ucmsg}[4]{\draw[-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+\providecommand{\ucret}[4]{\draw[dashed,-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+
+\title{Sarmate.net}
+\author{}
+\date{}
+
+\begin{document}
+
+
+% ============================================================
+% DIAGRAMMA DELLE CLASSI
+% ============================================================
+\tikzset{
+  umlclass/.style={draw, fill=white, rectangle split, rectangle split parts=3,
+    rectangle split part align={center,left,left}, minimum width=3.3cm, inner sep=2pt, font=\scriptsize},
+}
+% \cls{id}{x,y}{nome}{attributi}{operazioni}   (righe separate da \\)
+\newcommand{\cls}[5]{\node[umlclass] (#1) at (#2) {\textbf{#3}\nodepart{second}\begin{tabular}{@{}l@{}}#4\end{tabular}\nodepart{third}\begin{tabular}{@{}l@{}}#5\end{tabular}};}
+% classe astratta: nome in corsivo con stereotipo
+\newcommand{\clsa}[5]{\node[umlclass] (#1) at (#2) {\begin{tabular}{c}\\\textbf{\textit{#3}}\end{tabular}\nodepart{second}\begin{tabular}{@{}l@{}}#4\end{tabular}\nodepart{third}\begin{tabular}{@{}l@{}}#5\end{tabular}};}
+% \rel[stile]{da}{a}{molt. da}{molt. a}{etichetta}
+\newcommand{\rel}[6][]{%
+  \ifx\relax#6\relax
+    \draw[#1] (#2) -- node[pos=.15,auto,inner sep=1pt,font=\scriptsize]{#4} node[pos=.85,auto,inner sep=1pt,font=\scriptsize]{#5} (#3);%
+  \else
+    \draw[#1] (#2) -- node[pos=.15,auto,inner sep=1pt,font=\scriptsize]{#4} node[pos=.85,auto,inner sep=1pt,font=\scriptsize]{#5} node[midway,fill=white,inner sep=1pt,font=\tiny\itshape]{#6} (#3);%
+  \fi}
+\tikzset{
+  comp/.style={{Diamond[length=3mm,width=2.4mm]}-},
+  aggr/.style={{Diamond[open,length=3mm,width=2.4mm]}-},
+  gen/.style={-{Triangle[open,length=3mm,width=3mm]}},
+  dep/.style={dashed,-{Stealth[length=2mm]}},
+}
+
+\newgeometry{margin=1cm}
+\begin{landscape}
+\noindent\textbf{Diagramma delle classi -- entit\`a del dominio}\par\smallskip
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.86\textheight}
+\begin{tikzpicture}[font=\scriptsize]
+  % ---------- Riga 0 ----------
+  \cls{spe}{0,0}{Specie}{-nomeScientifico: String}{\strut}
+  \cls{imp}{5.2,0}{ImpostazioniUscita}{-mappaAttiva: Boolean\\-limitazioniGPS: String}{\strut}
+  \cls{itn}{10.4,0}{Itinerario}{-percorso: Lista<Coordinate>}{\strut}
+  \clsa{ute}{15.6,0}{Utente}{-id: Int\\-nome: String\\-email: String\\-password: String}{\strut}
+  \cls{con}{20.8,0}{Conversazione}{-id: Int}{\strut}
+  \cls{msg}{26,0}{Messaggio}{-testo: String\\-dataOra: DateTime\\-stato: StatoMessaggio}{\strut}
+  % ---------- Riga 1 ----------
+  \cls{lis}{0,-4.18}{ListaTassonomica}{-nome: String\\-tipo: String}{\strut}
+  \cls{usc}{5.2,-4.18}{Uscita}{-data: Date\\-area: String\\-pubblicata: Boolean}{\strut}
+  \cls{doc}{10.4,-4.18}{Docente}{\strut}{\strut}
+  \cls{sos}{15.6,-4.18}{AvvisoSOS}{-coordinate: Coordinate\\-dataOra: DateTime\\-stato: StatoAvviso}{\strut}
+  \cls{stu}{20.8,-4.18}{Studente}{\strut}{\strut}
+  \cls{ann}{26,-4.18}{Annotazione}{-scritte: String\\-disegni: Immagine}{\strut}
+  % ---------- Riga 2 ----------
+  \cls{mat}{0,-8.36}{Materiale}{-nomeFile: String\\-formato: String}{\strut}
+  \cls{rep}{5.2,-8.36}{Report}{-contenuti: Lista\\-sintesi: String\\-formato: String\\-dataUltimaSync: Date}{\strut}
+  \cls{stp}{10.4,-8.36}{Stop}{-posizione: Coordinate\\-ordine: Int}{\strut}
+  \cls{gru}{15.6,-8.36}{Gruppo}{-nome: String\\-disciplina: String}{\strut}
+  \cls{foto}{26,-8.36}{Foto}{-file: Immagine}{\strut}
+  % ---------- Riga 3 ----------
+  \cls{pun}{5.2,-12.54}{PuntoGeografico}{-latitudine: Real\\-longitudine: Real\\-data: Date\\-osservazioni: String}{\strut}
+  \cls{par}{10.4,-12.54}{ParametriAmbientali}{-valori: Lista\\-fonte: String\\-orario: Time}{\strut}
+  \cls{sch}{15.6,-12.54}{SchedaRilevamento}{-disciplina: String\\-data: Date\\-ora: Time\\-stato: StatoScheda\\-nomeSpecie: String}{\strut}
+  \clsa{cnt}{20.8,-12.54}{Contenuto}{-data: Date\\-ora: Time\\-coordinate: Coordinate\\-autore: String}{\strut}
+  \cls{nt}{26,-12.54}{NotaTestuale}{-testo: String}{\strut}
+  % ---------- Riga 4 ----------
+  \cls{gia}{10.4,-16.72}{Giacitura}{-direzione: Real\\-inclinazione: Real\\-modalita: Modalita}{\strut}
+  \cls{ver}{15.6,-16.72}{VersioneScheda}{-numero: Int\\-autore: String\\-data: Date\\-dati: Lista}{\strut}
+  \cls{nv}{26,-16.72}{NotaVocale}{-fileAudio: Audio}{\strut}
+
+  % ---------- Generalizzazioni ----------
+  \draw[gen] (doc) -- (ute);
+  \draw[gen] (stu) -- (ute);
+  \draw[gen] (foto) -- (cnt);
+  \draw[gen] (nt) -- (cnt);
+  \draw[gen] (nv) -- (cnt);
+
+  % ---------- Composizioni e aggregazioni ----------
+  \rel[comp]{lis}{spe}{1}{1..*}{}
+  \rel[comp]{usc}{imp}{1}{1}{}
+  \rel[comp]{usc}{itn}{1}{1}{}
+  \rel[comp]{usc}{stp}{1}{1..*}{}
+  \rel[comp]{usc}{mat}{1}{0..*}{}
+  \rel[aggr]{gru}{stu}{1}{1..*}{}
+  \rel[comp]{sch}{ver}{1}{1..*}{}
+  \rel[comp]{sch}{par}{1}{0..1}{}
+  \rel[comp]{sch}{gia}{1}{0..1}{}
+  \rel[comp]{sch}{cnt}{1}{0..*}{}
+  \rel[comp]{foto}{ann}{1}{0..*}{}
+  \rel[comp]{con}{msg}{1}{0..*}{}
+
+  % ---------- Associazioni ----------
+  \rel{doc}{usc}{1}{0..*}{organizza $\leftarrow$}
+  \rel{doc}{gru}{1}{0..*}{crea $\to$}
+  \rel{usc}{lis}{0..*}{0..*}{usa $\leftarrow$}
+  \rel{usc}{rep}{1}{0..*}{}
+  \rel{stp}{gru}{0..*}{0..*}{}
+  \rel{stp}{sch}{1}{0..*}{}
+  \rel{stp}{pun}{1}{0..*}{}
+  \rel{gru}{sch}{1}{0..*}{}
+  \rel{sos}{stu}{0..*}{1}{invia $\leftarrow$}
+  \rel{sos}{doc}{0..*}{1..*}{riceve}
+  \rel{ute}{con}{2..*}{0..*}{partecipa $\to$}
+  \draw (msg.north) .. controls +(0,1.6) and +(0,1.6) .. node[pos=.12,above,font=\scriptsize]{0..*} node[pos=.88,above,font=\scriptsize]{1} node[midway,above,font=\tiny\itshape]{mittente} (ute.north);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+{\footnotesize\raggedright\textit{Legenda:} rombo pieno = composizione, rombo vuoto = aggregazione, triangolo vuoto = generalizzazione. Gli attributi sono ricavati dai parametri dei messaggi dei diagrammi di sequenza.
+
+Inoltre, nel diagramma delle entit\`a il compartimento delle operazioni \`e lasciato vuoto: le operazioni sono assegnate alle classi di controllo (gestori), come mostrato nel diagramma successivo.\par}
+\end{landscape}
+
+\begin{landscape}
+\noindent\textbf{Diagramma delle classi -- gestori e componenti esterni}\par\smallskip
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.86\textheight}
+\begin{tikzpicture}[font=\scriptsize]
+  \tikzset{umlclass/.append style={minimum width=5.0cm}}
+  % ---------- Riga 0 ----------
+  \cls{gau}{0,0}{GestoreAuth}{\strut}{+faiLogin(email, pw)\\+verificaCredenziali(email, pw)\\+esitoLogin(esito)}
+  \cls{ggr}{6.4,0}{GestoreGruppi}{\strut}{+creaGruppo(nome, disciplina, studenti)\\+mostraGruppoCreato()}
+  \cls{gus}{12.8,0}{GestoreUscite}{\strut}{+creaUscita(data, area)\\+selezionaUscitaPubblicata(idUscita)\\+tracciaItinerarioEStop(itinerario, stop)\\+assegnaStopAGruppi(stop, idGruppi)\\+impostaRegoleGPS(mappa, limitazioni)\\+pubblicaUscita()\\+conservaSulDispositivo(datiUscita)}
+  \cls{gma}{19.2,0}{GestoreMateriali}{\strut}{+apriSezioneMateriali(idUscita)\\+caricaFile(file)\\+verificaFormato(file)\\+selezionaListeEVariabili(liste, var.)\\+cercaNelleListeLocali(prefisso)\\+inserisciNomeInScheda(nome)}
+  \cls{gsc}{25.6,0}{GestoreSchede}{\strut}{+selezionaNuovoRilevamento(idStop)\\+compilaCampi(dati)\\+salvaComeBozza()\\+validaCampi(obbligatori, formati, unit\`a)\\+salvaSchedaSulDispositivo(scheda)\\+salvaNuovaVersione(autore, data)\\+richiediStoricoVersioni(id)}
+  % ---------- Riga 1 ----------
+  \cls{mem}{0,-5.4}{MemoriaLocale}{\strut}{+salvaSessione(token)}
+  \cls{gco}{6.4,-5.4}{GestoreConsultazione}{\strut}{+scegliSezione(sezione)\\+caricaContenutiLocali(sezione)\\+richiediStorico(criteri)\\+leggiDettagli(selezione)}
+  \cls{srv}{12.8,-5.4}{ServerCentrale}{\strut}{+salvaGruppo(datiGruppo)\\+salvaUscita(datiUscita)\\+salvaMaterialiUscita(idUscita, ...)\\+richiediMaterialiEsistenti(idUscita)\\+scaricaDatiStorici(criteri)\\+registraDati(dati)\\+richiediModifiche(ultimaSync)\\+inviaAvviso(coord)\\+inviaMessaggio(testo)}
+  \cls{gsos}{19.2,-5.4}{GestoreSOS}{\strut}{+premiPulsanteSOS()\\+accodaAvviso(coord)\\+mostraStato(stato)}
+  \cls{met}{25.6,-5.4}{ServizioMeteo}{\strut}{+richiediParametriAmbientali(coord)}
+  % ---------- Riga 2 ----------
+  \cls{grp}{0,-10.8}{GestoreReport}{\strut}{+generaReport()\\+integraNelReport(testo)\\+creaFile(report, formato)\\+salvaOCondividi(file)}
+  \cls{gch}{6.4,-10.8}{GestoreChat}{\strut}{+apriChat()\\+scegliDestinatari(destinatari)\\+accodaMessaggio(messaggio)\\+mostraStato(stato)}
+  \cls{gsy}{12.8,-10.8}{GestoreSincronizzazione}{\strut}{+rilevaConnessione()\\+inviaDatiInCoda(dati)\\+mantieniInCoda(dati)\\+gestisciConflitto()\\+aggiornaStatoDati()\\+aggiornaDataUltimaSync()}
+  \cls{gmi}{19.2,-10.8}{GestoreMisure}{\strut}{+richiediRegistrazionePosizione()\\+salvaPunto(coord, data, gruppo, oss.)\\+selezionaMisuraGiacitura()\\+salvaInScheda(dir, incl, modalit\`a)}
+  \cls{sen}{25.6,-10.8}{SensoriDispositivo}{\strut}{+leggiPosizione()\\+attivaBussolaEClinometro()\\+richiediMedia()}
+  % ---------- Riga 3 ----------
+  \cls{llm}{0,-16}{AssistenteLLMLocale}{\strut}{+generaSintesi(datiReport)}
+  \cls{gpe}{6.4,-16}{GestorePermessi}{\strut}{+verificaPermessi(sezione)\\+verificaPermessoEsportazione()\\+filtraPerPermessi(utente)\\+verificaPermessiModifica(id)}
+  \cls{cod}{12.8,-16}{CodaSincronizzazione}{-elementi: Lista\\-dataUltimaSync: Date}{+accodaPerSincronizzazione(dato)}
+  \cls{gct}{19.2,-16}{GestoreContenuti}{\strut}{+scegliTipoContenuto(tipo)\\+acquisisciContenuto(tipo)\\+associaMetadati(coord, data, ora)\\+aggiungiAnnotazioni(scritte, disegni)\\+salvaEAssociaARilevamento(contenuto)}
+
+  % ---------- Dipendenze ----------
+  \draw[dep] (gau) -- (mem);
+  \draw[dep] (ggr) -- (srv);
+  \draw[dep] (gus) -- (srv);
+  \draw[dep] (gma) -- (srv);
+  \draw[dep] (gco) -- (srv);
+  \draw[dep] (gsos) -- (srv);
+  \draw[dep] (gch) -- (srv);
+  \draw[dep] (gsy) -- (srv);
+  \draw[dep] (gsc) -- (met);
+  \draw[dep] (gsos) -- (sen);
+  \draw[dep] (gmi) -- (sen);
+  \draw[dep] (gct) -- (sen);
+  \draw[dep] (grp) -- (llm);
+  \draw (gsy) -- node[pos=.15,auto,font=\scriptsize]{1} node[pos=.85,auto,font=\scriptsize]{1} (cod);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+{\footnotesize\raggedright\textit{Legenda:} frecce tratteggiate = dipendenza (la classe di partenza usa quella di arrivo). Le operazioni dei gestori sono ricavate dai messaggi dei diagrammi di sequenza (messaggi dell'utente e messaggi a se stessi di \texttt{:AppClient}); le operazioni di server, sensori e servizi esterni sono i messaggi ricevuti da \texttt{:AppClient}. Tutti i gestori che salvano dati offline usano \texttt{CodaSincronizzazione}; \texttt{GestorePermessi} \`e usato da GestoreSchede, GestoreConsultazione, GestoreReport e GestoreChat.\par}
+\end{landscape}
+\restoregeometry
+
 %% Diagrammi di Stato (Statechart): rappresentano il ciclo di vita degli oggetti di una classe attraverso stati, eventi e transizioni (incluse eventuali azioni entry/exit)
 
-%% Vista fisica: Component Diagram (organizzazione fisica e dipendenze tra componenti software/package) e Deployment / Distribution Diagram (allocazione di hardware e software sui nodi a run-time, come dispositivo client, server applicativo e database)
+
+% Macro per i diagrammi di sequenza (definite una sola volta)
+\providecommand{\ucmsg}[4]{\draw[-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+\providecommand{\ucret}[4]{\draw[dashed,-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+
+\title{Sarmate.net}
+\author{}
+\date{}
+
+\begin{document}
+
+% ============================================================
+% DIAGRAMMI DI STATO
+% ============================================================
+\tikzset{
+  stato/.style={draw, rounded corners=7pt, fill=white, rectangle split,
+    rectangle split parts=2, rectangle split part align={center,left},
+    minimum width=5.1cm, inner sep=3pt, font=\scriptsize},
+  iniz/.style={circle, fill=black, minimum size=0.35cm, inner sep=0pt},
+  trz/.style={-{Stealth[length=2mm]}, thick},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt, align=center, text width=4.6cm,
+    execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
+}
+
+\newgeometry{margin=1cm}
+\begin{landscape}
+\noindent\textbf{Diagramma di stato -- SchedaRilevamento}\par\smallskip
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.5\textheight}
+\begin{tikzpicture}[font=\scriptsize]
+% ---------- Stati ----------
+\node[iniz] (i) at (0,0) {};
+\node[stato] (comp) at (8,0) {\textbf{In compilazione}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraScheda(campi, metadati)\\do / compilaCampi(dati)\end{tabular}};
+\node[stato] (att) at (19.5,0) {\textbf{In attesa di sincronizzazione}\nodepart{second}\begin{tabular}{@{}l@{}}entry / accodaPerSincronizzazione(scheda)\end{tabular}};
+\node[stato] (mod) at (31,0) {\textbf{In modifica}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraScheda(valoriAttuali)\\do / modificaCampi(nuoviDati)\end{tabular}};
+\node[stato] (boz) at (8,-5.5) {\textbf{Bozza}\nodepart{second}\begin{tabular}{@{}l@{}}entry / salvaInElencoBozze(scheda)\end{tabular}};
+\node[stato] (syn) at (19.5,-5.5) {\textbf{Sincronizzata}\nodepart{second}\begin{tabular}{@{}l@{}}entry / aggiornaStatoDati()\\entry / aggiornaDataUltimaSync()\end{tabular}};
+
+% ---------- Transizioni ----------
+\draw[trz] (i) -- node[lbl,above,text width=5.4cm] {selezionaNuovoRilevamento(idStop)\\/ precompilaMetadati(data, ora, gruppo, stop)} (comp);
+\path (comp) edge[loop above, trz] node[lbl,above] {premiSalva()\\{}[campi mancanti o errati]\\/ evidenziaErrori()} (comp);
+\draw[trz] ([xshift=-0.9cm]comp.south) -- node[lbl,left,text width=2.4cm] {salvaComeBozza()} ([xshift=-0.9cm]boz.north);
+\draw[trz] ([xshift=0.9cm]boz.north) -- node[lbl,right,text width=2.4cm] {apriBozza()} ([xshift=0.9cm]comp.south);
+\draw[trz] (comp) -- node[lbl,above,text width=4.8cm] {premiSalva()\\{}[campi validi]\\/ salvaSchedaSulDispositivo(scheda)} (att);
+\path (att) edge[loop above, trz] node[lbl,above,text width=5cm] {inviaDatiInCoda(dati)\\{}[connessione interrotta]\\/ mantieniInCoda(dati)} (att);
+\draw[trz] (att) -- node[lbl,right,text width=3.8cm] {inviaDatiInCoda(dati)\\{}[connessione attiva]} (syn);
+\draw[trz] (syn.east) -| node[lbl,pos=0.25,above,text width=4.5cm] {selezionaERichiediModifica(id)\\{}[rilevamento modificabile]} (mod.south);
+\draw[trz] (mod) -- node[lbl,above,text width=4.8cm] {salva()\\{}[dati validi]\\/ salvaNuovaVersione(autore, data)} (att);
+\path (mod) edge[loop above, trz] node[lbl,above] {salva()\\{}[dati mancanti o errati]\\/ evidenziaErrori()} (mod);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+{\footnotesize\raggedright\textit{Legenda:} pallino nero = stato iniziale; \texttt{entry} = azione eseguita all'ingresso nello stato; \texttt{do} = attivit\`a svolta mentre l'oggetto \`e nello stato; etichetta delle transizioni: \texttt{evento(parametri) [guardia] / azione}. Non c'\`e uno stato finale perch\'e le schede non vengono distrutte. Gli eventi corrispondono ai messaggi dei diagrammi di sequenza di UC05, UC10 e UC12.\par}
+
+\bigskip
+\noindent\textbf{Diagramma di stato -- AvvisoSOS}\par\smallskip
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.3\textheight}
+\begin{tikzpicture}[font=\scriptsize]
+% ---------- Stati ----------
+\node[iniz] (i) at (0,-1.9) {};
+\node[stato] (inv) at (9.5,0) {\textbf{Inviato}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``Inviato'')\end{tabular}};
+\node[stato] (att) at (9.5,-3.8) {\textbf{In attesa}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``In attesa'')\end{tabular}};
+\node[stato] (ric) at (19,0) {\textbf{Ricevuto}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``Ricevuto'')\end{tabular}};
+
+% ---------- Transizioni ----------
+\draw[trz] (i) |- node[lbl,above,pos=0.75,text width=4.6cm] {confermaInvio()\\{}[connessione disponibile]\\/ inviaAvviso(coord)} (inv.west);
+\draw[trz] (i) |- node[lbl,below,pos=0.75,text width=4.6cm] {confermaInvio()\\{}[connessione assente]\\/ accodaAvviso(coord)} (att.west);
+\draw[trz] (att) -- node[lbl,right,text width=4.2cm] {when(connessione disponibile)\\/ inviaAvviso(coord)} (inv);
+\draw[trz] (inv) -- node[lbl,above,text width=4.2cm] {notificaConsegna()} (ric);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+{\footnotesize\raggedright\textit{Legenda:} \texttt{when(\dots)} = evento di cambiamento; \texttt{notificaConsegna()} = segnale asincrono inviato dal server. Gli eventi corrispondono ai messaggi del diagramma di sequenza di UC14.\par}
+\end{landscape}
+\restoregeometry
+
+% ============================================================
+% VISTA FISICA: COMPONENT DIAGRAM e DEPLOYMENT DIAGRAM
+% ============================================================
+\tikzset{
+  cmpbox/.style={draw, fill=white, minimum width=4.6cm, minimum height=1.5cm,
+    align=center, text width=4.2cm, inner sep=3pt, font=\scriptsize,
+    execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
+  dipc/.style={dashed, -{Stealth[length=2mm]}, thick},
+  etc/.style={font=\scriptsize, fill=white, inner sep=1pt, align=center},
+}
+% \cmp{id}{x,y}{nome}{dettagli}: componente UML (rettangolo con due linguette)
+\newcommand{\cmp}[4]{%
+  \node[cmpbox] (#1) at (#2) {{\tiny\guillemotleft \guillemotright}\\\textbf{#3}\\{\tiny #4}};
+  \draw[fill=white] ([xshift=-0.22cm,yshift=0.25cm]#1.west) rectangle ++(0.44,0.2);
+  \draw[fill=white] ([xshift=-0.22cm,yshift=-0.45cm]#1.west) rectangle ++(0.44,0.2);}
+% \nodoD{x1}{y1}{x2}{y2}{titolo}: nodo 3D del deployment diagram
+\newcommand{\nodoD}[5]{%
+  \draw[fill=white] (#1,#2) rectangle (#3,#4);
+  \draw[fill=gray!15] (#1,#4) -- (#3,#4) -- ($(#3,#4)+(0.4,0.4)$) -- ($(#1,#4)+(0.4,0.4)$) -- cycle;
+  \draw[fill=gray!30] (#3,#4) -- ($(#3,#4)+(0.4,0.4)$) -- ($(#3,#2)+(0.4,0.4)$) -- (#3,#2) -- cycle;
+  \node[anchor=north west, font=\scriptsize] at ($(#1,#4)+(0.15,-0.1)$) {#5};}
+
+\newgeometry{margin=1cm}
+\begin{landscape}
+\noindent\textbf{Component Diagram}\par\smallskip
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.84\textheight}
+\begin{tikzpicture}[font=\scriptsize]
+% ---------- Cornici ----------
+\draw[dashed, rounded corners=3pt] (-3.2,-8.2) rectangle (29.4,3.2);
+\node[anchor=north west, font=\scriptsize\bfseries] at (-3.1,3.1) {\guillemotleft package\guillemotright\ Applicazione Android};
+\draw[dashed, rounded corners=3pt] (-3,-1.6) rectangle (29.2,2.2);
+\node[anchor=north west, font=\scriptsize\bfseries] at (-2.9,2.1) {\guillemotleft package\guillemotright\ Funzioni dell'app};
+
+% ---------- Componenti dell'app: funzioni ----------
+\cmp{aut}{0,0}{Autenticazione e permessi}{GestoreAuth, GestorePermessi}
+\cmp{usc}{6.5,0}{Uscite, gruppi e materiali}{GestoreGruppi, GestoreUscite, GestoreMateriali}
+\cmp{con}{13,0}{Consultazione e report}{GestoreConsultazione, GestoreReport}
+\cmp{ril}{19.5,0}{Rilevamento}{GestoreSchede, GestoreContenuti, GestoreMisure}
+\cmp{com}{26,0}{Comunicazione}{GestoreSOS, GestoreChat}
+
+% ---------- Componenti dell'app: infrastruttura ----------
+\cmp{db}{0,-6}{Database locale}{MemoriaLocale (Room / SQLite)}
+\cmp{syn}{6.5,-6}{Sincronizzazione}{GestoreSincronizzazione, CodaSincronizzazione}
+\cmp{map}{13,-6}{Libreria mappe}{OpenStreetMap, mappe offline}
+
+% ---------- Componenti esterni ----------
+\cmp{llm}{13,6.5}{Assistente LLM locale}{Gemma, gi\`a sul dispositivo (opzionale)}
+\cmp{met}{19.5,6.5}{Servizio meteo}{parametri ambientali}
+\cmp{srv}{8,-12}{Server centrale}{ServerCentrale}
+\cmp{sen}{26,-12}{Sensori del dispositivo}{GPS, bussola, accelerometro, fotocamera, microfono}
+
+% ---------- Dipendenze ----------
+\draw[dipc] (con.north) -- (llm.south);
+\draw[dipc] (ril.north) -- (met.south);
+\draw[dipc] (usc.south) -- (map.north west);
+\draw[dipc] (con.south) -- (map.north);
+\draw[dipc] (ril.south west) -- (map.north east);
+\draw[dipc] (ril.south east) -- (sen.north west);
+\draw[dipc] (com.south) -- (sen.north);
+\draw[dipc] (0,-1.6) -- node[etc,right] {dati locali} (db.north);
+\draw[dipc] (6.5,-1.6) -- node[etc,right] {coda} (syn.north);
+\draw[dipc] (syn.west) -- (db.east);
+\draw[dipc] (syn.south) -- node[etc,left] {invio e ricezione dati} (6.5,-11.25);
+\draw[dipc] (9.7,-1.6) -- node[etc,right,pos=0.85] {comunicazione protetta} (9.7,-11.25);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+{\footnotesize\raggedright\textit{Legenda:} freccia tratteggiata = dipendenza (il componente di partenza usa quello di arrivo); una freccia che parte dal package \guillemotleft package\guillemotright\ Funzioni dell'app vale per tutti i suoi componenti. I componenti corrispondono ai gestori del diagramma delle classi. L'assistente LLM e i sensori sono forniti dal dispositivo.\par}
+\end{landscape}
+
+\begin{landscape}
+\noindent\textbf{Deployment Diagram}\par\smallskip
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.84\textheight}
+\begin{tikzpicture}[font=\scriptsize]
+% ---------- Nodi ----------
+\nodoD{0}{0}{12}{9}{\guillemotleft device\guillemotright\ \textbf{Smartphone / tablet Android} (studenti e docenti)}
+\nodoD{20}{0}{32}{9}{\guillemotleft server\guillemotright\ \textbf{Server centrale}}
+\nodoD{20}{12}{32}{14}{\guillemotleft servizio esterno\guillemotright\ \textbf{Servizio meteo}}
+
+% ---------- Componenti sui nodi ----------
+\cmp{app}{3.1,5.8}{Applicazione Android}{Java}
+\cmp{ldb}{8.9,5.8}{Database locale}{Room / SQLite}
+\cmp{lmp}{3.1,3}{Mappe offline}{OpenStreetMap}
+\cmp{lll}{8.9,3}{Assistente LLM locale}{Gemma (opzionale)}
+\node[font=\scriptsize, text width=11cm, align=center] at (6,0.9) {Sensori: GPS, bussola, accelerometro, fotocamera, microfono};
+
+\cmp{sau}{23.1,5.8}{Autenticazione}{account e ruoli}
+\cmp{ssy}{28.9,5.8}{Sincronizzazione}{dati e modifiche}
+\cmp{sms}{23.1,3}{Messaggi e avvisi}{chat e SOS}
+\cmp{sdb}{28.9,3}{Database centralizzato}{dati di tutti gli anni}
+
+% ---------- Collegamenti ----------
+\draw[thick] (12.4,4.5) -- node[etc,above,text width=6cm] {Internet, quando disponibile\\} node[etc,pos=0.1,below] {1..*} node[etc,pos=0.9,below] {1} (20,4.5);
+\draw[thick] (12.4,9.4) -- node[etc,above,sloped] {parametri ambientali} (20,12.4);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+{\footnotesize\raggedright\textit{Legenda:} i parallelepipedi sono i nodi fisici; i componenti sono allocati sul nodo in cui girano; la linea continua \`e il collegamento di rete. Il dispositivo funziona anche senza rete: i dati restano nel database locale e si sincronizzano al ritorno della connessione.\par}
+\end{landscape}
+\restoregeometry
+
+\end{document}
