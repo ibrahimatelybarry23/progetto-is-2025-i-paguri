@@ -6,9 +6,9 @@ Nota: il PDF `2026_IS_09.pdf` ha 56 slide (*Progettazione del Software* / *UML p
 La struttura predisposta in `consegna/D5_I_paguri/main.tex` (Sezioni 2–7) deriva dalle 5 attività di progettazione (sl. 8 e 56) e dagli attributi di qualità della progettazione (sl. 45–55):
 
 Slide 8 e 56, "Progettazione: Attività":
-1. **Architettura di sistema**: decidere cosa sarà realizzato a livello hardware e cosa a livello software (sl. 8, 56 — "Visti oggi")
+1. **Architettura di sistema**: decidere cosa sarà realizzato a livello hardware e cosa a livello software (sl. 8)
 2. **Architettura software**: include la divisione del sistema in sottosistemi e la decisione su come i sottosistemi interagiranno (sl. 8, 56 — "Visti oggi")
-3. **Progettazione delle strutture dati** (sl. 8, 56 — "Next")
+3. **Progettazione delle strutture dati** (sl. 8, 56 — "Visti oggi": nella lezione corrisponde ai modelli di gestione dei dati, sl. 20–26)
 4. **Modelli UML per la progettazione dei singoli sottosistemi** (sl. 8, 56 — "Next")
 5. **Progettazione dell'interfaccia utente** (sl. 8, 56 — "Next")
 
@@ -76,4 +76,4 @@ A queste si aggiunge una sezione dedicata agli **attributi di qualità della pro
 
 ## Punti aperti / non definiti nelle slide
 - Nessun indice ufficiale del D5 è presente in `2026_IS_09.pdf`.
-- Le attività 3 (*Progettazione delle strutture dati*), 4 (*Modelli UML per la progettazione dei singoli sottosistemi*) e 5 (*Progettazione dell'interfaccia utente*) sono indicate come **Next** nella slide 56: i relativi dettagli dipendono da eventuali slide successive non ancora disponibili.
+- Nella slide 56 le attività 2 (*Architettura software*) e 3 (*Progettazione delle strutture dati*) sono "Visti oggi". Le attività 4 (*Modelli UML per la progettazione dei singoli sottosistemi*) e 5 (*Progettazione dell'interfaccia utente*) sono indicate come **Next**: i relativi dettagli dipendono da slide successive non ancora disponibili. L'attività 1 (*Architettura di sistema*) non ha l'etichetta.

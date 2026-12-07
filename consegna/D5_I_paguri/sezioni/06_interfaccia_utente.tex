@@ -1,3 +1,29 @@
 \section{Progettazione dell'interfaccia utente}
-% Attività 5 (slide 8): interfaccia utente. Anche questa è "Next" nella slide 56.
-% TODO: schermate principali per studente e docente, uso sul campo (RNF-09, RNF-10).
+
+\subsection{Principi di progettazione e usabilità sul campo}
+L'interfaccia grafica dell'applicazione è progettata per l'uso all'aperto durante le escursioni del Laboratorio in Campo, dove l'utente opera spesso in movimento, sotto luce solare diretta e in assenza di connessione dati. Le scelte di progettazione seguono i principi di usabilità e accessibilità e i vincoli di usabilità e conformità stabiliti nei requisiti non funzionali (\texttt{RNF-09}, \texttt{RNF-10}, \texttt{RNF-17}, \texttt{RNF-18}).
+
+\subsubsection*{Carico cognitivo e percezione visiva}
+La memoria a breve termine gestisce in media $7 \pm 2$ unità informative contemporaneamente. Per evitare sovraccarichi durante la raccolta dati, la barra di navigazione principale contiene quattro sezioni e ogni scheda di rilevamento raggruppa i campi in blocchi brevi e ordinati in una singola colonna verticale. Questa disposizione elimina l'allineamento ambiguo tra etichette, campi di testo e pulsanti su schermi mobili di dimensioni diverse. I comandi frequenti dispongono di aree tattili ampie e ben distanziate per ridurre gli errori di tocco sul terreno.
+
+\subsubsection*{Semplicità, consistenza e feedback immediato}
+Cinque principi guidano la struttura di tutte le schermate:
+\begin{itemize}
+    \item \emph{Semplicità}: i moduli per le quattro discipline usano menu a tendina preimpostati (\texttt{RF-06}) e autocompletamento locale dei nomi scientifici (\texttt{RF-26}), riducendo la digitazione manuale.
+    \item \emph{Feedback immediato}: ogni salvataggio su database locale mostra una conferma visiva entro 2 secondi (\texttt{RNF-02}); la fotocamera mostra subito l'anteprima dello scatto (\texttt{RF-23}) e il pannello GPS segnala lo stato di acquisizione delle coordinate (\texttt{RF-16}).
+    \item \emph{Consistenza}: la barra superiore, i colori di stato, le icone e la posizione del pulsante di salvataggio restano invariati tra una disciplina e l'altra.
+    \item \emph{Visibilità delle azioni}: le funzioni primarie (nuovo rilevamento, registrazione vocale, foto, SOS) sono esposte direttamente nella schermata attiva senza passaggi nascosti.
+    \item \emph{Flessibilità}: lo studente può salvare rilevamenti incompleti come bozze (\texttt{RF-09}), scegliere tra acquisizione da sensori o inserimento manuale per la giacitura (\texttt{RF-19}) e filtrare o ordinare l'elenco dei campioni (\texttt{RF-13}).
+\end{itemize}
+
+\subsubsection*{Prevenzione e correzione degli errori}
+Prima dell'invio definitivo di una scheda, il sistema verifica formati, campi obbligatori, unità di misura e intervalli ammissibili (\texttt{RF-11}), evidenziando il campo errato con un messaggio vicino all'input. Le operazioni critiche o irreversibili, come l'eliminazione di una bozza, la rimozione di un allegato o l'invio di un segnale SOS (\texttt{RF-28}), richiedono una conferma esplicita tramite finestra di dialogo. La modifica dei rilevamenti salvati non sovrascrive i dati precedenti, ma conserva lo storico delle versioni con autore, data e ora (\texttt{RF-12}). Al primo avvio è disponibile un breve tutorial interattivo per consentire a un nuovo utente di registrare un rilevamento senza assistenza (\texttt{RNF-09}), affiancato dalle guide consultabili offline (\texttt{RF-32}).
+
+\subsubsection*{Accessibilità, leggibilità all'aperto e consenso privacy}
+I testi e i controlli adottano caratteri ad alta leggibilità e un rapporto di contrasto elevato tra sfondo chiaro e testo scuro per mantenere i contenuti leggibili alla luce diretta del sole (\texttt{RNF-10}). Poiché circa l'8\% degli uomini e lo 0,5\% delle donne presenta difficoltà nel distinguere il rosso dal verde, nessun segnale di stato si affida al solo colore: gli stati dei rilevamenti (\emph{Bozza}, \emph{In coda}, \emph{Sincronizzato}) e gli avvisi di errore associano sempre un'icona riconoscibile e un'etichetta testuale esplicita. Tutte le icone includono descrizioni testuali compatibili con i lettori di schermo Android (TalkBack), mentre le note vocali (\texttt{RF-22}) offrono un canale alternativo alla tastiera.
+
+Al primo accesso, l'app mostra l'informativa sul trattamento dei dati personali e richiede il consenso esplicito dell'utente (\texttt{RNF-17}). I permessi di sistema per GPS, fotocamera e microfono sono richiesti nel momento in cui l'utente avvia la relativa funzione, chiarendo che la posizione viene salvata solo alla registrazione di un rilevamento o all'invio di un SOS (\texttt{RNF-18}).
+
+\subsection{Architettura di navigazione e accesso per ruolo}
+All'avvio, l'applicazione verifica la presenza di una sessione locale valida (\texttt{RF-01}). Se la sessione manca, l'utente accede tramite e-mail istituzionale, accetta l'informativa sulla privacy al primo utilizzo e può seguire o saltare il tutorial iniziale. Dopo l'autenticazione, il sistema indirizza l'utente all'area corrispondente al proprio ruolo (\texttt{RF-02}), separando i percorsi operativi di Studente e Docente.
+% TODO: inserire la figura TikZ fig:navigazione-ruoli (il codice incollato era troncato).
