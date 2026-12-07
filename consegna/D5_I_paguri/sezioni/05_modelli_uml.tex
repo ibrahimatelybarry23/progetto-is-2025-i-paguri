@@ -1,31 +1,12 @@
-\documentclass[a4paper,12pt]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[italian]{babel}
-\usepackage[a4paper,margin=2cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
-\usepackage{float}
-
-% Grafici TikZ
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,patterns,positioning}
-
-% Macro per i diagrammi di sequenza (definite una sola volta)
-\providecommand{\ucmsg}[4]{\draw[-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
-\providecommand{\ucret}[4]{\draw[dashed,-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
-
-\title{Sarmate.net}
-\author{}
-\date{}
-
-\begin{document}
-
 \section{Modelli UML dei sottosistemi}
 % Attività 4 (slide 8): modelli UML per la progettazione dei singoli sottosistemi.
 % Le slide 56 indicano questa attività come "Next": i diagrammi da usare vanno
 % confermati con le slide successive. Riferimento: i casi d'uso UC01-UC15 del D3.
 % TODO: diagramma delle classi, diagrammi di sequenza e di stato per i sottosistemi principali.
+% Macro per i diagrammi di sequenza
+\providecommand{\ucmsg}[4]{\draw[-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+\providecommand{\ucret}[4]{\draw[dashed,-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
+
 \subsection{Diagrammi di Sequenza}
 I diagrammi UML riportati di seguito sono stati realizzati con riferimento alla sezione 2.2 del documento D3.
 
@@ -1048,19 +1029,6 @@ Sezione Utenti:
 
 %% Diagramma delle Classi: modella la struttura statica del sistema, definendo classi, attributi, metodi e relazioni (associazioni con molteplicità, aggregazioni, composizioni ed ereditarietà)
 
-% Grafici TikZ
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,patterns,positioning,shapes.multipart}
-
-% Macro per i diagrammi di sequenza (definite una sola volta)
-\providecommand{\ucmsg}[4]{\draw[-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
-\providecommand{\ucret}[4]{\draw[dashed,-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
-
-\title{Sarmate.net}
-\author{}
-\date{}
-
-\begin{document}
 
 
 % ============================================================
@@ -1088,51 +1056,42 @@ Sezione Utenti:
   dep/.style={dashed,-{Stealth[length=2mm]}},
 }
 
-\newgeometry{margin=1cm}
-\begin{landscape}
+
+\clearpage
 \noindent\textbf{Diagramma delle classi -- entit\`a del dominio}\par\smallskip
 \begin{center}
-\begin{adjustbox}{max width=\linewidth,max totalheight=0.86\textheight}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.80\textheight}
 \begin{tikzpicture}[font=\scriptsize]
-  % ---------- Riga 0 ----------
-  \cls{spe}{0,0}{Specie}{-nomeScientifico: String}{\strut}
-  \cls{imp}{5.2,0}{ImpostazioniUscita}{-mappaAttiva: Boolean\\-limitazioniGPS: String}{\strut}
-  \cls{itn}{10.4,0}{Itinerario}{-percorso: Lista<Coordinate>}{\strut}
-  \clsa{ute}{15.6,0}{Utente}{-id: Int\\-nome: String\\-email: String\\-password: String}{\strut}
-  \cls{con}{20.8,0}{Conversazione}{-id: Int}{\strut}
-  \cls{msg}{26,0}{Messaggio}{-testo: String\\-dataOra: DateTime\\-stato: StatoMessaggio}{\strut}
-  % ---------- Riga 1 ----------
-  \cls{lis}{0,-4.18}{ListaTassonomica}{-nome: String\\-tipo: String}{\strut}
-  \cls{usc}{5.2,-4.18}{Uscita}{-data: Date\\-area: String\\-pubblicata: Boolean}{\strut}
-  \cls{doc}{10.4,-4.18}{Docente}{\strut}{\strut}
-  \cls{sos}{15.6,-4.18}{AvvisoSOS}{-coordinate: Coordinate\\-dataOra: DateTime\\-stato: StatoAvviso}{\strut}
-  \cls{stu}{20.8,-4.18}{Studente}{\strut}{\strut}
-  \cls{ann}{26,-4.18}{Annotazione}{-scritte: String\\-disegni: Immagine}{\strut}
-  % ---------- Riga 2 ----------
-  \cls{mat}{0,-8.36}{Materiale}{-nomeFile: String\\-formato: String}{\strut}
-  \cls{rep}{5.2,-8.36}{Report}{-contenuti: Lista\\-sintesi: String\\-formato: String\\-dataUltimaSync: Date}{\strut}
-  \cls{stp}{10.4,-8.36}{Stop}{-posizione: Coordinate\\-ordine: Int}{\strut}
-  \cls{gru}{15.6,-8.36}{Gruppo}{-nome: String\\-disciplina: String}{\strut}
-  \cls{foto}{26,-8.36}{Foto}{-file: Immagine}{\strut}
-  % ---------- Riga 3 ----------
-  \cls{pun}{5.2,-12.54}{PuntoGeografico}{-latitudine: Real\\-longitudine: Real\\-data: Date\\-osservazioni: String}{\strut}
-  \cls{par}{10.4,-12.54}{ParametriAmbientali}{-valori: Lista\\-fonte: String\\-orario: Time}{\strut}
-  \cls{sch}{15.6,-12.54}{SchedaRilevamento}{-disciplina: String\\-data: Date\\-ora: Time\\-stato: StatoScheda\\-nomeSpecie: String}{\strut}
-  \clsa{cnt}{20.8,-12.54}{Contenuto}{-data: Date\\-ora: Time\\-coordinate: Coordinate\\-autore: String}{\strut}
-  \cls{nt}{26,-12.54}{NotaTestuale}{-testo: String}{\strut}
-  % ---------- Riga 4 ----------
-  \cls{gia}{10.4,-16.72}{Giacitura}{-direzione: Real\\-inclinazione: Real\\-modalita: Modalita}{\strut}
-  \cls{ver}{15.6,-16.72}{VersioneScheda}{-numero: Int\\-autore: String\\-data: Date\\-dati: Lista}{\strut}
-  \cls{nv}{26,-16.72}{NotaVocale}{-fileAudio: Audio}{\strut}
-
-  % ---------- Generalizzazioni ----------
+  \cls{spe}{0,-0.0}{Specie}{-nomeScientifico: String}{\strut}
+  \cls{lis}{4.8,-0.0}{ListaTassonomica}{-nome: String\\-tipo: String}{\strut}
+  \cls{imp}{9.6,-0.0}{ImpostazioniUscita}{-mappaAttiva: Boolean\\-limitazioniGPS: String}{\strut}
+  \cls{itn}{14.4,-0.0}{Itinerario}{-percorso: Lista<Coordinate>}{\strut}
+  \cls{mat}{0,-3.9}{Materiale}{-nomeFile: String\\-formato: String}{\strut}
+  \cls{usc}{4.8,-3.9}{Uscita}{-data: Date\\-area: String\\-pubblicata: Boolean}{\strut}
+  \cls{stp}{9.6,-3.9}{Stop}{-posizione: Coordinate\\-ordine: Int}{\strut}
+  \cls{pun}{14.4,-3.9}{PuntoGeografico}{-latitudine: Real\\-longitudine: Real\\-data: Date\\-osservazioni: String}{\strut}
+  \cls{rep}{0,-7.8}{Report}{-contenuti: Lista\\-sintesi: String\\-formato: String\\-dataUltimaSync: Date}{\strut}
+  \cls{doc}{4.8,-7.8}{Docente}{\strut}{\strut}
+  \cls{gru}{9.6,-7.8}{Gruppo}{-nome: String\\-disciplina: String}{\strut}
+  \cls{sch}{14.4,-7.8}{SchedaRilevamento}{-disciplina: String\\-data: Date\\-ora: Time\\-stato: StatoScheda\\-nomeSpecie: String}{\strut}
+  \cls{sos}{0,-11.7}{AvvisoSOS}{-coordinate: Coordinate\\-dataOra: DateTime\\-stato: StatoAvviso}{\strut}
+  \cls{stu}{4.8,-11.7}{Studente}{\strut}{\strut}
+  \cls{gia}{9.6,-11.7}{Giacitura}{-direzione: Real\\-inclinazione: Real\\-modalita: Modalita}{\strut}
+  \cls{par}{14.4,-11.7}{ParametriAmbientali}{-valori: Lista\\-fonte: String\\-orario: Time}{\strut}
+  \clsa{ute}{0,-15.6}{Utente}{-id: Int\\-nome: String\\-email: String\\-password: String}{\strut}
+  \cls{con}{4.8,-15.6}{Conversazione}{-id: Int}{\strut}
+  \cls{ver}{9.6,-15.6}{VersioneScheda}{-numero: Int\\-autore: String\\-data: Date\\-dati: Lista}{\strut}
+  \clsa{cnt}{14.4,-15.6}{Contenuto}{-data: Date\\-ora: Time\\-coordinate: Coordinate\\-autore: String}{\strut}
+  \cls{msg}{0,-19.5}{Messaggio}{-testo: String\\-dataOra: DateTime\\-stato: StatoMessaggio}{\strut}
+  \cls{nv}{4.8,-19.5}{NotaVocale}{-fileAudio: Audio}{\strut}
+  \cls{nt}{9.6,-19.5}{NotaTestuale}{-testo: String}{\strut}
+  \cls{foto}{14.4,-19.5}{Foto}{-file: Immagine}{\strut}
+  \cls{ann}{14.4,-23.4}{Annotazione}{-scritte: String\\-disegni: Immagine}{\strut}
   \draw[gen] (doc) -- (ute);
   \draw[gen] (stu) -- (ute);
   \draw[gen] (foto) -- (cnt);
   \draw[gen] (nt) -- (cnt);
   \draw[gen] (nv) -- (cnt);
-
-  % ---------- Composizioni e aggregazioni ----------
   \rel[comp]{lis}{spe}{1}{1..*}{}
   \rel[comp]{usc}{imp}{1}{1}{}
   \rel[comp]{usc}{itn}{1}{1}{}
@@ -1145,8 +1104,6 @@ Sezione Utenti:
   \rel[comp]{sch}{cnt}{1}{0..*}{}
   \rel[comp]{foto}{ann}{1}{0..*}{}
   \rel[comp]{con}{msg}{1}{0..*}{}
-
-  % ---------- Associazioni ----------
   \rel{doc}{usc}{1}{0..*}{organizza $\leftarrow$}
   \rel{doc}{gru}{1}{0..*}{crea $\to$}
   \rel{usc}{lis}{0..*}{0..*}{usa $\leftarrow$}
@@ -1158,79 +1115,72 @@ Sezione Utenti:
   \rel{sos}{stu}{0..*}{1}{invia $\leftarrow$}
   \rel{sos}{doc}{0..*}{1..*}{riceve}
   \rel{ute}{con}{2..*}{0..*}{partecipa $\to$}
-  \draw (msg.north) .. controls +(0,1.6) and +(0,1.6) .. node[pos=.12,above,font=\scriptsize]{0..*} node[pos=.88,above,font=\scriptsize]{1} node[midway,above,font=\tiny\itshape]{mittente} (ute.north);
+  \rel{msg}{ute}{0..*}{1}{mittente}
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
 {\footnotesize\raggedright\textit{Legenda:} rombo pieno = composizione, rombo vuoto = aggregazione, triangolo vuoto = generalizzazione. Gli attributi sono ricavati dai parametri dei messaggi dei diagrammi di sequenza.
 
 Inoltre, nel diagramma delle entit\`a il compartimento delle operazioni \`e lasciato vuoto: le operazioni sono assegnate alle classi di controllo (gestori), come mostrato nel diagramma successivo.\par}
-\end{landscape}
 
-\begin{landscape}
-\noindent\textbf{Diagramma delle classi -- gestori e componenti esterni}\par\smallskip
+\clearpage
+\noindent\textbf{Diagramma delle classi -- gestori (1/2): accesso, uscite, consultazione e report}\par\smallskip
 \begin{center}
-\begin{adjustbox}{max width=\linewidth,max totalheight=0.86\textheight}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.80\textheight}
 \begin{tikzpicture}[font=\scriptsize]
   \tikzset{umlclass/.append style={minimum width=5.0cm}}
-  % ---------- Riga 0 ----------
   \cls{gau}{0,0}{GestoreAuth}{\strut}{+faiLogin(email, pw)\\+verificaCredenziali(email, pw)\\+esitoLogin(esito)}
-  \cls{ggr}{6.4,0}{GestoreGruppi}{\strut}{+creaGruppo(nome, disciplina, studenti)\\+mostraGruppoCreato()}
-  \cls{gus}{12.8,0}{GestoreUscite}{\strut}{+creaUscita(data, area)\\+selezionaUscitaPubblicata(idUscita)\\+tracciaItinerarioEStop(itinerario, stop)\\+assegnaStopAGruppi(stop, idGruppi)\\+impostaRegoleGPS(mappa, limitazioni)\\+pubblicaUscita()\\+conservaSulDispositivo(datiUscita)}
-  \cls{gma}{19.2,0}{GestoreMateriali}{\strut}{+apriSezioneMateriali(idUscita)\\+caricaFile(file)\\+verificaFormato(file)\\+selezionaListeEVariabili(liste, var.)\\+cercaNelleListeLocali(prefisso)\\+inserisciNomeInScheda(nome)}
-  \cls{gsc}{25.6,0}{GestoreSchede}{\strut}{+selezionaNuovoRilevamento(idStop)\\+compilaCampi(dati)\\+salvaComeBozza()\\+validaCampi(obbligatori, formati, unit\`a)\\+salvaSchedaSulDispositivo(scheda)\\+salvaNuovaVersione(autore, data)\\+richiediStoricoVersioni(id)}
-  % ---------- Riga 1 ----------
+  \cls{ggr}{5.8,0}{GestoreGruppi}{\strut}{+creaGruppo(nome, disciplina, studenti)\\+mostraGruppoCreato()}
+  \cls{gus}{11.6,0}{GestoreUscite}{\strut}{+creaUscita(data, area)\\+selezionaUscitaPubblicata(idUscita)\\+tracciaItinerarioEStop(itinerario, stop)\\+assegnaStopAGruppi(stop, idGruppi)\\+impostaRegoleGPS(mappa, limitazioni)\\+pubblicaUscita()\\+conservaSulDispositivo(datiUscita)}
   \cls{mem}{0,-5.4}{MemoriaLocale}{\strut}{+salvaSessione(token)}
-  \cls{gco}{6.4,-5.4}{GestoreConsultazione}{\strut}{+scegliSezione(sezione)\\+caricaContenutiLocali(sezione)\\+richiediStorico(criteri)\\+leggiDettagli(selezione)}
-  \cls{srv}{12.8,-5.4}{ServerCentrale}{\strut}{+salvaGruppo(datiGruppo)\\+salvaUscita(datiUscita)\\+salvaMaterialiUscita(idUscita, ...)\\+richiediMaterialiEsistenti(idUscita)\\+scaricaDatiStorici(criteri)\\+registraDati(dati)\\+richiediModifiche(ultimaSync)\\+inviaAvviso(coord)\\+inviaMessaggio(testo)}
-  \cls{gsos}{19.2,-5.4}{GestoreSOS}{\strut}{+premiPulsanteSOS()\\+accodaAvviso(coord)\\+mostraStato(stato)}
-  \cls{met}{25.6,-5.4}{ServizioMeteo}{\strut}{+richiediParametriAmbientali(coord)}
-  % ---------- Riga 2 ----------
-  \cls{grp}{0,-10.8}{GestoreReport}{\strut}{+generaReport()\\+integraNelReport(testo)\\+creaFile(report, formato)\\+salvaOCondividi(file)}
-  \cls{gch}{6.4,-10.8}{GestoreChat}{\strut}{+apriChat()\\+scegliDestinatari(destinatari)\\+accodaMessaggio(messaggio)\\+mostraStato(stato)}
-  \cls{gsy}{12.8,-10.8}{GestoreSincronizzazione}{\strut}{+rilevaConnessione()\\+inviaDatiInCoda(dati)\\+mantieniInCoda(dati)\\+gestisciConflitto()\\+aggiornaStatoDati()\\+aggiornaDataUltimaSync()}
-  \cls{gmi}{19.2,-10.8}{GestoreMisure}{\strut}{+richiediRegistrazionePosizione()\\+salvaPunto(coord, data, gruppo, oss.)\\+selezionaMisuraGiacitura()\\+salvaInScheda(dir, incl, modalit\`a)}
-  \cls{sen}{25.6,-10.8}{SensoriDispositivo}{\strut}{+leggiPosizione()\\+attivaBussolaEClinometro()\\+richiediMedia()}
-  % ---------- Riga 3 ----------
-  \cls{llm}{0,-16}{AssistenteLLMLocale}{\strut}{+generaSintesi(datiReport)}
-  \cls{gpe}{6.4,-16}{GestorePermessi}{\strut}{+verificaPermessi(sezione)\\+verificaPermessoEsportazione()\\+filtraPerPermessi(utente)\\+verificaPermessiModifica(id)}
-  \cls{cod}{12.8,-16}{CodaSincronizzazione}{-elementi: Lista\\-dataUltimaSync: Date}{+accodaPerSincronizzazione(dato)}
-  \cls{gct}{19.2,-16}{GestoreContenuti}{\strut}{+scegliTipoContenuto(tipo)\\+acquisisciContenuto(tipo)\\+associaMetadati(coord, data, ora)\\+aggiungiAnnotazioni(scritte, disegni)\\+salvaEAssociaARilevamento(contenuto)}
-
-  % ---------- Dipendenze ----------
+  \cls{srv}{5.8,-5.4}{ServerCentrale}{\strut}{+salvaGruppo(datiGruppo)\\+salvaUscita(datiUscita)\\+salvaMaterialiUscita(idUscita, ...)\\+richiediMaterialiEsistenti(idUscita)\\+scaricaDatiStorici(criteri)\\+registraDati(dati)\\+richiediModifiche(ultimaSync)\\+inviaAvviso(coord)\\+inviaMessaggio(testo)}
+  \cls{gma}{11.6,-5.4}{GestoreMateriali}{\strut}{+apriSezioneMateriali(idUscita)\\+caricaFile(file)\\+verificaFormato(file)\\+selezionaListeEVariabili(liste, var.)\\+cercaNelleListeLocali(prefisso)\\+inserisciNomeInScheda(nome)}
+  \cls{gco}{0,-10.8}{GestoreConsultazione}{\strut}{+scegliSezione(sezione)\\+caricaContenutiLocali(sezione)\\+richiediStorico(criteri)\\+leggiDettagli(selezione)}
+  \cls{gch}{5.8,-10.8}{GestoreChat}{\strut}{+apriChat()\\+scegliDestinatari(destinatari)\\+accodaMessaggio(messaggio)\\+mostraStato(stato)}
+  \cls{grp}{11.6,-10.8}{GestoreReport}{\strut}{+generaReport()\\+integraNelReport(testo)\\+creaFile(report, formato)\\+salvaOCondividi(file)}
+  \cls{gpe}{0,-16.2}{GestorePermessi}{\strut}{+verificaPermessi(sezione)\\+verificaPermessoEsportazione()\\+filtraPerPermessi(utente)\\+verificaPermessiModifica(id)}
+  \cls{llm}{11.6,-16.2}{AssistenteLLMLocale}{\strut}{+generaSintesi(datiReport)}
   \draw[dep] (gau) -- (mem);
   \draw[dep] (ggr) -- (srv);
   \draw[dep] (gus) -- (srv);
   \draw[dep] (gma) -- (srv);
   \draw[dep] (gco) -- (srv);
-  \draw[dep] (gsos) -- (srv);
   \draw[dep] (gch) -- (srv);
+  \draw[dep] (grp) -- (llm);
+
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+{\footnotesize\raggedright\textit{Legenda:} frecce tratteggiate = dipendenza (la classe di partenza usa quella di arrivo). Le operazioni dei gestori sono ricavate dai messaggi dei diagrammi di sequenza (messaggi dell'utente e messaggi a se stessi di \texttt{:AppClient}); le operazioni di server, sensori e servizi esterni sono i messaggi ricevuti da \texttt{:AppClient}. Tutti i gestori che salvano dati offline usano \texttt{CodaSincronizzazione}; \texttt{GestorePermessi} \`e usato da GestoreSchede, GestoreConsultazione, GestoreReport e GestoreChat.\par}
+
+
+\clearpage
+\noindent\textbf{Diagramma delle classi -- gestori (2/2): rilevamento, sincronizzazione ed emergenza}\par\smallskip
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.80\textheight}
+\begin{tikzpicture}[font=\scriptsize]
+  \tikzset{umlclass/.append style={minimum width=5.0cm}}
+  \cls{gsc}{0,0}{GestoreSchede}{\strut}{+selezionaNuovoRilevamento(idStop)\\+compilaCampi(dati)\\+salvaComeBozza()\\+validaCampi(obbligatori, formati, unit\`a)\\+salvaSchedaSulDispositivo(scheda)\\+salvaNuovaVersione(autore, data)\\+richiediStoricoVersioni(id)}
+  \cls{gct}{5.8,0}{GestoreContenuti}{\strut}{+scegliTipoContenuto(tipo)\\+acquisisciContenuto(tipo)\\+associaMetadati(coord, data, ora)\\+aggiungiAnnotazioni(scritte, disegni)\\+salvaEAssociaARilevamento(contenuto)}
+  \cls{gmi}{11.6,0}{GestoreMisure}{\strut}{+richiediRegistrazionePosizione()\\+salvaPunto(coord, data, gruppo, oss.)\\+selezionaMisuraGiacitura()\\+salvaInScheda(dir, incl, modalit\`a)}
+  \cls{met}{0,-5.4}{ServizioMeteo}{\strut}{+richiediParametriAmbientali(coord)}
+  \cls{sen}{5.8,-5.4}{SensoriDispositivo}{\strut}{+leggiPosizione()\\+attivaBussolaEClinometro()\\+richiediMedia()}
+  \cls{gsos}{11.6,-5.4}{GestoreSOS}{\strut}{+premiPulsanteSOS()\\+accodaAvviso(coord)\\+mostraStato(stato)}
+  \cls{cod}{0,-10.8}{CodaSincronizzazione}{-elementi: Lista\\-dataUltimaSync: Date}{+accodaPerSincronizzazione(dato)}
+  \cls{gsy}{5.8,-10.8}{GestoreSincronizzazione}{\strut}{+rilevaConnessione()\\+inviaDatiInCoda(dati)\\+mantieniInCoda(dati)\\+gestisciConflitto()\\+aggiornaStatoDati()\\+aggiornaDataUltimaSync()}
+  \cls{srv}{11.6,-10.8}{ServerCentrale}{\strut}{+salvaGruppo(datiGruppo)\\+salvaUscita(datiUscita)\\+salvaMaterialiUscita(idUscita, ...)\\+richiediMaterialiEsistenti(idUscita)\\+scaricaDatiStorici(criteri)\\+registraDati(dati)\\+richiediModifiche(ultimaSync)\\+inviaAvviso(coord)\\+inviaMessaggio(testo)}
+  \draw[dep] (gsos) -- (srv);
   \draw[dep] (gsy) -- (srv);
   \draw[dep] (gsc) -- (met);
   \draw[dep] (gsos) -- (sen);
   \draw[dep] (gmi) -- (sen);
   \draw[dep] (gct) -- (sen);
-  \draw[dep] (grp) -- (llm);
   \draw (gsy) -- node[pos=.15,auto,font=\scriptsize]{1} node[pos=.85,auto,font=\scriptsize]{1} (cod);
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
-{\footnotesize\raggedright\textit{Legenda:} frecce tratteggiate = dipendenza (la classe di partenza usa quella di arrivo). Le operazioni dei gestori sono ricavate dai messaggi dei diagrammi di sequenza (messaggi dell'utente e messaggi a se stessi di \texttt{:AppClient}); le operazioni di server, sensori e servizi esterni sono i messaggi ricevuti da \texttt{:AppClient}. Tutti i gestori che salvano dati offline usano \texttt{CodaSincronizzazione}; \texttt{GestorePermessi} \`e usato da GestoreSchede, GestoreConsultazione, GestoreReport e GestoreChat.\par}
-\end{landscape}
-\restoregeometry
+{\footnotesize\raggedright\textit{Legenda:} come nel diagramma precedente. \texttt{ServerCentrale} compare in entrambi i diagrammi perch\'e \`e usato da gestori di entrambi i gruppi.\par}
 
-%% Diagrammi di Stato (Statechart): rappresentano il ciclo di vita degli oggetti di una classe attraverso stati, eventi e transizioni (incluse eventuali azioni entry/exit)
-
-
-% Macro per i diagrammi di sequenza (definite una sola volta)
-\providecommand{\ucmsg}[4]{\draw[-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
-\providecommand{\ucret}[4]{\draw[dashed,-{Stealth[length=2mm]}] (#2,#1) -- node[above,font=\scriptsize,inner sep=1pt]{#4} (#3,#1);}
-
-\title{Sarmate.net}
-\author{}
-\date{}
-
-\begin{document}
 
 % ============================================================
 % DIAGRAMMI DI STATO
@@ -1245,58 +1195,59 @@ Inoltre, nel diagramma delle entit\`a il compartimento delle operazioni \`e lasc
     execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
 }
 
-\newgeometry{margin=1cm}
-\begin{landscape}
+
+
+\clearpage
 \noindent\textbf{Diagramma di stato -- SchedaRilevamento}\par\smallskip
 \begin{center}
-\begin{adjustbox}{max width=\linewidth,max totalheight=0.5\textheight}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.78\textheight}
 \begin{tikzpicture}[font=\scriptsize]
 % ---------- Stati ----------
-\node[iniz] (i) at (0,0) {};
-\node[stato] (comp) at (8,0) {\textbf{In compilazione}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraScheda(campi, metadati)\\do / compilaCampi(dati)\end{tabular}};
-\node[stato] (att) at (19.5,0) {\textbf{In attesa di sincronizzazione}\nodepart{second}\begin{tabular}{@{}l@{}}entry / accodaPerSincronizzazione(scheda)\end{tabular}};
-\node[stato] (mod) at (31,0) {\textbf{In modifica}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraScheda(valoriAttuali)\\do / modificaCampi(nuoviDati)\end{tabular}};
-\node[stato] (boz) at (8,-5.5) {\textbf{Bozza}\nodepart{second}\begin{tabular}{@{}l@{}}entry / salvaInElencoBozze(scheda)\end{tabular}};
-\node[stato] (syn) at (19.5,-5.5) {\textbf{Sincronizzata}\nodepart{second}\begin{tabular}{@{}l@{}}entry / aggiornaStatoDati()\\entry / aggiornaDataUltimaSync()\end{tabular}};
+\node[iniz] (i) at (-3.6,2.6) {};
+\node[stato] (comp) at (0,0) {\textbf{In compilazione}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraScheda(campi, metadati)\\do / compilaCampi(dati)\end{tabular}};
+\node[stato] (att) at (11.5,0) {\textbf{In attesa di sincronizzazione}\nodepart{second}\begin{tabular}{@{}l@{}}entry / accodaPerSincronizzazione(scheda)\end{tabular}};
+\node[stato] (boz) at (0,-6) {\textbf{Bozza}\nodepart{second}\begin{tabular}{@{}l@{}}entry / salvaInElencoBozze(scheda)\end{tabular}};
+\node[stato] (syn) at (11.5,-6) {\textbf{Sincronizzata}\nodepart{second}\begin{tabular}{@{}l@{}}entry / aggiornaStatoDati()\\entry / aggiornaDataUltimaSync()\end{tabular}};
+\node[stato] (mod) at (11.5,-12) {\textbf{In modifica}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraScheda(valoriAttuali)\\do / modificaCampi(nuoviDati)\end{tabular}};
 
 % ---------- Transizioni ----------
-\draw[trz] (i) -- node[lbl,above,text width=5.4cm] {selezionaNuovoRilevamento(idStop)\\/ precompilaMetadati(data, ora, gruppo, stop)} (comp);
+\draw[trz] (i) |- node[lbl,above,pos=0.2,text width=5.4cm,xshift=2.2cm] {selezionaNuovoRilevamento(idStop)\\/ precompilaMetadati(data, ora, gruppo, stop)} (comp.west);
 \path (comp) edge[loop above, trz] node[lbl,above] {premiSalva()\\{}[campi mancanti o errati]\\/ evidenziaErrori()} (comp);
 \draw[trz] ([xshift=-0.9cm]comp.south) -- node[lbl,left,text width=2.4cm] {salvaComeBozza()} ([xshift=-0.9cm]boz.north);
 \draw[trz] ([xshift=0.9cm]boz.north) -- node[lbl,right,text width=2.4cm] {apriBozza()} ([xshift=0.9cm]comp.south);
 \draw[trz] (comp) -- node[lbl,above,text width=4.8cm] {premiSalva()\\{}[campi validi]\\/ salvaSchedaSulDispositivo(scheda)} (att);
 \path (att) edge[loop above, trz] node[lbl,above,text width=5cm] {inviaDatiInCoda(dati)\\{}[connessione interrotta]\\/ mantieniInCoda(dati)} (att);
 \draw[trz] (att) -- node[lbl,right,text width=3.8cm] {inviaDatiInCoda(dati)\\{}[connessione attiva]} (syn);
-\draw[trz] (syn.east) -| node[lbl,pos=0.25,above,text width=4.5cm] {selezionaERichiediModifica(id)\\{}[rilevamento modificabile]} (mod.south);
-\draw[trz] (mod) -- node[lbl,above,text width=4.8cm] {salva()\\{}[dati validi]\\/ salvaNuovaVersione(autore, data)} (att);
-\path (mod) edge[loop above, trz] node[lbl,above] {salva()\\{}[dati mancanti o errati]\\/ evidenziaErrori()} (mod);
+\draw[trz] (syn) -- node[lbl,right,text width=4.2cm] {selezionaERichiediModifica(id)\\{}[rilevamento modificabile]} (mod);
+\draw[trz] (mod.east) -- ++(1.4,0) |- node[lbl,pos=0.25,right,text width=3.2cm] {salva()\\{}[dati validi]\\/ salvaNuovaVersione(autore, data)} (att.east);
+\path (mod) edge[loop below, trz] node[lbl,below] {salva()\\{}[dati mancanti o errati]\\/ evidenziaErrori()} (mod);
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
 {\footnotesize\raggedright\textit{Legenda:} pallino nero = stato iniziale; \texttt{entry} = azione eseguita all'ingresso nello stato; \texttt{do} = attivit\`a svolta mentre l'oggetto \`e nello stato; etichetta delle transizioni: \texttt{evento(parametri) [guardia] / azione}. Non c'\`e uno stato finale perch\'e le schede non vengono distrutte. Gli eventi corrispondono ai messaggi dei diagrammi di sequenza di UC05, UC10 e UC12.\par}
 
-\bigskip
+
+\clearpage
 \noindent\textbf{Diagramma di stato -- AvvisoSOS}\par\smallskip
 \begin{center}
-\begin{adjustbox}{max width=\linewidth,max totalheight=0.3\textheight}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.5\textheight}
 \begin{tikzpicture}[font=\scriptsize]
 % ---------- Stati ----------
-\node[iniz] (i) at (0,-1.9) {};
-\node[stato] (inv) at (9.5,0) {\textbf{Inviato}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``Inviato'')\end{tabular}};
-\node[stato] (att) at (9.5,-3.8) {\textbf{In attesa}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``In attesa'')\end{tabular}};
-\node[stato] (ric) at (19,0) {\textbf{Ricevuto}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``Ricevuto'')\end{tabular}};
+\node[iniz] (i) at (-7.2,-5.2) {};
+\node[stato] (ric) at (0,0) {\textbf{Ricevuto}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``Ricevuto'')\end{tabular}};
+\node[stato] (inv) at (0,-4.6) {\textbf{Inviato}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``Inviato'')\end{tabular}};
+\node[stato] (att) at (0,-9.2) {\textbf{In attesa}\nodepart{second}\begin{tabular}{@{}l@{}}entry / mostraStato(``In attesa'')\end{tabular}};
 
 % ---------- Transizioni ----------
-\draw[trz] (i) |- node[lbl,above,pos=0.75,text width=4.6cm] {confermaInvio()\\{}[connessione disponibile]\\/ inviaAvviso(coord)} (inv.west);
-\draw[trz] (i) |- node[lbl,below,pos=0.75,text width=4.6cm] {confermaInvio()\\{}[connessione assente]\\/ accodaAvviso(coord)} (att.west);
+\draw[trz] (i) |- node[lbl,above,pos=0.78,text width=4.6cm] {confermaInvio()\\{}[connessione disponibile]\\/ inviaAvviso(coord)} (inv.west);
+\draw[trz] (i) |- node[lbl,below,pos=0.78,text width=4.6cm] {confermaInvio()\\{}[connessione assente]\\/ accodaAvviso(coord)} (att.west);
 \draw[trz] (att) -- node[lbl,right,text width=4.2cm] {when(connessione disponibile)\\/ inviaAvviso(coord)} (inv);
-\draw[trz] (inv) -- node[lbl,above,text width=4.2cm] {notificaConsegna()} (ric);
+\draw[trz] (inv) -- node[lbl,right,text width=4.2cm] {notificaConsegna()} (ric);
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
 {\footnotesize\raggedright\textit{Legenda:} \texttt{when(\dots)} = evento di cambiamento; \texttt{notificaConsegna()} = segnale asincrono inviato dal server. Gli eventi corrispondono ai messaggi del diagramma di sequenza di UC14.\par}
-\end{landscape}
-\restoregeometry
+
 
 % ============================================================
 % VISTA FISICA: COMPONENT DIAGRAM e DEPLOYMENT DIAGRAM
@@ -1320,85 +1271,81 @@ Inoltre, nel diagramma delle entit\`a il compartimento delle operazioni \`e lasc
   \draw[fill=gray!30] (#3,#4) -- ($(#3,#4)+(0.4,0.4)$) -- ($(#3,#2)+(0.4,0.4)$) -- (#3,#2) -- cycle;
   \node[anchor=north west, font=\scriptsize] at ($(#1,#4)+(0.15,-0.1)$) {#5};}
 
-\newgeometry{margin=1cm}
-\begin{landscape}
+
+
+\clearpage
 \noindent\textbf{Component Diagram}\par\smallskip
 \begin{center}
-\begin{adjustbox}{max width=\linewidth,max totalheight=0.84\textheight}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.80\textheight}
 \begin{tikzpicture}[font=\scriptsize]
 % ---------- Cornici ----------
-\draw[dashed, rounded corners=3pt] (-3.2,-8.2) rectangle (29.4,3.2);
-\node[anchor=north west, font=\scriptsize\bfseries] at (-3.1,3.1) {\guillemotleft package\guillemotright\ Applicazione Android};
-\draw[dashed, rounded corners=3pt] (-3,-1.6) rectangle (29.2,2.2);
-\node[anchor=north west, font=\scriptsize\bfseries] at (-2.9,2.1) {\guillemotleft package\guillemotright\ Funzioni dell'app};
+\draw[dashed, rounded corners=3pt] (-3.2,-10.4) rectangle (15.4,3.4);
+\node[anchor=north west, font=\scriptsize\bfseries] at (-3.1,3.3) {\guillemotleft package\guillemotright\ Applicazione Android};
+\draw[dashed, rounded corners=3pt] (-3,-5.5) rectangle (15.2,2.4);
+\node[anchor=north west, font=\scriptsize\bfseries] at (-2.9,2.3) {\guillemotleft package\guillemotright\ Funzioni dell'app};
 
 % ---------- Componenti dell'app: funzioni ----------
-\cmp{aut}{0,0}{Autenticazione e permessi}{GestoreAuth, GestorePermessi}
-\cmp{usc}{6.5,0}{Uscite, gruppi e materiali}{GestoreGruppi, GestoreUscite, GestoreMateriali}
-\cmp{con}{13,0}{Consultazione e report}{GestoreConsultazione, GestoreReport}
-\cmp{ril}{19.5,0}{Rilevamento}{GestoreSchede, GestoreContenuti, GestoreMisure}
-\cmp{com}{26,0}{Comunicazione}{GestoreSOS, GestoreChat}
+\cmp{ril}{0,0}{Rilevamento}{GestoreSchede, GestoreContenuti, GestoreMisure}
+\cmp{com}{6,0}{Comunicazione}{GestoreSOS, GestoreChat}
+\cmp{con}{12,0}{Consultazione e report}{GestoreConsultazione, GestoreReport}
+\cmp{aut}{0,-3.6}{Autenticazione e permessi}{GestoreAuth, GestorePermessi}
+\cmp{usc}{6,-3.6}{Uscite, gruppi e materiali}{GestoreGruppi, GestoreUscite, GestoreMateriali}
 
 % ---------- Componenti dell'app: infrastruttura ----------
-\cmp{db}{0,-6}{Database locale}{MemoriaLocale (SQLite)}
-\cmp{syn}{6.5,-6}{Sincronizzazione}{GestoreSincronizzazione, CodaSincronizzazione}
-\cmp{map}{13,-6}{Libreria mappe}{OpenStreetMap, mappe offline}
+\cmp{db}{0,-8.2}{Database locale}{MemoriaLocale (SQLite)}
+\cmp{syn}{6,-8.2}{Sincronizzazione}{GestoreSincronizzazione, CodaSincronizzazione}
+\cmp{map}{12,-8.2}{Libreria mappe}{OpenStreetMap, mappe offline}
 
 % ---------- Componenti esterni ----------
-\cmp{llm}{13,6.5}{Assistente LLM locale}{Gemma, gi\`a sul dispositivo (opzionale)}
-\cmp{met}{19.5,6.5}{Servizio meteo}{parametri ambientali}
-\cmp{srv}{8,-12}{Server centrale}{ServerCentrale}
-\cmp{sen}{26,-12}{Sensori del dispositivo}{GPS, bussola, accelerometro, fotocamera, microfono}
+\cmp{met}{0,6.4}{Servizio meteo}{parametri ambientali}
+\cmp{sen}{6,6.4}{Sensori del dispositivo}{GPS, bussola, accelerometro, fotocamera, microfono}
+\cmp{llm}{12,6.4}{Assistente LLM locale}{Gemma, gi\`a sul dispositivo (opzionale)}
+\cmp{srv}{9,-13.2}{Server centrale}{ServerCentrale}
 
 % ---------- Dipendenze ----------
-\draw[dipc] (con.north) -- (llm.south);
 \draw[dipc] (ril.north) -- (met.south);
-\draw[dipc] (usc.south) -- (map.north west);
+\draw[dipc] (com.north) -- (sen.south);
+\draw[dipc] (ril.north east) -- (sen.south west);
+\draw[dipc] (con.north) -- (llm.south);
+\draw[dipc] (usc.south east) -- (map.north west);
 \draw[dipc] (con.south) -- (map.north);
-\draw[dipc] (ril.south west) -- (map.north east);
-\draw[dipc] (ril.south east) -- (sen.north west);
-\draw[dipc] (com.south) -- (sen.north);
-\draw[dipc] (0,-1.6) -- node[etc,right] {dati locali} (db.north);
-\draw[dipc] (6.5,-1.6) -- node[etc,right] {coda} (syn.north);
+\draw[dipc] (0,-5.5) -- node[etc,right] {dati locali} (db.north);
+\draw[dipc] (6,-5.5) -- node[etc,right] {coda} (syn.north);
 \draw[dipc] (syn.west) -- (db.east);
-\draw[dipc] (syn.south) -- node[etc,left] {invio e ricezione dati} (6.5,-11.25);
-\draw[dipc] (9.7,-1.6) -- node[etc,right,pos=0.85] {comunicazione protetta} (9.7,-11.25);
+\draw[dipc] (syn.south) -- node[etc,left] {invio e ricezione dati} (srv.north west);
+\draw[dipc] (9,-5.5) -- node[etc,right,pos=0.85] {comunicazione protetta} (srv.north);
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
 {\footnotesize\raggedright\textit{Legenda:} freccia tratteggiata = dipendenza (il componente di partenza usa quello di arrivo); una freccia che parte dal package \guillemotleft package\guillemotright\ Funzioni dell'app vale per tutti i suoi componenti. I componenti corrispondono ai gestori del diagramma delle classi. L'assistente LLM e i sensori sono forniti dal dispositivo.\par}
-\end{landscape}
 
-\begin{landscape}
+
+\clearpage
 \noindent\textbf{Deployment Diagram}\par\smallskip
 \begin{center}
-\begin{adjustbox}{max width=\linewidth,max totalheight=0.84\textheight}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.80\textheight}
 \begin{tikzpicture}[font=\scriptsize]
 % ---------- Nodi ----------
-\nodoD{0}{0}{12}{9}{\guillemotleft device\guillemotright\ \textbf{Smartphone / tablet Android} (studenti e docenti)}
-\nodoD{20}{0}{32}{9}{\guillemotleft server\guillemotright\ \textbf{Server centrale}}
-\nodoD{20}{12}{32}{14}{\guillemotleft servizio esterno\guillemotright\ \textbf{Servizio meteo}}
+\nodoD{0}{24}{14}{26.5}{\guillemotleft servizio esterno\guillemotright\ \textbf{Servizio meteo}}
+\nodoD{0}{12}{14}{21}{\guillemotleft device\guillemotright\ \textbf{Smartphone / tablet Android} (studenti e docenti)}
+\nodoD{0}{0}{14}{9}{\guillemotleft server\guillemotright\ \textbf{Server centrale}}
 
 % ---------- Componenti sui nodi ----------
-\cmp{app}{3.1,5.8}{Applicazione Android}{Java}
-\cmp{ldb}{8.9,5.8}{Database locale}{Room / SQLite}
-\cmp{lmp}{3.1,3}{Mappe offline}{OpenStreetMap}
-\cmp{lll}{8.9,3}{Assistente LLM locale}{Gemma (opzionale)}
-\node[font=\scriptsize, text width=11cm, align=center] at (6,0.9) {Sensori: GPS, bussola, accelerometro, fotocamera, microfono};
+\cmp{app}{3.6,17.8}{Applicazione Android}{Java}
+\cmp{ldb}{10.4,17.8}{Database locale}{Room / SQLite}
+\cmp{lmp}{3.6,15}{Mappe offline}{OpenStreetMap}
+\cmp{lll}{10.4,15}{Assistente LLM locale}{Gemma (opzionale)}
+\node[font=\scriptsize, text width=11cm, align=center] at (7,12.9) {Sensori: GPS, bussola, accelerometro, fotocamera, microfono};
 
-\cmp{sau}{23.1,5.8}{Autenticazione}{account e ruoli}
-\cmp{ssy}{28.9,5.8}{Sincronizzazione}{dati e modifiche}
-\cmp{sms}{23.1,3}{Messaggi e avvisi}{chat e SOS}
-\cmp{sdb}{28.9,3}{Database centralizzato}{dati di tutti gli anni}
+\cmp{sau}{3.6,5.8}{Autenticazione}{account e ruoli}
+\cmp{ssy}{10.4,5.8}{Sincronizzazione}{dati e modifiche}
+\cmp{sms}{3.6,3}{Messaggi e avvisi}{chat e SOS}
+\cmp{sdb}{10.4,3}{Database centralizzato}{dati di tutti gli anni}
 
 % ---------- Collegamenti ----------
-\draw[thick] (12.4,4.5) -- node[etc,above,text width=6cm] {Internet, quando disponibile\\} node[etc,pos=0.1,below] {1..*} node[etc,pos=0.9,below] {1} (20,4.5);
-\draw[thick] (12.4,9.4) -- node[etc,above,sloped] {parametri ambientali} (20,12.4);
+\draw[thick] (7,11.9) -- node[etc,right,text width=5cm] {Internet, quando disponibile} node[etc,pos=0.12,left] {1..*} node[etc,pos=0.88,left] {1} (7,9.5);
+\draw[thick] (7,21.5) -- node[etc,right,text width=4cm] {parametri ambientali} (7,24);
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
 {\footnotesize\raggedright\textit{Legenda:} i parallelepipedi sono i nodi fisici; i componenti sono allocati sul nodo in cui girano; la linea continua \`e il collegamento di rete. Il dispositivo funziona anche senza rete: i dati restano nel database locale e si sincronizzano al ritorno della connessione.\par}
-\end{landscape}
-\restoregeometry
-
-\end{document}

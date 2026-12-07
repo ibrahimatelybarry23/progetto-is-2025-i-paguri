@@ -1,4 +1,22 @@
 \section{Qualità della progettazione}
-% Slide 45-55: coesione (funzionale, sequenziale, di comunicazione, procedurale, temporale)
-% e accoppiamento (lasco o stretto).
-% TODO: valutare la coesione dei moduli e l'accoppiamento tra sottosistemi; motivare le scelte.
+
+La qualità della progettazione del sistema è valutata attraverso due attributi complementari: la coesione, che riguarda l'organizzazione interna di ciascun componente, e l'accoppiamento (\emph{coupling}), che misura quanto i componenti dipendono gli uni dagli altri.
+
+\subsection{Coesione dei moduli}
+
+La coesione misura quanto le parti di un componente stanno bene assieme e permette di rendere le modifiche locali al singolo modulo. Nella progettazione dell'app Android, i moduli sono organizzati privilegiando i livelli di coesione più alti:
+\begin{itemize}
+    \item \emph{coesione funzionale} (forte): ogni parte del modulo è necessaria solo per svolgere una specifica funzione. Rientrano in questo livello il modulo di acquisizione delle coordinate GPS (\texttt{RF-16}), il modulo di lettura di magnetometro e accelerometro per bussola e clinometro (\texttt{RF-18}) e il modulo di ricerca locale delle specie per l'autocompletamento offline (\texttt{RF-26}, \texttt{RNF-03});
+    \item \emph{coesione sequenziale} (forte): raggruppa operazioni che vengono eseguite sempre in sequenza, come il flusso di validazione dei campi (\texttt{RF-11}), salvataggio persistente su SQLite tramite Room (\texttt{RF-08}) e accodamento per la sincronizzazione (\texttt{RF-10});
+    \item \emph{coesione di comunicazione} (media): raggruppa elementi che operano sullo stesso insieme di dati, come il modulo dedicato alla gestione degli allegati multimediali del rilevamento, che associa fotografie con metadati (\texttt{RF-23}) e note vocali (\texttt{RF-22}) allo stesso campione.
+\end{itemize}
+
+\subsection{Accoppiamento tra sottosistemi}
+
+L'accoppiamento è una proprietà globale che misura quanto i componenti si usano a vicenda (da un minimo $U = \emptyset$ a un massimo $U = M \times M$ su $M$ componenti). La progettazione persegue l'accoppiamento lasco (\emph{loose coupling}), in modo che cambiamenti in un sottosistema non abbiano effetti forti sul comportamento degli altri.
+
+Per evitare l'accoppiamento stretto (\emph{tight coupling}) dovuto a variabili condivise o allo scambio diretto di informazioni di controllo, il sistema adotta due scelte:
+\begin{itemize}
+    \item \emph{decentralizzazione degli stati}: ciascun sottosistema mantiene il proprio stato interno invece di accedere a un'area dati globale condivisa;
+    \item \emph{comunicazione tramite passaggio di parametri ed eventi}: l'interfaccia utente, i moduli dei sensori, il livello di persistenza locale e il servizio di sincronizzazione comunicano attraverso interfacce esplicite, eventi \emph{broadcast} e uno schema JSON comune verso il server (\texttt{RF-10}).
+\end{itemize}

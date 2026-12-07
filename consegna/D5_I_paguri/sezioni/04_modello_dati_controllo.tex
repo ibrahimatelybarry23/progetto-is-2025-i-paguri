@@ -1,4 +1,4 @@
-\section{Progettazione delle strutture dati}
+\section{Modello dei dati e del controllo}
 
 \subsection{Modello di gestione dei dati}
 
@@ -9,11 +9,6 @@ Per gestire i due svantaggi principali del modello distribuito, la progettazione
     \item \emph{contratto comune dei dati}: per compensare l'assenza di un deposito centrale unico condiviso direttamente, client e server scambiano i dati secondo uno schema JSON comune, così che il database locale Room e il server rappresentino ogni rilevamento con gli stessi campi (autore, data e ora, coordinate GPS, disciplina e stato di sincronizzazione);
     \item \emph{identificativi univoci e versionamento}: per gestire la ridondanza dei dati replicati tra più dispositivi offline ed evitare sovrascritture durante la sincronizzazione (\texttt{RF-10}), ogni rilevamento riceve un identificativo univoco generato sul client e mantiene la marca temporale e lo storico delle versioni previsti da \texttt{RF-12}.
 \end{itemize}
-% DA VERIFICARE: confermare con il gruppo l'uso dello schema JSON per le chiamate verso il server
-% e la generazione degli identificativi univoci lato client.
-
-% TODO: completare questa sezione con eventuali dettagli aggiuntivi sulle strutture dati.
-
 \subsection{Modello di controllo}
 
 Per coordinare l'interazione tra i sottosistemi (interfaccia utente, acquisizione dai sensori e sincronizzazione), il sistema adotta un modello di controllo basato sugli eventi di tipo \textbf{\emph{broadcast}}. A differenza del modello \emph{interrupt-driven}, pensato per sistemi \emph{real-time} critici e più complesso da validare, il modello \emph{broadcast} si adatta alle tempistiche dell'app sul campo (\texttt{RNF-01}--\texttt{RNF-03}, \texttt{RNF-05}): ogni evento rilevante, come l'aggiornamento della posizione GPS (\texttt{RF-16}), la variazione di orientamento dai sensori (\texttt{RF-18}) o il ritorno della connessione di rete (\texttt{RF-10}), viene notificato e catturato dal sottosistema competente a gestirlo.

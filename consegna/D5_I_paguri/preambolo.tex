@@ -46,7 +46,7 @@
 
 % --- Diagrammi --------------------------------------------------------
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,shapes.geometric}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc,patterns,positioning,shapes.multipart}
 
 % --- Paragrafi: giustificati, nessun rientro, 8 pt dopo ----------------
 \setlength{\parindent}{0pt}
@@ -120,3 +120,5 @@
 
 % --- Link (neri, come nel Word) ---------------------------------------
 \usepackage[hidelinks]{hyperref}
+\usepackage{float}      % figure [H] dei diagrammi UML (Sezione 5)
+\usepackage{pdflscape}  % pagine orizzontali per i diagrammi UML (Sezione 5)
