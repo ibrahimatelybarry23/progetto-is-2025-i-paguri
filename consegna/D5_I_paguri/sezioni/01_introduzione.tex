@@ -1,7 +1,7 @@
 \section{Introduzione}
 
 \subsection{Scopo del documento}
-Questo documento rappresenta il deliverable D5 (\emph{Documento di Progettazione}) del progetto di Ingegneria del Software 2026/2027, realizzato dal gruppo \emph{I paguri}. Al suo interno sono raccolte le scelte architetturali, la suddivisione in sottosistemi, le strutture dati, i diagrammi UML e le schermate dell'applicazione Android pensata per supportare il Laboratorio in Campo degli studenti del secondo anno di Scienze Ambientali.
+Questo documento rappresenta il deliverable D5 (\emph{Documento di Progettazione}) del progetto di Ingegneria del Software 2026/2027, realizzato dal gruppo \emph{I paguri}. Al suo interno sono raccolte le scelte architetturali, la suddivisione in sottosistemi, il modello dei dati e del controllo, i diagrammi UML e i principi di progettazione dell'interfaccia dell'applicazione Android pensata per supportare il Laboratorio in Campo degli studenti del secondo anno di Scienze Ambientali.
 
 Il lavoro traduce in soluzioni concrete le specifiche del Documento dei Requisiti (D3): copre i 27 requisiti funzionali a priorità Alta e Media (da \texttt{RF-01} a \texttt{RF-32}, lasciando fuori i cinque a priorità Bassa \texttt{RF-17}, \texttt{RF-20}, \texttt{RF-24}, \texttt{RF-27} e \texttt{RF-31} come possibili sviluppi futuri) e tutti i 19 requisiti non funzionali (\texttt{RNF-01}--\texttt{RNF-19}). Oltre a guidare il team durante lo sviluppo (deliverable D6 e D7), il documento permette al docente di esaminare e valutare l'impostazione tecnica adottata.
 
@@ -16,22 +16,35 @@ Il lavoro traduce in soluzioni concrete le specifiche del Documento dei Requisit
 \end{itemize}
 
 \subsection{Struttura del documento}
-Seguendo le indicazioni del corso, il deliverable è organizzato in sei capitoli:
+Seguendo le attività di progettazione indicate dal corso, il documento è organizzato in sette sezioni:
 \begin{itemize}
-    \item \textbf{Capitolo 1 -- Introduzione:} chiarisce lo scopo del documento, i riferimenti utilizzati e l'organizzazione dei contenuti.
-    \item \textbf{Capitolo 2 -- Architettura del Sistema:} spiega come il sistema si divide tra hardware e software, motiva le scelte tecnologiche e scompone l'app nei suoi sottosistemi principali.
-    \item \textbf{Capitolo 3 -- Modello dei Dati e del Controllo:} entra nel dettaglio delle strutture dati locali e remote, dello schema relazionale e della gestione di sincronizzazione e versionamento.
-    \item \textbf{Capitolo 4 -- Modelli UML:} raccoglie i diagrammi strutturali e comportamentali, soffermandosi sui diagrammi di sequenza dei flussi principali.
-    \item \textbf{Capitolo 5 -- Progettazione dell'Interfaccia Utente:} mostra i wireframe e i percorsi di navigazione dedicati a Studente e Docente.
-    \item \textbf{Capitolo 6 -- Glossario:} elenca e definisce i termini tecnici e di dominio usati lungo il testo.
+    \item \textbf{Sezione 1, Introduzione:} scopo del documento, riferimenti, struttura e uso dell'intelligenza artificiale.
+    \item \textbf{Sezione 2, Architettura del sistema e del software:} ripartizione tra hardware e software, scelte tecnologiche e scomposizione dell'app in sottosistemi e moduli.
+    \item \textbf{Sezione 3, Modello dei dati e del controllo:} modello di condivisione dei dati tra telefono e server e modello di controllo tra i sottosistemi.
+    \item \textbf{Sezione 4, Modelli UML:} diagrammi di sequenza dei casi d'uso UC01--UC15, diagrammi delle classi, di stato, dei componenti e di \emph{deployment}.
+    \item \textbf{Sezione 5, Interfaccia utente:} principi di usabilità e navigazione per ruolo.
+    \item \textbf{Sezione 6, Qualità della progettazione:} coesione dei moduli e accoppiamento tra sottosistemi.
+    \item \textbf{Sezione 7, Glossario:} termini tecnici e di dominio usati nel testo.
 \end{itemize}
 
 \subsection{Uso di strumenti di intelligenza artificiale}
 
-Si dichiara l'uso di strumenti di intelligenza artificiale generativa. Il team da questo punto in poi  adotta Gemini per supportare la stesura iniziale in \LaTeX{} delle sezioni di questo documento a partire dalle slide del corso e dai deliverable precedenti (D1--D4), con l'obiettivo di velocizzare la redazione tecnica rispettando il formato richiesto.
-
-Ogni bozza prodotta con lo strumento viene verificata dai membri del team rispetto alle slide e ai documenti consegnati e sottoposta a controllo di coerenza da parte di Claude come revisore terzo. Nella Sezione~1 la verifica rispetto alle slide e a D1--D4 non ha rilevato difformità; il resoconto delle verifiche critiche e delle eventuali correzioni applicate sull'intero documento verrà consolidato al completamento delle sezioni successive.
-% TODO: prima della consegna finale, integrare questa sottosezione con l'elenco delle informazioni
-% estratte e delle correzioni o allucinazioni rilevate in tutte le sezioni, prelevate da
-% appunti/D5/errori_ai.md (slide 23 di 2026_IS_01).
-% DA VERIFICARE: consolidare il resoconto della revisione critica al termine della stesura delle Sezioni 2-7.
+Per questo documento il team ha usato strumenti di intelligenza artificiale generativa. Il modello scelto è Gemini \emph{hydrogen}, perché tutti i membri del team lo hanno a disposizione e così le bozze hanno lo stesso stile. Gemini ha scritto le prime bozze in \LaTeX{} delle sezioni a partire dalle slide del corso e dai deliverable precedenti (D1--D4). 
+Nel controllo del Glossario (Sezione~7) sono stati rivelati i seguenti errori: 
+\begin{itemize}
+    \item Gli stati di sincronizzazione avevano nomi diversi in tre sezioni (\emph{In coda} e \emph{Sincronizzato} nelle Sezioni~2 e~5 e nel glossario, \emph{In attesa di sincronizzazione} e \emph{Sincronizzata} nel diagramma di stato della Sezione~4) ed erano attribuiti a RF-10, che non definisce stati. Sono stati uniformati ai nomi del diagramma di stato.
+    \item Il GDPR era descritto con elementi assenti da RNF-17 (caselle non preselezionate, revoca del consenso) e con RNF-18 riferito al consenso, mentre riguarda il salvataggio della posizione. La voce è stata riscritta su RNF-17 e RNF-18.
+    \item La voce \emph{Deployment}, definita come rilascio in ambienti di sviluppo, \emph{staging} e produzione, non ha fonte nelle slide né in D1--D4. In D5 il termine indica il diagramma UML ed è stata tolta.
+    \item Il \emph{token} di sessione compare solo in D5, mentre D3 parla di sessione salvata. La voce è diventata \emph{Sessione locale}.
+    \item Le definizioni di controllo a eventi, modello distribuito e sistema \emph{real-time} sono state riallineate alle slide 20--34 di IS\_09.
+\end{itemize}
+Nel controllo della coerenza sono stati trovati anche i seguenti problemi nelle altre sezioni, ora corretti.
+\begin{itemize}
+    \item L'introduzione annunciava sei capitoli, un glossario inesistente e contenuti assenti (schema relazionale, \emph{wireframe}). La struttura è stata riscritta sulle sette sezioni reali.
+    \item La Sezione~4 diceva che lo scambio dati è un modello a \emph{repository} e che il sistema è centralizzato, mentre la Sezione~3 sceglie il modello distribuito. La Sezione~4 è stata allineata alla Sezione~3.
+    \item Il rimando al D3 puntava alla Sezione~2.2 (diagramma dei casi d'uso) invece che alla 2.3 (descrizione dei casi d'uso).
+    \item L'attribuzione di Android~8 al D1 era sbagliata: il requisito è RNF-13 del D3 e compare nel D4. La Sezione~2 è stata corretta.
+    \item I diagrammi di sequenza di UC01 e UC02 non coincidevano con il D3: mancavano il Server e le alternative di UC01, e UC02 salvava il gruppo in locale senza connessione. Sono stati ridisegnati. I diagrammi di UC05, UC08, UC11, UC13 e UC15 mostravano requisiti a priorità Bassa senza segnalarlo, e ora c'è una nota.
+    \item Il confronto dei diagrammi UML con il D3 e con il diagramma delle classi ha trovato 14 diagrammi da correggere su 21, quasi tutti per nomi non coerenti: lifeline dei sensori con quattro nomi, \texttt{:SchermataLogin} non presente tra le classi, operazioni di accodamento diverse, legenda delle classi che prometteva più di quanto mostrato. Il passaggio a \emph{Sincronizzata} era legato alla connessione invece che alla conferma del server (D3, UC12). I nomi sono stati allineati e il diagramma di stato corretto.
+    \item La Sezione~6 elencava tre livelli di coesione su cinque. Ora sono tutti e cinque, come nelle slide.
+\end{itemize}

@@ -2,6 +2,99 @@
 
 Registro degli errori individuati durante il controllo delle bozze generate con Gemini rispetto alle slide del corso (`2026_IS_09.pdf`, `2026_IS_01-1.pdf`) e ai deliverable precedenti (`D1`–`D4`).
 
-| Sezione | Cosa aveva scritto l'AI | Risultato del controllo (slide o D1–D4) | Correzione applicata |
+## Glossario (sezione 8, `sezioni/08_glossario.tex`) — controllo
+
+Sigle: D3-RF = `consegna/D3_I_paguri/sezioni/03_requisiti_funzionali.tex`; D3-RNF = `04_requisiti_non_funzionali.tex`; slide.md = `appunti/D5/slide.md`; PDF = `~/Downloads/2026_IS_09.pdf`.
+Codici verificati: tutti i codici RF/RNF/UC citati nel glossario esistono (RF-01…RF-32, RNF-01…RNF-19, UC01…UC15). Gli errori sono di argomento, non di esistenza.
+
+| Voce/sezione | Cosa aveva scritto l'AI | Cosa risulta dal controllo (fonte e riga/slide) | Correzione proposta |
 |---|---|---|---|
-| — | Nessun errore registrato finora (da aggiornare durante la stesura e la revisione delle sezioni). | — | — |
+| Stato di sincronizzazione (riga 64); Diagramma di stato (riga 27) | Stati «Bozza», «In coda», «Sincronizzato», citando RF-10. | RF-10 (D3-RF riga 28) non definisce alcuno stato. D5 sez. 5 (`05_modelli_uml.tex` righe 1208-1210) usa «Bozza», «In attesa di sincronizzazione», «Sincronizzata»; D5 sez. 2 (`02_architettura_di_sistema.tex` riga 15) usa «In coda»/«Sincronizzato». Incoerenza interna al D5 e codice non pertinente. | Allineare i nomi a quelli del diagramma di stato (sez. 5) e correggere anche sez. 2. Togliere «(RF-10)» oppure scrivere «(RF-10, RF-13; diagramma di stato, Sez. 5)». RF-13 (riga 42) cita «stato di revisione e sincronizzazione». |
+| Server centrale (riga 59) | Il server gestisce «l'inoltro dei SOS». | RF-28 (D3-RF riga 46): il SOS invia posizione e avviso ai docenti «tramite il modulo di rete cellulare del dispositivo»; D3 non dice che passi dal server. Il testo di sez. 2 (riga 15) dice invece che il server inoltra i SOS, e l'`AvvisoSOS` di sez. 5 ha «notificaConsegna() dal server». Fatto non confermato da D1–D3. | Segnare come DA VERIFICARE con il gruppo. Se confermato, citare RF-28 e riallineare sez. 2 e 5 alla stessa formulazione. Altrimenti togliere «l'inoltro dei SOS». |
+| Token di sessione (riga 68) | Il server consegna un «token» dopo il login; l'app lo conserva e l'utente resta autenticato anche senza rete (RF-01). | RF-01 (D3-RF riga 21) parla solo di «salvando la sessione nella memoria locale»; UC01 alt. 1a (D3 `02_modelli.tex` riga 126) e D3 `05_specifica.tex` riga 12 parlano di «sessione utente attiva». Il termine «token» compare solo in D5 sez. 5 (`salvaSessione(token)`, riga 48). | Rinominare la voce «Sessione locale» (o «Sessione utente»), con definizione «sessione salvata sul dispositivo che permette l'accesso senza rete (RF-01, UC01)». Tenere «token» solo se confermato dal gruppo. |
+| TalkBack (riga 67) | Lettore di schermo Android; «ogni icona dell'app ha una descrizione testuale». | Nessuna occorrenza di TalkBack in D1–D4 né in D5 sez. 2–7 (sez. 6 riga 23 parla solo di contrasto e daltonismo). Voce orfana e promessa di funzionalità mai progettata. Nessun RNF di accessibilità per screen reader. | Eliminare la voce, oppure (se il gruppo lo decide) aggiungere prima un'affermazione in sez. 6 e marcare DA VERIFICARE. |
+| GDPR (riga 32) | Richiede «chiedere il consenso chiaro al primo accesso (senza caselle già spuntate) e permetterne la revoca (RNF-17, RNF-18)». | RNF-17 (D3-RNF riga 77): informativa e consenso al primo accesso, dati raccolti solo se necessari. «Caselle non spuntate» e «revoca» non compaiono in D1–D5. RNF-18 (riga 78) riguarda il salvataggio della posizione solo su rilevamento o SOS, non il consenso. Il riferimento «Regolamento UE 2016/679» è corretto (RNF-17). | Riscrivere: «Regolamento UE 2016/679 sulla protezione dei dati personali. Nell'app: informativa e consenso al primo accesso, raccolta dei soli dati necessari (RNF-17) e posizione salvata solo per rilevamenti e SOS (RNF-18)». Togliere caselle e revoca. |
+| Room (riga 56) | Libreria di «Android Jetpack» per usare SQLite (RF-09). | RF-09 (D3-RF riga 27) non cita Room. Room è in D1 `05_tecnica.tex` riga 11 e D2 `04_tecnici.tex` riga 15. «Jetpack» non compare in D1–D4, solo in D5 sez. 2 (riga 21). È un fatto esatto ma non presente nei documenti. | Sostituire il rimando con «(D1 Sez. 5, D2 Sez. 4; RF-09)». Togliere «Jetpack» o segnarlo come fatto da confermare. |
+| OpenStreetMap (riga 51) | «osmdroid e MapLibre permettono di mostrarla… e scaricarla» (RF-14). | D1 `05_tecnica.tex` riga 10 e D2 riga 14: «con libreria (es. osmdroid o MapLibre)», cioè ancora alternative, non scelta. RF-14 (riga 30) conferma solo la mappa offline. | Scrivere «tramite una libreria come osmdroid o MapLibre (scelta non ancora fissata, D1 Sez. 5)». Citare RF-14 solo per la mappa offline. |
+| SQLite (riga 63) | «Salva schede, bozze e file multimediali» (RF-08, RNF-07). | RF-08 (riga 26) parla di salvataggio nella memoria locale di schede, mappe e allegati; non dice che i file multimediali stiano in SQLite (di solito il DB tiene i riferimenti). | Scrivere «Salva schede e bozze (e i riferimenti agli allegati) in locale». |
+| Sensori del dispositivo (riga 58) e API (riga 6) | L'app li legge con `SensorManager` e `LocationManager`. | Nomi API non presenti in D1–D4 (solo D5 sez. 2, riga 15, stessa origine AI). Sono nomi reali di Android, ma non verificati dal gruppo. Il resto (GPS, magnetometro, accelerometro, giroscopio, fotocamera, microfono) coincide con D3 intro e RF-18. | Togliere i nomi delle classi dal glossario, oppure marcarli DA VERIFICARE. Mantenere RF-18 per bussola/clinometro. |
+| Usabilità (riga 70) | I cinque principi sono seguiti «(RNF-09, RNF-10)». | RNF-09 (riga 36) = tutorial/nuovo utente senza assistenza; RNF-10 (riga 37) = leggibilità al sole. I cinque principi sono in D5 sez. 6 (righe 9-16), non nei RNF. | Scrivere «(sez. 6; RNF-09 per il tutorial, RNF-10 per la leggibilità)». |
+| Carico cognitivo (riga 16) | «La memoria a breve termine tiene circa 7±2 elementi». | Il «7±2» non è nel PDF 2026_IS_09 (nessuna occorrenza di «7 ±», «Miller», «breve termine») né in D1–D4. Compare solo in D5 sez. 6 (riga 7). Regola nota in psicologia, ma fonte non del corso. | Marcare DA VERIFICARE; in alternativa togliere il numero: «per questo i campi sono in blocchi brevi». |
+| Deployment (riga 24) | «Rilascio e installazione dell'app negli ambienti di sviluppo, test, pre-produzione (staging) e produzione.» | Né le slide né D1–D4 parlano di ambienti sviluppo/staging/produzione. In D5 sez. 5 «Deployment» è il diagramma UML dei nodi fisici (`05_modelli_uml.tex` ~riga 1351), già coperto dalla voce «Distribution Diagram». La definizione è inventata e contraddice l'uso del termine nel documento. | Rimuovere la voce oppure rimandarla: «Deployment: vedi Distribution Diagram». |
+| Server (riga 54) REST / RESTful | «Modo di costruire i servizi… per l'accesso degli utenti o la sincronizzazione». | «RESTful» appare solo in D5 sez. 2 (riga 15), non in D1–D4 né nelle slide. Fatto architetturale non deciso dal gruppo. | Marcare DA VERIFICARE o eliminare la voce se la scelta REST non è confermata. |
+| Worker in background (riga 74) | Processo in secondo piano che riallinea i dati «In coda» (RF-10). | RF-10 (riga 28) dice solo «trasferisce automaticamente»; il «worker» è un'ipotesi di implementazione di sez. 2. Il termine «In coda» ripete l'incoerenza sugli stati. | Riformulare come «processo in secondo piano (ipotesi di implementazione)» e usare il nome dello stato della sez. 5. |
+| Java (riga 39) | «Linguaggio… scelto per scrivere l'app (RNF-14)». | RNF-14 (D3-RNF riga 66) conferma: 100% codice Java con Android Studio. D2 `02_organizzazione`/`04_tecnici` idem. | Nessuna correzione (voce corretta). |
+| Distribuito (riga 47) | «ogni computer ha la sua copia e le copie si scambiano i dati». | slide.md riga 60 (slide 23–24): «ogni sottosistema ha il proprio database e passa i dati esplicitamente». Non si parla di copie. Il riferimento RF-08/RF-10 è corretto. | Scrivere: «ogni sottosistema ha il proprio database e passa i dati agli altri in modo esplicito. Nel progetto ogni telefono ha il suo database locale e invia i dati al server». |
+| Controllo basato sugli eventi (riga 22) | «Nell'interrupt-driven attiva subito il suo gestore specifico» (frase senza soggetto). Il broadcast: «l'evento viene inviato a più sottosistemi». | PDF slide 33: l'evento è trasmesso a tutti i sottosistemi e «catturato dal primo in grado di gestirlo». Slide 34: interrupt-driven usato in sistemi real-time, tipi di interruzione noti con gestore per tipo, rapidi ma complessi. | Riscrivere: «Nel modello broadcast l'evento è trasmesso a tutti i sottosistemi e lo gestisce il primo in grado di farlo. Nel modello interrupt-driven ogni tipo di interruzione noto ha un proprio gestore, con risposta rapida ma programmazione complessa». |
+| Sistema real-time (riga 61) | Rispondere entro tempi «garantiti»; «perciò basta… broadcast». | PDF slide 34: real-time = «la velocità di risposta ad un evento è essenziale». «Garantiti» e l'esempio del macchinario sono aggiunte. Coerente con D5 sez. 4 (riga 7) ma la giustificazione sul «più semplice» è solo di sez. 4. | Allinearsi alle slide: «Sistema in cui la velocità di risposta a un evento è essenziale. L'app non lo è, quindi si usa il broadcast (Sez. 4)». |
+| Accoppiamento (riga 4) e Interfaccia (riga 38) | Tight = «i moduli condividono dati o si passano informazioni di controllo»; loose = «evitando dati condivisi globalmente». | slide.md righe 72-75 (sl. 52, 55): loose = decentralizzare gli stati e comunicare con passaggio di parametri; tight = variabili condivise o scambio di controllo. Contenuto coerente. Manca la parte «passaggio di parametri». | Aggiungere «comunicando tramite passaggio di parametri». Gli esempi con «una modifica in uno rompe gli altri» sono semplificazioni accettabili. |
+| Coesione (riga 19) | Alta (funzionale o sequenziale), bassa (temporale). | slide.md righe 66-71 (sl. 47–51): temporale debole, procedurale e di comunicazione medie, sequenziale e funzionale forti. | Corretta. Opzionale: elencare i cinque livelli (richiesti dal docente per la sez. 7). |
+| Modello a repository (riga 46) | Un unico deposito centrale. | slide.md riga 60 (sl. 20–22): «database centrale condiviso». | Nessuna correzione. |
+| Macchina astratta (riga 44) | Livelli che usano solo il livello sotto. | slide.md riga 60 (sl. 25–26): livelli che comunicano solo con il livello sottostante e sovrastante. | Nessuna correzione. |
+| Architettura client–server (riga 10) | «Il server centrale risponde. L'app… funziona anche senza rete.» | D5 sez. 2 (riga 4) e RNF-06/RF-08 coerenti. | Nessuna correzione. |
+| Persistenza (riga 53), HTTPS (riga 36), Bozza (riga 15), Coda (riga 18), Giacitura (riga 33), GNSS (riga 35), Lista tassonomica (riga 43), Versionamento (riga 72), Scheda (riga 57), Uscita (riga 71), Offline-first (riga 50), Sincronizzazione (riga 60) | Rimandi a RF-09, RF-10, RF-18/19, RF-16, RF-25/26, RF-12, RF-06, RF-05, RF-08, RNF-05/06/07/12. | Controllati: argomenti e codici coincidono (D3-RF righe 24-35; D3-RNF righe 16-26, 47). | Nessuna correzione. |
+| Caso d'uso (riga 17) | «da UC01 a UC15 nel D3». | Corretto: 15 casi d'uso in D3 `02_modelli.tex`. | Nessuna correzione. |
+| Voci UML (Aggregazione, Composizione, Diagramma di sequenza, ecc.) | Definizioni generali; esempi «un'uscita e i suoi stop», «Studente e Docente da Utente». | Coerenti con il diagramma delle classi di sez. 5 (`Stop` riga 1071, `Utente` riga 1081). Le definizioni di Distribution/Wireframe/Package non sono nelle slide 2026_IS_09 (appartengono ad altre lezioni UML). | Nessuna correzione; verificare che le voci siano effettivamente usate nel documento (altrimenti togliere Wireframe e Package). |
+
+Totale: 14 voci da correggere (4 gravi: stati di sincronizzazione, server che inoltra SOS, TalkBack, GDPR/definizione di Deployment), più 3 correzioni minori su coupling, repository/distribuito, broadcast/interrupt e real-time.
+
+## Voci da verificare con il gruppo
+
+- Nome definitivo degli stati dell'elemento salvato (Bozza / In attesa di sincronizzazione / Sincronizzata, oppure In coda / Sincronizzato).
+- Il server inoltra davvero i SOS ai docenti, o parte tutto dal telefono con rete cellulare (RF-28)?
+- Si usa un token di sessione, o solo una sessione locale salvata (RF-01)?
+- TalkBack: l'app deve supportare lo screen reader? Se sì, va scritto in sez. 6 e va aggiunto un RNF.
+- Libreria mappe: osmdroid o MapLibre (D1/D2 le danno ancora come alternative).
+- Room / Android Jetpack: usati davvero (D1, D2 citano Room; D1–D4 non citano Jetpack).
+- `SensorManager` e `LocationManager`: nomi delle API Android non presenti in D1–D4.
+- Server REST/RESTful: scelta non documentata in D1–D4.
+- Worker in background: meccanismo di sincronizzazione ipotizzato (RF-10 chiede solo sincronizzazione automatica).
+- Regola «7±2» (memoria a breve termine): fonte non presente nelle slide 2026_IS_09 né in D1–D4.
+- Ambienti di deployment (sviluppo/test/staging/produzione): mai deciso nei deliverable.
+- Aspetti GDPR extra (consenso senza caselle precompilate, revoca): non in RNF-17/18.
+
+## Altre sezioni — errori trovati dalla revisione e corretti
+
+Fonte: `revisione_3.md`. L'autore del testo (Gemini o altro strumento) è da attribuire con il gruppo.
+
+| Sezione | Cosa era scritto | Cosa risulta dal controllo | Correzione applicata |
+|---|---|---|---|
+| 1 Introduzione | Sei capitoli, «Capitolo 6 Glossario», schema relazionale e wireframe. | Il documento ha sette sezioni; schema relazionale e wireframe non ci sono. | Struttura riscritta sulle sette sezioni reali. |
+| 4 Modelli UML (ex 5) | Modello a repository e sistema centralizzato. | Sezione 3: modello distribuito (slide 23-24: ogni sottosistema ha il proprio database). | Frase allineata al modello distribuito. |
+| 4 Modelli UML | Riferimento alla «sezione 2.2» del D3. | D3 Sez. 2.2 è il diagramma dei casi d'uso, 2.3 la loro descrizione. | Rimando a Sezione 2.3. |
+| 4 Modelli UML | Testo di bozza: «(fondamentale!!)», «4 diagrammi», «indentifica». | I diagrammi di sequenza sono 15 (UC01-UC15). | Paragrafo riscritto. |
+| 2 Architettura | Android 8.0 «come già stabilito nel D1». | D1 non lo cita; è RNF-13 (D3) e D4 Sez. 7. | Attribuzione corretta. |
+| 2 Architettura | Nomi delle classi LocationManager e SensorManager; «Android Jetpack». | Non presenti in D1-D4. | Tolti. |
+| 3 Modello dati e controllo | Interrupt-driven «più complesso da validare». | Non è nelle slide (slide 34: usato nei sistemi real-time). | Frase riscritta sulle slide. |
+| 5 Interfaccia | «7±2» elementi in memoria. | Non è nelle slide né in D1-D4. | Tolto il numero. |
+| 5 Interfaccia | `TODO` per la figura di navigazione. | Figura mancante. | `TODO` tolto; la figura va ancora fatta. |
+
+| 4 Modelli UML | UC01 senza il Server e senza le alternative 1a, 4a, 4b; «token» di sessione. | D3 UC01 (`02_modelli.tex` righe 115-128): attori Utente e Server, alternative 1a, 4a, 4b, sessione salvata. | Diagramma UC01 riscritto con Server, MemoriaLocale e le quattro alternative; «token» sostituito da «sessione». |
+| 4 Modelli UML | UC02 con «Salvato solo in locale» senza connessione; mancano i passi 1-2 e l'alternativa 3a. | D3 UC02 (righe 130-143): senza connessione il gruppo non può essere salvato (5a); passo 3a per gruppo esistente. | Diagramma UC02 riscritto: avviso «Gruppo non salvato», passi 1-4, nota 3a. |
+| 4 Modelli UML | Diagrammi di UC05, UC08, UC11, UC13, UC15 che mostrano requisiti a priorità Bassa senza dirlo. | D3 assegna RF-20, RF-24, RF-17, RF-31, RF-27 (priorità Bassa) a questi casi d'uso; D5 Sezione 1 li lascia fuori. | Nota in Sezione 4: i diagrammi seguono il D3, i requisiti restano sviluppi futuri. |
+| 6 Qualità | Solo tre livelli di coesione (funzionale, sequenziale, di comunicazione). | Slide 47-51: cinque livelli (anche temporale e procedurale). | Aggiunti i livelli procedurale e temporale con la definizione delle slide. |
+| 2 Architettura | REST, JSON, worker in background e inoltro dei SOS tramite il server presentati come fatti. | Non sono in D1-D4; RF-28 parla della rete cellulare del dispositivo. | Dichiarati come scelte di progetto del D5, con `% DA VERIFICARE` per la conferma del gruppo. |
+
+
+## Diagrammi UML (sezione 4) — errori trovati dal confronto con D3 e classi
+
+Fonte: `revisione_diagrammi.md` (21 diagrammi: 7 OK, 14 da correggere). Correzioni applicate in `sezioni/04_modelli_uml.tex`.
+
+| Diagramma | Cosa era scritto | Cosa risulta dal controllo | Correzione applicata |
+|---|---|---|---|
+| UC01 | Lifeline `:SchermataLogin`, messaggio `inserisciCredenziali`; nelle classi mancavano `inviaCredenziali`, `leggiSessione` e la freccia verso il server. | `SchermataLogin` non è una classe; `GestoreAuth` ha `faiLogin`. | `:AppClient`, `faiLogin`; aggiunte le operazioni e la freccia `GestoreAuth` → `ServerCentrale`. |
+| UC02 | `salvaGruppo` inviato anche senza connessione; `mostraGruppo`, `creaGruppo` con parametri diversi dalla classe. | D3 UC02, 5a: senza connessione il gruppo non si salva. | `salvaGruppo` nel solo ramo con connessione; `mostraGruppoCreato`; classe `GestoreGruppi` allineata. |
+| UC03 | `inserisciDataEArea`, `impostaRegoleGPS(mappaAttiva, limitazioniGPS)`. | La classe ha `creaUscita(data, area)` e `impostaRegoleGPS(mappa, limitazioni)`. | Nomi uniformati. |
+| UC06, UC07, UC08, UC14 | Quattro nomi diversi per i sensori (`:SensoriGPS`, `:Sensori (Mag/Acc)`, ...). | La classe è `SensoriDispositivo`. | Tutte le lifeline sono `:SensoriDispositivo`. |
+| UC08 | `leggiPosizioneStop()`; `verificaPermessi()` con lo stesso nome di `GestorePermessi.verificaPermessi(sezione)`; `restituisciCoordinate()`. | `SensoriDispositivo.leggiPosizione()`; i permessi del dispositivo sono un'altra cosa. | `leggiPosizione()`, `verificaPermessiDispositivo()`, `restituisciCoordinate(lat, lon)`; guardia 2a precisata. |
+| UC10, UC13 | `validaDati`, `generaReportLocale()`, `generaSintesi()`. | Classi: `validaCampi`, `generaReport`, `generaSintesi(datiReport)`. | Nomi allineati. |
+| UC14, UC15 | `accodaAvviso`, `accodaMessaggio`; lifeline `:Destinatari`. | Gli altri casi usano `accodaPerSincronizzazione`; gli utenti sono `Utente`. | `accodaPerSincronizzazione(avviso)` e `(messaggio)`; `:Utente (destinatario)`. |
+| Classi | La legenda dice che tutte le operazioni derivano dai messaggi; mancavano molte operazioni e le frecce verso `CodaSincronizzazione` e `GestorePermessi`; `gestisciConflitto()` nel client ma disegnato sul server in UC12. | Il diagramma di sequenza UC12 la mostra sul server; D3 UC12 3a non dice dove. | Legenda riscritta («principali operazioni»); aggiunte operazioni e frecce; `gestisciConflitto()` assegnata al `ServerCentrale`. |
+| Stato SchedaRilevamento | Passaggio a «Sincronizzata» con `[connessione attiva]`. | D3 UC12: solo alla conferma del server. | Evento `confermaRicezione()`; nota su bozze (solo locali), modifica in attesa e conflitto. |
+| Stato AvvisoSOS | Due transizioni con evento e guardia dallo stato iniziale. | In UML lo stato iniziale ha una sola transizione senza evento. | Aggiunto uno pseudostato di scelta; legenda su stato conclusivo e annullo. |
+| Component Diagram | Stereotipo vuoto `« »`; «SQLite» invece di «Room / SQLite». | Il Deployment dice «Room / SQLite». | Stereotipo `«component»`; nome uniformato. |
+| Sezione 4 (intro) | `:AppClient` e `:Server` usati senza spiegazione. | Le classi sono i gestori e `ServerCentrale`. | Frase di raccordo aggiunta. |
+
+Non corretti: UC12 mantiene la lifeline `:Utente` e `mostraEsito("Dati allineati")` con `% DA VERIFICARE`; in UC13 `generaSintesi` non ha una lifeline `:AssistenteLLMLocale`; in UC14 manca l'invio dopo il ramo 5a; in UC05 `procediSenzaParametri()`, in UC10 `conservaVersioniPrecedenti()` non sono nelle classi; nel Component Diagram mancano due dipendenze (`Rilevamento` → libreria mappe, `Comunicazione` → server). Scelte da confermare con il gruppo: conflitto sul server, bozze solo locali, modifica consentita anche in attesa, Gemma nel componente LLM.
+
+Voci ancora da confermare con il gruppo: il server che inoltra i SOS (RF-28) e la scelta di REST e JSON. Resta un avviso di LaTeX per un overfull verticale di 18 pt a pagina 20 (UC12), solo estetico.

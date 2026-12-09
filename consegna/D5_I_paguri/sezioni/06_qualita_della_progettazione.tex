@@ -10,6 +10,7 @@ La coesione misura quanto le parti di un componente stanno bene assieme e permet
     \item \emph{coesione sequenziale} (forte): raggruppa operazioni che vengono eseguite sempre in sequenza, come il flusso di validazione dei campi (\texttt{RF-11}), salvataggio persistente su SQLite tramite Room (\texttt{RF-08}) e accodamento per la sincronizzazione (\texttt{RF-10});
     \item \emph{coesione di comunicazione} (media): raggruppa elementi che operano sullo stesso insieme di dati, come il modulo dedicato alla gestione degli allegati multimediali del rilevamento, che associa fotografie con metadati (\texttt{RF-23}) e note vocali (\texttt{RF-22}) allo stesso campione.
 \end{itemize}
+I due livelli più bassi si evitano: la coesione \emph{procedurale} (media), in cui le parti fanno riferimento allo stesso servizio, e la coesione \emph{temporale} (debole), in cui le parti sono attivate assieme, per esempio un unico modulo di avvio che inizializza sensori, database e rete. In ordine crescente i cinque livelli sono quindi temporale, procedurale, di comunicazione, sequenziale e funzionale.
 
 \subsection{Accoppiamento tra sottosistemi}
 

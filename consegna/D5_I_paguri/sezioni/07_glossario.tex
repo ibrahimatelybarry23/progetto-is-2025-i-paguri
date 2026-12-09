@@ -1,0 +1,74 @@
+\section{Glossario}
+
+\begin{description}
+    \item[Accoppiamento (\emph{coupling})] Dipendenza tra due moduli o componenti. Il progetto cerca un accoppiamento allentato (\emph{loose coupling}): i moduli comunicano passandosi parametri e non condividono dati globali, così se ne può modificare uno senza rompere gli altri. Nell'accoppiamento stretto (\emph{tight coupling}) i moduli usano variabili condivise o si scambiano informazioni di controllo, e una modifica in uno si ripercuote sugli altri.
+    \item[Aggregazione] Relazione tra una classe contenitore e le sue parti, che possono esistere anche da sole.
+    \item[API (\emph{Application Programming Interface})] Insieme di funzioni che Android mette a disposizione per usare sensori, GPS e fotocamera.
+    \item[Approccio \emph{bottom-up}] Progettazione che parte dalle componenti più piccole e già pronte (per esempio librerie e sensori Android) e le collega nei livelli più alti.
+    \item[Approccio \emph{top-down}] Progettazione che parte dalle funzioni principali del sistema e le divide via via in moduli più piccoli e dettagliati.
+    \item[Associazione e molteplicità] Legame tra due classi (linea continua). La molteplicità indica quanti oggetti partecipano al legame, per esempio uno a molti (1..*).
+    \item[Architettura \emph{client--server}] Il telefono (\emph{client}) fa le richieste e il server centrale risponde. L'app è costruita così, ma funziona anche senza rete.
+    \item[Architettura di riferimento] Architettura già collaudata per un certo tipo di applicazioni, da cui si parte invece di inventarne una da zero.
+    \item[Astrazione] Considerare solo gli aspetti utili di un problema (dati, azioni, eventi, organizzazione) e ignorare i dettagli superflui.
+    \item[Attore] Chi interagisce dall'esterno con il sistema, per esempio Studente, Docente o Server.
+    \item[Auto-chiamata (\emph{self-call})] In un diagramma di sequenza, freccia con cui un oggetto richiama un proprio metodo.
+    \item[Bozza] Scheda di rilevamento salvata sul telefono anche se incompleta, per finirla in seguito (RF-09).
+    \item[Carico cognitivo] Sforzo mentale richiesto all'utente. Per ridurlo, i campi delle schede sono raggruppati in blocchi brevi (Sezione~5).
+    \item[Caso d'uso (UC)] Descrizione passo per passo di ciò che un attore fa con il sistema (da UC01 a UC15 nel D3).
+    \item[Coda di sincronizzazione] Elenco dei dati salvati sul telefono in attesa di essere inviati al server (RF-10).
+    \item[Coesione] Quanto le parti interne di un modulo lavorano verso lo stesso obiettivo. Si cerca una coesione alta (funzionale o sequenziale), non bassa (temporale).
+    \item[\emph{Component Diagram}] Diagramma UML che mostra i componenti fisici del software (file, librerie, moduli) e le loro dipendenze.
+    \item[Composizione] Legame forte tra contenitore e parti (diamante pieno): eliminando il contenitore spariscono anche le parti, come un'uscita e i suoi stop.
+    \item[Controllo basato sugli eventi (\emph{broadcast} / \emph{interrupt-driven})] Il programma reagisce a un evento esterno, per esempio il ritorno della rete, un dato dal GPS o il tocco di un pulsante. Nel modello \emph{broadcast} l'evento è trasmesso a tutti i sottosistemi e lo gestisce il primo in grado di farlo. Nel modello \emph{interrupt-driven} ogni tipo di interruzione noto ha un proprio gestore: la risposta è rapida, ma la programmazione è complessa.
+    \item[Controllo centralizzato (\emph{call-return} / \emph{manager})] Un componente principale guida il flusso del programma. Nel \emph{call-return} chiama i sottoprogrammi uno dopo l'altro. Nel \emph{manager} coordina più processi attivi contemporaneamente, come la sincronizzazione in background.
+    \item[Diagramma delle classi (\emph{Class Diagram})] Schema UML statico che mostra le classi del sistema con attributi, metodi e legami.
+    \item[Diagramma di sequenza (\emph{Sequence Diagram})] Schema UML che mostra, dall'alto verso il basso, i messaggi scambiati tra utenti e oggetti per svolgere un caso d'uso.
+    \item[Diagramma di stato (\emph{Statechart})] Schema UML che descrive gli stati possibili di un oggetto (per esempio bozza, in attesa di sincronizzazione, sincronizzata) e gli eventi che li fanno cambiare.
+    \item[Dipendenza] Freccia tratteggiata che indica che un elemento ne usa un altro, per esempio tra due componenti.
+    \item[\emph{Distribution Diagram} (\emph{Deployment Diagram})] Schema UML fisico che mostra su quali dispositivi o server gira ogni parte del sistema e come comunicano in rete.
+    \item[Ereditarietà / Generalizzazione] Legame tra una superclasse e una sottoclasse, che ne eredita attributi e metodi, come Studente e Docente rispetto a Utente.
+    \item[Frammenti \emph{alt} e \emph{loop}] Riquadri dei diagrammi di sequenza che indicano una scelta alternativa (\emph{alt}, come un \emph{if/else}) o un'azione ripetuta (\emph{loop}).
+    \item[GDPR (Regolamento UE 2016/679)] Regolamento europeo sulla protezione dei dati personali. Nell'app comporta informativa e consenso al primo accesso, raccolta dei soli dati necessari (RNF-17) e posizione salvata solo per rilevamenti e SOS (RNF-18).
+    \item[Giacitura] Direzione e inclinazione di uno strato roccioso, misurate con i sensori del telefono o scritte a mano nella scheda di geologia (RF-18, RF-19).
+    \item[GIS (\emph{Geographic Information System})] Sistema informatico per gestire e mostrare dati legati a una posizione geografica.
+    \item[GNSS / GPS] Sistema satellitare con cui il telefono calcola la propria posizione (latitudine e longitudine). L'app lo usa per registrare le coordinate di ogni rilevamento (RF-16). GNSS è il nome generale, GPS il più usato.
+    \item[HTTPS] Protocollo per scambiare dati tra app e server in modo cifrato, così nessuno li legge durante il trasferimento (RNF-12).
+    \item[Identificativo univoco] Codice che l'app assegna a ogni rilevamento quando lo crea sul telefono. Evita che due rilevamenti si confondano o si sovrascrivano quando i dati dei vari dispositivi arrivano sul server (RF-10).
+    \item[Interfaccia (di un componente)] Elenco dei servizi che un componente offre agli altri. I componenti comunicano solo attraverso interfacce chiare, senza guardare dentro gli altri, e questo mantiene l'accoppiamento allentato.
+    \item[Java] Linguaggio di programmazione dell'app Android (RNF-14).
+    \item[JSON] Formato di testo per scambiare dati tra app e server. Uno schema JSON comune fa usare a telefono e server gli stessi campi.
+    \item[Laboratorio in Campo] Attività didattica degli studenti del secondo anno di Scienze Ambientali, che raccolgono dati sul terreno durante le uscite. L'app la supporta.
+    \item[Linea di vita (\emph{lifeline})] Linea tratteggiata verticale sotto ogni oggetto o attore di un diagramma di sequenza. Rappresenta il tempo in cui l'oggetto esiste.
+    \item[Lista tassonomica] Elenco di nomi di specie caricato dal docente, usato per suggerire i nomi mentre lo studente compila la scheda (RF-25, RF-26).
+    \item[Macchina astratta] Organizzazione del sistema in livelli sovrapposti. Ogni livello usa i servizi del livello sotto e offre servizi a quello sopra.
+    \item[Messaggio] Richiesta che un oggetto manda a un altro in un diagramma di sequenza. Può essere sincrono (chi chiama aspetta la risposta), asincrono (non aspetta) o di ritorno (la risposta, con freccia tratteggiata).
+    \item[Modello a \emph{repository}] Condivisione dei dati in cui tutti i sottosistemi leggono e scrivono in un unico database centrale condiviso.
+    \item[Modello distribuito] Condivisione dei dati in cui ogni sottosistema ha il proprio database e passa i dati agli altri in modo esplicito. Nel progetto ogni telefono ha il suo database locale e invia i dati al server (RF-08, RF-10).
+    \item[Modulo (scomposizione modulare)] Parte del programma con un compito preciso e confini chiari. Con i moduli si può modificare un pezzo senza toccare gli altri.
+    \item[\emph{Object-oriented} (orientato agli oggetti)] Progettazione che organizza il sistema in oggetti, cioè dati e operazioni insieme, che si scambiano messaggi. Si contrappone alla progettazione funzionale, che divide il sistema per funzioni.
+    \item[\emph{Offline-first}] Approccio per cui l'app funziona sempre anche senza rete e sincronizza i dati appena la connessione torna (RF-08, RNF-06).
+    \item[OpenStreetMap] Mappa libera e gratuita, mostrata nell'app con una libreria come osmdroid o MapLibre (scelta non ancora fissata, D1 Sezione~5) e scaricabile prima dell'uscita per l'uso offline (RF-14).
+    \item[\emph{Package}] Contenitore che raggruppa elementi UML dello stesso tipo, come classi, casi d'uso o componenti.
+    \item[Persistenza] Conservazione dei dati dopo la chiusura dell'app o lo spegnimento improvviso del telefono (RNF-07), garantita dal database locale.
+    \item[REST / RESTful] Stile con cui costruire i servizi del server che l'app chiama tramite HTTPS, per esempio per l'accesso degli utenti o la sincronizzazione.
+    % DA VERIFICARE: la scelta REST non è documentata in D1-D4, compare solo nella Sezione 2.
+    \item[Rilevamento] Singola osservazione fatta sul campo in un punto, con coordinate, data, ora, gruppo e dati scientifici.
+    \item[Room] Libreria Android che semplifica l'uso del database SQLite nell'app (D1 Sezione~5, D2 Sezione~4; RF-09).
+    \item[Scheda di rilevamento] Modulo da compilare per ogni rilevamento, con campi e menu diversi per disciplina (botanica, biologia, geologia, chimica) (RF-06).
+    \item[Sensori del dispositivo] Parti del telefono usate dall'app: GPS, magnetometro, accelerometro, giroscopio, fotocamera e microfono. Magnetometro e accelerometro servono per direzione e inclinazione (RF-18).
+    \item[Server centrale] Computer remoto che gestisce l'accesso degli utenti, l'archivio degli anni passati, i permessi tra i gruppi e la sincronizzazione.
+    \item[Sessione locale] Sessione utente salvata sul telefono, che permette di accedere anche senza rete (RF-01, UC01).
+    \item[Sincronizzazione] Allineamento automatico dei dati tra telefono e server quando torna la rete (RF-10, RNF-05).
+    \item[Sistema \emph{real-time}] Sistema in cui la velocità di risposta a un evento è essenziale. L'app non lo è, quindi basta il modello \emph{broadcast} (Sezione~3).
+    \item[Sottosistema] Parte grande del sistema con una funzione precisa, divisa a sua volta in moduli (per esempio interfaccia utente, acquisizione dai sensori, sincronizzazione).
+    \item[SQLite] Piccolo database che sta dentro l'app sul telefono e salva schede e bozze anche senza rete (RF-08, RNF-07).
+    \item[Stato di sincronizzazione] Etichetta di ogni elemento salvato: \emph{Bozza} (incompleto, solo sul telefono), \emph{In attesa di sincronizzazione} (completo, da inviare) o \emph{Sincronizzata} (già sul server). Si veda il diagramma di stato della Sezione~4 (RF-13).
+    \item[Stato, evento e transizione] In un diagramma di stato, lo stato è la situazione in cui si trova un oggetto, l'evento è ciò che accade e la transizione è il passaggio da uno stato all'altro.
+    \item[Stop] Punto del percorso di un'uscita in cui il gruppo si ferma a fare rilevamenti. Ha una posizione e un ordine.
+    \item[TalkBack] Lettore di schermo di Android, che legge ad alta voce ciò che l'utente tocca. Per questo le icone hanno una descrizione testuale (Sezione~5).
+    \item[UML (\emph{Unified Modeling Language})] Linguaggio grafico standard per descrivere il software con diagrammi (classi, sequenza, stato, componenti, \emph{deployment}).
+    \item[Usabilità] Facilità con cui un utente usa l'app per il suo scopo. I principi seguiti (semplicità, consistenza, feedback immediato, visibilità delle azioni, flessibilità) sono nella Sezione~5, con RNF-09 per il tutorial e RNF-10 per la leggibilità.
+    \item[Uscita] Giornata di attività sul campo organizzata dal docente, con data, area, itinerario e stop assegnati ai gruppi (RF-05).
+    \item[Versionamento] Ogni modifica a un rilevamento crea una nuova versione. Le versioni precedenti restano consultabili con autore, data e ora (RF-12).
+    \item[\emph{Worker} in background] Processo in secondo piano sul telefono che riallinea con il server i dati in attesa di sincronizzazione appena torna la rete (RF-10). È un'ipotesi di implementazione (Sezione~2).
+\end{description}

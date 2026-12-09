@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- Alto contrasto per la lettura all'aperto (RNF-10) -->
+    <color name="primario">#1B5E20</color>
+    <color name="primario_notte">#A5D6A7</color>
+</resources>
