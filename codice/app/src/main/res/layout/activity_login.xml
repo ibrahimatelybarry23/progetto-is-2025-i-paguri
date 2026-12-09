@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/accesso_titolo" android:textSize="24sp" />
+    <EditText android:id="@+id/campo_email" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="@string/email"
+        android:inputType="textEmailAddress" android:minHeight="48dp" />
+    <EditText android:id="@+id/campo_password" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="@string/password"
+        android:inputType="textPassword" android:minHeight="48dp" />
+    <Button android:id="@+id/pulsante_accedi" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/accedi" />
+    <Button android:id="@+id/pulsante_studente" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/accesso_sviluppo_studente" />
+    <Button android:id="@+id/pulsante_docente" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/accesso_sviluppo_docente" />
+</LinearLayout>
