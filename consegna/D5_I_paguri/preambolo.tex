@@ -46,7 +46,7 @@
 
 % --- Diagrammi --------------------------------------------------------
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,shapes.geometric}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc,patterns,positioning,shapes.multipart}
 
 % --- Paragrafi: giustificati, nessun rientro, 8 pt dopo ----------------
 \setlength{\parindent}{0pt}
@@ -66,6 +66,7 @@
   \fancyhead[L]{\smash{\includegraphics[width=2.2cm,height=2.209cm]{img/logo_unive.png}}}%
   \fancyfoot[L]{\fontsize{10.5}{13.83}\selectfont\color{titolo}%
     Ingegneria del Software 2026/2027 – docente: prof. Agostino Cortesi}%
+  \fancyfoot[R]{\fontsize{10.5}{13.83}\selectfont\color{titolo}\thepage}%
 }
 \pagestyle{unive}
 \fancypagestyle{plain}{\pagestyle{unive}}
@@ -120,3 +121,4 @@
 
 % --- Link (neri, come nel Word) ---------------------------------------
 \usepackage[hidelinks]{hyperref}
+\usepackage{float}      % figure [H] dei diagrammi UML (Sezione 5)
