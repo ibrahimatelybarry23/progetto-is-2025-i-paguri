@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">I paguri</string>
+    <string name="accesso_titolo">Accesso</string>
+    <string name="email">E-mail istituzionale</string>
+    <string name="password">Password</string>
+    <string name="accedi">Accedi</string>
+    <string name="accesso_sviluppo_studente">Entra come Studente (solo sviluppo)</string>
+    <string name="accesso_sviluppo_docente">Entra come Docente (solo sviluppo)</string>
+    <string name="area_studente">Area Studente</string>
+    <string name="area_docente">Area Docente</string>
+    <!-- DA VERIFICARE: il D5 (Sez. 5) non nomina le quattro sezioni della barra; nomi neutri -->
+    <string name="sezione_rilevamento">Rilevamento</string>
+    <string name="sezione_uscite">Uscite</string>
+    <string name="sezione_consultazione">Consultazione</string>
+    <string name="sezione_mappa">Mappa</string>
+    <string name="sezione_comunicazione">Comunicazione</string>
+</resources>

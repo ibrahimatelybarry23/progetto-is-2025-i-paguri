@@ -1,0 +1,16 @@
+\section{Modello dei dati e del controllo}
+
+\subsection{Modello di gestione dei dati}
+
+Tra le alternative per la gestione e la condivisione dei dati, il sistema adotta un modello \textbf{distribuito} tra i dispositivi client Android e il server centrale. La scelta deriva dal vincolo di funzionamento offline sul campo (\texttt{RF-08}, \texttt{RNF-06}): ogni smartphone mantiene un proprio database locale (SQLite tramite Room) e trasferisce esplicitamente i dati al server quando la connessione torna disponibile (\texttt{RF-10}).
+
+Per gestire i due svantaggi principali del modello distribuito, la progettazione introduce due regole:
+\begin{itemize}
+    \item \emph{contratto comune dei dati}: per compensare l'assenza di un deposito centrale unico condiviso direttamente, client e server scambiano i dati secondo uno schema JSON comune, così che il database locale Room e il server rappresentino ogni rilevamento con gli stessi campi (autore, data e ora, coordinate GPS, disciplina e stato di sincronizzazione);
+    \item \emph{identificativi univoci e versionamento}: per gestire la ridondanza dei dati replicati tra più dispositivi offline ed evitare sovrascritture durante la sincronizzazione (\texttt{RF-10}), ogni rilevamento riceve un identificativo univoco generato sul client e mantiene la marca temporale e lo storico delle versioni previsti da \texttt{RF-12}.
+\end{itemize}
+\subsection{Modello di controllo}
+
+Per coordinare l'interazione tra i sottosistemi (interfaccia utente, acquisizione dai sensori e sincronizzazione), il sistema adotta un modello di controllo basato sugli eventi di tipo \textbf{\emph{broadcast}}. Il modello \emph{interrupt-driven} serve ai sistemi \emph{real-time}, in cui la velocità di risposta a un evento è essenziale; l'app non ha questa esigenza e il modello \emph{broadcast} si adatta alle tempistiche dell'app sul campo (\texttt{RNF-01}--\texttt{RNF-03}, \texttt{RNF-05}): ogni evento rilevante, come l'aggiornamento della posizione GPS (\texttt{RF-16}), la variazione di orientamento dai sensori (\texttt{RF-18}) o il ritorno della connessione di rete (\texttt{RF-10}), viene trasmesso a tutti i sottosistemi e catturato dal primo in grado di gestirlo.
+
+Questa scelta riduce le dipendenze dirette tra componenti e favorisce l'accoppiamento lasco. All'interno delle singole operazioni sequenziali, come il controllo dei campi prima del salvataggio di una scheda (\texttt{RF-11}), il flusso locale resta gestito tramite normali chiamate procedurali (\emph{call-return}).
