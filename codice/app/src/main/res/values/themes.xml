@@ -1,8 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.IPaguri" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
         <item name="colorPrimary">@color/primario</item>
+        <item name="colorOnPrimary">@color/su_primario</item>
+        <!-- Superfici e testo neutri: niente tono viola di base di Material 3 -->
+        <item name="android:colorBackground">@color/sfondo</item>
+        <item name="colorOnBackground">@color/testo_primario</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/testo_primario</item>
+        <item name="colorOnSurfaceVariant">@color/testo_secondario</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/rialzata</item>
+        <item name="colorOutline">@color/bordo</item>
     </style>
 
     <style name="Theme.IPaguri" parent="Base.Theme.IPaguri" />
