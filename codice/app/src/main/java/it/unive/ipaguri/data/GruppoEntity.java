@@ -3,7 +3,7 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 // gruppo di lavoro salvato in locale (RF-03).
-@Entity(tableName = "gruppi")
+@Entity(tableName = "Gruppo")
 public class GruppoEntity {
     @PrimaryKey
     @NonNull
