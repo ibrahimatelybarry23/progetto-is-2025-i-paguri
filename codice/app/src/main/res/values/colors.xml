@@ -5,4 +5,13 @@
     <!-- Alto contrasto per la lettura all'aperto (RNF-10) -->
     <color name="primario">#1B5E20</color>
     <color name="primario_notte">#A5D6A7</color>
+
+    <!-- Grigi neutri per le superfici (tema chiaro); il tema scuro li ridefinisce in values-night -->
+    <color name="sfondo">#FFFAFAFA</color>
+    <color name="superficie">#FFFFFFFF</color>
+    <color name="rialzata">#FFF4F4F5</color>
+    <color name="testo_primario">#FF171717</color>
+    <color name="testo_secondario">#FF525252</color>
+    <color name="bordo">#FF737373</color>
+    <color name="su_primario">#FFFFFFFF</color>
 </resources>
