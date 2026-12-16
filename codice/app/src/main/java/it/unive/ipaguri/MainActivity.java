@@ -7,6 +7,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import it.unive.ipaguri.ui.LoginActivity;
 import it.unive.ipaguri.data.MemoriaLocale;
 import it.unive.ipaguri.model.Ruolo;
+import it.unive.ipaguri.auth.GestorePermessi;
 
 /** Schermata principale: navigazione per ruolo e barra inferiore a quattro sezioni (D5, Sez. 5; RF-02). */
 public class MainActivity extends AppCompatActivity {
@@ -27,13 +28,15 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if(ruolo == null) {
-            Ruolo lettura = new MemoriaLocale(this).leggiSessione();
+            ruolo = new MemoriaLocale(this).leggiSessione();
         }
         if (ruolo == null) {
             startActivity(new android.content.Intent(this, LoginActivity.class));
             finish();
             return;
         }
+
+        GestorePermessi gestorePermessi = new GestorePermessi(ruolo);
 
         setContentView(R.layout.activity_main);
 
@@ -42,9 +45,28 @@ public class MainActivity extends AppCompatActivity {
                 ruolo == Ruolo.DOCENTE ? R.menu.menu_docente : R.menu.menu_studente
         );
         barra.setOnItemSelectedListener(item -> {
-            // TODO: sostituire con i Fragment delle sezioni
-            ((android.widget.TextView) findViewById(R.id.testo_sezione)).setText(item.getTitle());
-            return true;
+            String sezione = null;
+            int itemId = item.getItemId();
+            if (itemId == R.id.menu_studente_sezione_rilevamento) {
+                sezione = "rilevamento";
+            } else if (itemId == R.id.menu_studente_sezione_consultazione
+                    || itemId == R.id.menu_docente_sezione_consultazione) {
+                sezione = "consultazione";
+            } else if (itemId == R.id.menu_studente_sezione_mappa
+                    || itemId == R.id.menu_docente_sezione_mappa) {
+                sezione = "mappa";
+            } else if (itemId == R.id.menu_studente_sezione_comunicazione
+                    || itemId == R.id.menu_docente_sezione_comunicazione) {
+                sezione = "comunicazione";
+            } else if (itemId == R.id.menu_docente_sezione_uscite) {
+                sezione = "uscite";
+            }
+            if(sezione != null && gestorePermessi.verificaPermessi(sezione)){
+                ((android.widget.TextView) findViewById(R.id.testo_sezione))
+                        .setText(item.getTitle());
+                return true;
+            }
+            return false;
         });
         ((android.widget.TextView) findViewById(R.id.testo_sezione)).setText(
                 ruolo == Ruolo.DOCENTE ? R.string.area_docente : R.string.area_studente
