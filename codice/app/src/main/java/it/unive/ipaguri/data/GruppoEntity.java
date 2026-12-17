@@ -1,3 +1,5 @@
+package it.unive.ipaguri.data;
+
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;

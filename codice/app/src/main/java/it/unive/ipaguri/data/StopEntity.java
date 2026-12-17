@@ -1,3 +1,5 @@
+package it.unive.ipaguri.data;
+
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -14,6 +16,8 @@ public class StopEntity {
     @PrimaryKey
     @NonNull
     public String id = "";
+    @NonNull
+    public String idUscita = ""; // chiave esterna per le entità Uscita-Stop
     public double latitudine; // sono per le coordinate (non so come fare il tipo di dato in coordinata senno)
     public double longitudine; // idem qua sotto, serve per posizione
     public int ordine;
