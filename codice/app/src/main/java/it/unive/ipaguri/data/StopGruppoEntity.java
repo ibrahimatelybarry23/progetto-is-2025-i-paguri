@@ -6,7 +6,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 
 // uno stop può avere più gruppi e un gruppo più stop, vengono assegnati gli stop ai gruppi
-@Entity(tableName = "stop_gruppi",
+@Entity(tableName = "StopGruppi",
         primaryKeys = {"idStop", "idGruppo"},
         foreignKeys = {
                 @ForeignKey(entity = StopEntity.class,
