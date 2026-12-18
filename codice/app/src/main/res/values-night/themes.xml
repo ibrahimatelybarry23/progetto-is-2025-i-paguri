@@ -11,5 +11,8 @@
         <item name="colorSurfaceContainer">@color/superficie</item>
         <item name="colorSurfaceContainerHigh">@color/rialzata</item>
         <item name="colorOutline">@color/bordo</item>
+        <!-- Chip e controlli selezionati: verde tenue invece del lilla di Material 3 -->
+        <item name="colorSecondaryContainer">@color/selezione</item>
+        <item name="colorOnSecondaryContainer">@color/testo_primario</item>
     </style>
 </resources>

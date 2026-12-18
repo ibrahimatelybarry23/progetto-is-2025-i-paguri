@@ -36,6 +36,26 @@
     <string name="errore_campo">Valore non valido</string>
     <string name="errore_direzione">Inserisci un valore tra 0 e 360</string>
     <string name="errore_inclinazione">Inserisci un valore tra 0 e 90</string>
+    <!-- Elenco delle schede (RF-13) -->
+    <string name="elenco_titolo">Schede</string>
+    <string name="elenco_cerca">Cerca</string>
+    <string name="elenco_tutte">Tutte</string>
+    <string name="elenco_vuoto">Nessuna scheda trovata</string>
+    <string name="elenco_senza_specie">%1$s senza nome</string>
+    <string name="elenco_dettaglio">%1$s, gruppo %2$s, stop %3$s</string>
+    <string name="elenco_errore">Elenco non disponibile</string>
+    <string name="elenco_in_attesa">La scheda è in attesa di sincronizzazione e non si può modificare</string>
+    <string name="stato_bozza">Bozza</string>
+    <string name="stato_in_compilazione">In compilazione</string>
+    <string name="stato_in_attesa">In attesa di sincronizzazione</string>
+    <string name="stato_sincronizzata">Sincronizzata</string>
+    <string name="stato_in_modifica">In modifica</string>
+    <string name="scheda_salva_versione">Salva nuova versione</string>
+    <string name="scheda_versione_salvata">Nuova versione salvata</string>
+    <string name="scheda_non_modificabile">Questa scheda non si può modificare</string>
+    <string name="scheda_versioni">Versioni</string>
+    <string name="scheda_nessuna_versione">Nessuna versione precedente</string>
+    <string name="scheda_versione_riga">Versione %1$d, %2$s, %3$s</string>
     <string name="scheda_disciplina_descrizione">Disciplina</string>
     <!-- DA VERIFICARE: i campi delle discipline non sono definiti in D1-D5 (solo giacitura e nome specie) -->
     <string name="campo_nome_specie">Nome scientifico della specie</string>
