@@ -6,9 +6,15 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
-/** Database locale SQLite (Room), versione 2: la scheda ha gruppo, stop, autore e campi (RF-08, RNF-07). */
+/**
+ * Database locale SQLite (Room), versione 2 (RF-08, RNF-07): la scheda ha gruppo, stop, autore e campi,
+ * e sono registrate le tabelle di gruppi, uscite e stop.
+ */
 @Database(entities = {SchedaRilevamentoEntity.class, PuntoGeograficoEntity.class,
-        AvvisoSOSEntity.class, ElementoCodaSincronizzazione.class}, version = 2, exportSchema = false)
+        AvvisoSOSEntity.class, ElementoCodaSincronizzazione.class,
+        GruppoEntity.class, GruppoStudenteEntity.class,
+        UscitaEntity.class, StopEntity.class, StopGruppoEntity.class},
+        version = 2, exportSchema = false)
 @TypeConverters(Convertitori.class)
 public abstract class AppDatabase extends RoomDatabase {
     private static volatile AppDatabase istanza;
@@ -34,4 +40,9 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract PuntoGeograficoDao puntoGeograficoDao();
     public abstract AvvisoSOSDao avvisoSOSDao();
     public abstract ElementoCodaSincronizzazioneDao elementoCodaSincronizzazioneDao();
+
+    public abstract GruppoDao gruppoDao();
+
+    public abstract UscitaDao uscitaDao();
+
 }
