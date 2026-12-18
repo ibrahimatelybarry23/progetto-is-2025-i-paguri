@@ -1,26 +1,34 @@
 package it.unive.ipaguri.auth;
 
-import it.unive.ipaguri.model.*;
+import android.content.Context;
+import it.unive.ipaguri.comunicazione.ServerCentrale;
+import it.unive.ipaguri.data.MemoriaLocale;
+import it.unive.ipaguri.model.Ruolo;
 
 /**
- * Autenticazione (RF-01, UC01).
- * Scheletro D6: nessuna logica. TODO: dipendenze del D5 (diagramma delle classi) da iniettare.
+ * Gestisce l'autenticazione dell'utente (RF-01, UC01).
+ *  Verifica le credenziali tramite il server centrale e, in caso di successo,
+ *  salva localmente il ruolo dell'utente.
  */
 public class GestoreAuth {
 
-    public void faiLogin(String email, String pw) {
-        // RF-01 / UC01
-        // TODO
+    private final ServerCentrale serverCentrale;
+    private final MemoriaLocale memoriaLocale;
+
+    public GestoreAuth(Context context, ServerCentrale serverCentrale) {
+        this.serverCentrale = serverCentrale;
+        this.memoriaLocale = new MemoriaLocale(context);
     }
 
-    public boolean verificaCredenziali(String email, String pw) {
+    public Ruolo faiLogin(String email, String pw) {
         // RF-01 / UC01
-        // TODO
-        return false;
+        Ruolo ruolo = verificaCredenziali(email, pw);
+
+        if(ruolo != null) memoriaLocale.salvaSessione(ruolo);
+        return ruolo;
     }
 
-    public void esitoLogin(boolean esito) {
-        // RF-01 / UC01
-        // TODO
+    public Ruolo verificaCredenziali(String email, String pw) {
+        return serverCentrale.inviaCredenziali(email, pw);
     }
 }
