@@ -15,4 +15,35 @@
     <string name="sezione_consultazione">Consultazione</string>
     <string name="sezione_mappa">Mappa</string>
     <string name="sezione_comunicazione">Comunicazione</string>
+
+    <!-- Scheda di rilevamento (RF-06, RF-09, RF-11) -->
+    <string name="scheda_titolo">Scheda di rilevamento</string>
+    <string-array name="discipline_etichette">
+        <item>Botanica</item>
+        <item>Biologia</item>
+        <item>Geologia</item>
+        <item>Chimica</item>
+    </string-array>
+    <string name="scheda_metadati">%1$s alle %2$s, gruppo %3$s, stop %4$s</string>
+    <string name="scheda_salva">Salva</string>
+    <string name="scheda_salva_bozza">Salva come bozza</string>
+    <string name="scheda_salvata">Scheda salvata</string>
+    <string name="scheda_bozza_salvata">Bozza salvata</string>
+    <string name="scheda_bozza_non_trovata">Bozza non trovata</string>
+    <string name="scheda_errore_salvataggio">Salvataggio non riuscito</string>
+    <string name="errore_disciplina">Scegli la disciplina</string>
+    <string name="errore_dati_stop">Mancano data, ora, gruppo o stop del rilevamento</string>
+    <string name="errore_campo">Valore non valido</string>
+    <string name="errore_direzione">Inserisci un valore tra 0 e 360</string>
+    <string name="errore_inclinazione">Inserisci un valore tra 0 e 90</string>
+    <string name="scheda_disciplina_descrizione">Disciplina</string>
+    <!-- DA VERIFICARE: i campi delle discipline non sono definiti in D1-D5 (solo giacitura e nome specie) -->
+    <string name="campo_nome_specie">Nome scientifico della specie</string>
+    <string name="campo_copertura">Copertura (Braun-Blanquet)</string>
+    <string name="campo_numero_individui">Numero di individui</string>
+    <string name="campo_direzione">Direzione (0-360°)</string>
+    <string name="campo_inclinazione">Inclinazione (0-90°)</string>
+    <string name="campo_sito">Sito di campionamento</string>
+    <string name="campo_valore">Valore misurato</string>
+    <string name="campo_unita">Unità di misura</string>
 </resources>
