@@ -9,6 +9,9 @@ import static org.junit.Assert.fail;
 
 import it.unive.ipaguri.data.SchedaRilevamentoDao;
 import it.unive.ipaguri.data.SchedaRilevamentoEntity;
+import it.unive.ipaguri.data.VersioneSchedaDao;
+import it.unive.ipaguri.data.VersioneSchedaEntity;
+import it.unive.ipaguri.model.VersioneScheda;
 import it.unive.ipaguri.model.SchedaRilevamento;
 import it.unive.ipaguri.model.StatoScheda;
 import java.util.ArrayList;
@@ -59,13 +62,36 @@ public class GestoreSchedeTest {
         }
     }
 
+    /** DAO finto delle versioni. */
+    private static class VersioniInMemoria implements VersioneSchedaDao {
+        final List<VersioneSchedaEntity> righe = new ArrayList<>();
+
+        @Override
+        public void inserisci(VersioneSchedaEntity versione) {
+            righe.add(versione);
+        }
+
+        @Override
+        public List<VersioneSchedaEntity> perScheda(String idScheda) {
+            List<VersioneSchedaEntity> risultato = new ArrayList<>();
+            for (VersioneSchedaEntity v : righe) {
+                if (v.idScheda.equals(idScheda)) {
+                    risultato.add(v);
+                }
+            }
+            return risultato;
+        }
+    }
+
     private DaoInMemoria dao;
+    private VersioniInMemoria versioni;
     private GestoreSchede gestore;
 
     @Before
     public void preparaGestore() {
         dao = new DaoInMemoria();
-        gestore = new GestoreSchede(dao);
+        versioni = new VersioniInMemoria();
+        gestore = new GestoreSchede(dao, versioni);
         gestore.impostaAutore("studente-1");
     }
 
@@ -295,5 +321,153 @@ public class GestoreSchedeTest {
         nuovaScheda("botanica");
         assertTrue(gestore.salva());
         gestore.apriBozza(gestore.getSchedaCorrente().getId());
+    }
+
+    // ---- UC10, RF-12: modifica e versioni; RF-13: ricerca ----
+
+    /** Inserisce direttamente una scheda già sincronizzata, come arriverebbe dal server. */
+    private void inserisciSincronizzata(String id, String disciplina, String campi, long data) {
+        SchedaRilevamentoEntity e = new SchedaRilevamentoEntity();
+        e.id = id;
+        e.disciplina = disciplina;
+        e.dataOra = data;
+        e.ora = data;
+        e.stato = StatoScheda.SINCRONIZZATA;
+        e.gruppo = "g1";
+        e.stop = "stop-1";
+        e.autore = "studente-1";
+        e.campi = campi;
+        dao.inserisci(e);
+    }
+
+    @Test
+    public void modificaDiUnaSchedaSincronizzataLaPortaInModifica() {
+        inserisciSincronizzata("s1", "geologia", "direzione=90", 1000);
+        gestore.selezionaERichiediModifica("s1");
+        assertEquals(StatoScheda.IN_MODIFICA, gestore.getSchedaCorrente().getStato());
+    }
+
+    @Test
+    public void unaSchedaNonSincronizzataNonSiModifica() {
+        nuovaScheda("botanica");
+        gestore.salvaComeBozza();
+        String id = gestore.getSchedaCorrente().getId();
+        try {
+            gestore.selezionaERichiediModifica(id);
+            fail("una bozza non si modifica");
+        } catch (IllegalStateException atteso) {
+            assertEquals(StatoScheda.BOZZA, dao.righe.get(id).stato);
+        }
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void modificaDiUnaSchedaInesistenteVieneRifiutata() {
+        gestore.selezionaERichiediModifica("non-esiste");
+    }
+
+    @Test
+    public void nuovaVersioneRegistraLaVersioneUnoELaDue() {
+        inserisciSincronizzata("s1", "geologia", "direzione=90&inclinazione=30", 1000);
+        gestore.selezionaERichiediModifica("s1");
+        Map<String, String> nuovi = new LinkedHashMap<>();
+        nuovi.put("direzione", "120");
+        nuovi.put("inclinazione", "30");
+        gestore.modificaCampi(nuovi);
+
+        assertTrue(gestore.salvaNuovaVersione("docente-1", new Date(5000)));
+
+        List<VersioneScheda> storico = gestore.richiediStoricoVersioni("s1");
+        assertEquals(2, storico.size());
+        assertEquals(1, storico.get(0).getNumero());
+        assertEquals("studente-1", storico.get(0).getAutore());
+        assertTrue(storico.get(0).getDati().contains("direzione=90"));
+        assertEquals(2, storico.get(1).getNumero());
+        assertEquals("docente-1", storico.get(1).getAutore());
+        assertEquals(5000, storico.get(1).getData().getTime());
+        assertTrue(storico.get(1).getDati().contains("direzione=120"));
+        assertEquals(StatoScheda.IN_ATTESA_DI_SINCRONIZZAZIONE, dao.righe.get("s1").stato);
+    }
+
+    @Test
+    public void unaSecondaModificaAggiungeLaVersioneTre() {
+        inserisciSincronizzata("s1", "botanica", "nomeSpecie=Quercus", 1000);
+        gestore.selezionaERichiediModifica("s1");
+        gestore.modificaCampi(java.util.Collections.singletonMap("nomeSpecie", "Fagus"));
+        gestore.salvaNuovaVersione("studente-1", new Date(2000));
+        dao.righe.get("s1").stato = StatoScheda.SINCRONIZZATA; // il server ha confermato
+        gestore.selezionaERichiediModifica("s1");
+        gestore.modificaCampi(java.util.Collections.singletonMap("nomeSpecie", "Abies"));
+        gestore.salvaNuovaVersione("studente-1", new Date(3000));
+
+        assertEquals(3, gestore.richiediStoricoVersioni("s1").size());
+    }
+
+    @Test
+    public void nuovaVersioneConValoreFuoriLimiteNonSalvaNiente() {
+        inserisciSincronizzata("s1", "geologia", "direzione=90", 1000);
+        gestore.selezionaERichiediModifica("s1");
+        gestore.modificaCampi(java.util.Collections.singletonMap("direzione", "400"));
+
+        assertFalse(gestore.salvaNuovaVersione("docente-1", new Date(5000)));
+
+        assertTrue(gestore.richiediStoricoVersioni("s1").isEmpty());
+        assertEquals(StatoScheda.SINCRONIZZATA, dao.righe.get("s1").stato);
+        assertEquals(StatoScheda.IN_MODIFICA, gestore.getSchedaCorrente().getStato());
+    }
+
+    @Test
+    public void nuovaVersioneChePerdeIlSalvataggioLasciaLaSchedaInModifica() {
+        inserisciSincronizzata("s1", "botanica", "nomeSpecie=Quercus", 1000);
+        gestore.selezionaERichiediModifica("s1");
+        gestore.modificaCampi(java.util.Collections.singletonMap("nomeSpecie", "Fagus"));
+        dao.fallisci = true;
+        try {
+            gestore.salvaNuovaVersione("studente-1", new Date(2000));
+            fail("il salvataggio doveva fallire");
+        } catch (IllegalStateException atteso) {
+            assertEquals(StatoScheda.IN_MODIFICA, gestore.getSchedaCorrente().getStato());
+        }
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void modificaCampiSenzaAverApertoLaModificaVieneRifiutata() {
+        nuovaScheda("botanica");
+        gestore.modificaCampi(new LinkedHashMap<String, String>());
+    }
+
+    @Test
+    public void ricercaTrovaPerTestoSenzaBadareAlleMaiuscole() {
+        inserisciSincronizzata("s1", "botanica", "nomeSpecie=Quercus", 1000);
+        dao.righe.get("s1").nomeSpecie = "Quercus robur";
+        inserisciSincronizzata("s2", "geologia", "direzione=90", 2000);
+
+        List<SchedaRilevamento> trovate = gestore.cercaFiltraOrdinaElenco("QUERCUS");
+
+        assertEquals(1, trovate.size());
+        assertEquals("s1", trovate.get(0).getId());
+    }
+
+    @Test
+    public void ricercaFiltraPerDisciplina() {
+        inserisciSincronizzata("s1", "botanica", "", 1000);
+        inserisciSincronizzata("s2", "geologia", "", 2000);
+
+        List<SchedaRilevamento> trovate = gestore.cercaFiltraOrdinaElenco("", "geologia");
+
+        assertEquals(1, trovate.size());
+        assertEquals("s2", trovate.get(0).getId());
+    }
+
+    @Test
+    public void ricercaOrdinaDallaPiuRecente() {
+        inserisciSincronizzata("vecchia", "botanica", "", 1000);
+        inserisciSincronizzata("nuova", "botanica", "", 9000);
+        inserisciSincronizzata("media", "botanica", "", 5000);
+
+        List<SchedaRilevamento> trovate = gestore.cercaFiltraOrdinaElenco(null);
+
+        assertEquals("nuova", trovate.get(0).getId());
+        assertEquals("media", trovate.get(1).getId());
+        assertEquals("vecchia", trovate.get(2).getId());
     }
 }

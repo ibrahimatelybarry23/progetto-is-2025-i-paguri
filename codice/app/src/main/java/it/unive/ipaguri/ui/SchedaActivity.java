@@ -1,5 +1,6 @@
 package it.unive.ipaguri.ui;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,6 +17,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import it.unive.ipaguri.R;
 import it.unive.ipaguri.data.AppDatabase;
 import it.unive.ipaguri.model.SchedaRilevamento;
+import it.unive.ipaguri.model.VersioneScheda;
 import it.unive.ipaguri.rilevamento.GestoreSchede;
 import java.text.DateFormat;
 import java.util.ArrayList;
@@ -28,7 +30,8 @@ import java.util.concurrent.Executors;
 
 /**
  * Scheda di rilevamento (RF-06, RF-09, RF-11; UC05): sceglie la disciplina, mostra i campi di quella
- * disciplina, salva la scheda o la mette tra le bozze.
+ * disciplina, salva la scheda o la mette tra le bozze. Aperta con una scheda sincronizzata la modifica
+ * e salva una nuova versione (RF-12; UC10), con lo storico delle versioni.
  * Ogni campo e' un TextInputLayout il cui tag e' la chiave salvata in SchedaRilevamento.getCampi().
  *
  * Thread: le scritture e le letture sul database girano sull'executor. Mentre una di esse e' in corso
@@ -42,6 +45,7 @@ public class SchedaActivity extends AppCompatActivity {
     public static final String EXTRA_GRUPPO = "it.unive.ipaguri.GRUPPO";
     public static final String EXTRA_AUTORE = "it.unive.ipaguri.AUTORE";
     public static final String EXTRA_ID_BOZZA = "it.unive.ipaguri.ID_BOZZA";
+    public static final String EXTRA_ID_MODIFICA = "it.unive.ipaguri.ID_MODIFICA";
 
     /** Stesso ordine di GestoreSchede.DISCIPLINE e di discipline_etichette. */
     private static final int[] LAYOUT_DISCIPLINE = {
@@ -57,6 +61,10 @@ public class SchedaActivity extends AppCompatActivity {
     private ViewGroup contenitoreCampi;
     private MaterialButton pulsanteSalva;
     private MaterialButton pulsanteSalvaBozza;
+    private MaterialButton pulsanteVersioni;
+    /** True se la scheda aperta e' una scheda sincronizzata in modifica (UC10). */
+    private boolean inModifica;
+    private String autore;
     /** Indice della disciplina gia' applicata ai campi a video, -1 se non ne e' stata scelta nessuna. */
     private int indiceApplicato = -1;
 
@@ -75,6 +83,13 @@ public class SchedaActivity extends AppCompatActivity {
                 .putExtra(EXTRA_AUTORE, autore);
     }
 
+    /** Modifica una scheda sincronizzata e salva una nuova versione (RF-12, UC10). */
+    public static Intent modificaScheda(Context contesto, String idScheda, String autore) {
+        return new Intent(contesto, SchedaActivity.class)
+                .putExtra(EXTRA_ID_MODIFICA, idScheda)
+                .putExtra(EXTRA_AUTORE, autore);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -86,16 +101,22 @@ public class SchedaActivity extends AppCompatActivity {
         contenitoreCampi = findViewById(R.id.contenitore_campi);
         pulsanteSalva = findViewById(R.id.pulsante_salva);
         pulsanteSalvaBozza = findViewById(R.id.pulsante_salva_bozza);
+        pulsanteVersioni = findViewById(R.id.pulsante_versioni);
 
-        gestore = new GestoreSchede(AppDatabase.getInstance(this).schedaRilevamentoDao());
-        gestore.impostaAutore(getIntent().getStringExtra(EXTRA_AUTORE));
+        AppDatabase db = AppDatabase.getInstance(this);
+        gestore = new GestoreSchede(db.schedaRilevamentoDao(), db.versioneSchedaDao());
+        autore = getIntent().getStringExtra(EXTRA_AUTORE);
+        gestore.impostaAutore(autore);
 
         preparaMenuDisciplina();
         pulsanteSalva.setOnClickListener(v -> salva(false));
         pulsanteSalvaBozza.setOnClickListener(v -> salva(true));
 
+        String idModifica = getIntent().getStringExtra(EXTRA_ID_MODIFICA);
         String idBozza = getIntent().getStringExtra(EXTRA_ID_BOZZA);
-        if (idBozza == null) {
+        if (idModifica != null) {
+            apriInModifica(idModifica);
+        } else if (idBozza == null) {
             String stop = getIntent().getStringExtra(EXTRA_STOP);
             gestore.selezionaNuovoRilevamento(stop);
             Date adesso = new Date();
@@ -115,6 +136,50 @@ public class SchedaActivity extends AppCompatActivity {
                 }
             });
         }
+    }
+
+    /** UC10: carica la scheda sincronizzata e passa alla modifica. */
+    private void apriInModifica(String id) {
+        inModifica = true;
+        pulsanteSalva.setText(R.string.scheda_salva_versione);
+        pulsanteSalvaBozza.setVisibility(View.GONE);
+        pulsanteVersioni.setVisibility(View.VISIBLE);
+        pulsanteVersioni.setOnClickListener(v -> mostraVersioni(id));
+        bloccaModifiche(true);
+        esecutore.execute(() -> {
+            try {
+                gestore.selezionaERichiediModifica(id);
+                runOnUiThread(this::mostraSchedaCorrente);
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                Log.w(TAG, "Scheda non modificabile", e);
+                runOnUiThread(() -> {
+                    Toast.makeText(this, R.string.scheda_non_modificabile, Toast.LENGTH_LONG).show();
+                    finish();
+                });
+            }
+        });
+    }
+
+    /** Storico delle versioni (UC10): numero, autore e data di ciascuna. */
+    private void mostraVersioni(String id) {
+        esecutore.execute(() -> {
+            List<VersioneScheda> storico = gestore.richiediStoricoVersioni(id);
+            StringBuilder testo = new StringBuilder();
+            DateFormat formato = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
+            for (VersioneScheda v : storico) {
+                if (testo.length() > 0) {
+                    testo.append('\n');
+                }
+                testo.append(getString(R.string.scheda_versione_riga, v.getNumero(),
+                        v.getAutore() == null ? "-" : v.getAutore(), formato.format(v.getData())));
+            }
+            String contenuto = storico.isEmpty() ? getString(R.string.scheda_nessuna_versione) : testo.toString();
+            runOnUiThread(() -> new AlertDialog.Builder(this)
+                    .setTitle(R.string.scheda_versioni)
+                    .setMessage(contenuto)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show());
+        });
     }
 
     @Override
@@ -181,7 +246,7 @@ public class SchedaActivity extends AppCompatActivity {
         boolean attivo = !bloccato;
         pulsanteSalva.setEnabled(attivo);
         pulsanteSalvaBozza.setEnabled(attivo);
-        campoDisciplina.setEnabled(attivo);
+        campoDisciplina.setEnabled(attivo && !inModifica); // in modifica la disciplina non cambia
         for (TextInputLayout campo : campiAVideo()) {
             campo.setEnabled(attivo);
         }
@@ -234,7 +299,11 @@ public class SchedaActivity extends AppCompatActivity {
             campo.setError(null);
         }
         testoErrore.setVisibility(View.GONE);
-        gestore.compilaCampi(leggiCampi());
+        if (inModifica) {
+            gestore.modificaCampi(leggiCampi());
+        } else {
+            gestore.compilaCampi(leggiCampi());
+        }
 
         if (!comeBozza) {
             List<String> errori = gestore.erroriValidazione();
@@ -254,6 +323,8 @@ public class SchedaActivity extends AppCompatActivity {
             if (comeBozza) {
                 gestore.salvaComeBozza();
                 riuscito = true;
+            } else if (inModifica) {
+                riuscito = gestore.salvaNuovaVersione(autore, new Date());
             } else {
                 riuscito = gestore.salva();
             }
@@ -261,7 +332,8 @@ public class SchedaActivity extends AppCompatActivity {
             runOnUiThread(() -> {
                 if (esito) {
                     Toast.makeText(this,
-                            comeBozza ? R.string.scheda_bozza_salvata : R.string.scheda_salvata,
+                            comeBozza ? R.string.scheda_bozza_salvata
+                                    : inModifica ? R.string.scheda_versione_salvata : R.string.scheda_salvata,
                             Toast.LENGTH_SHORT).show();
                     finish();
                 } else {

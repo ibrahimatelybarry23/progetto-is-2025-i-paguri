@@ -13,5 +13,7 @@
     <color name="testo_primario">#FF171717</color>
     <color name="testo_secondario">#FF525252</color>
     <color name="bordo">#FF737373</color>
+    <color name="selezione">#FFDDEBDD</color>
+    <color name="bordo_tenue">#1F171717</color>
     <color name="su_primario">#FFFFFFFF</color>
 </resources>
