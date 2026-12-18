@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grigi neutri per le superfici (tema scuro) -->
+    <color name="sfondo">#FF141415</color>
+    <color name="superficie">#FF19191B</color>
+    <color name="rialzata">#FF232325</color>
+    <color name="testo_primario">#FFEDEDED</color>
+    <color name="testo_secondario">#FFA1A1A6</color>
+    <color name="bordo">#FF85858B</color>
+    <!-- Testo scuro sul verde chiaro: il bianco di base non e' leggibile (RNF-10) -->
+    <color name="su_primario">#FF141415</color>
+</resources>
