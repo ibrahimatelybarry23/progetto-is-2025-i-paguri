@@ -2,6 +2,8 @@ package it.unive.ipaguri.rilevamento;
 
 import it.unive.ipaguri.data.SchedaRilevamentoDao;
 import it.unive.ipaguri.data.SchedaRilevamentoEntity;
+import it.unive.ipaguri.data.VersioneSchedaDao;
+import it.unive.ipaguri.data.VersioneSchedaEntity;
 import it.unive.ipaguri.model.*;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -12,6 +14,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
@@ -20,7 +23,8 @@ import java.util.UUID;
  * Schede di rilevamento (RF-06, RF-08..RF-13).
  * Lavora su una scheda alla volta, la scheda corrente, e la salva tramite il DAO ricevuto dal costruttore.
  * Fatti: nuovo rilevamento, compilazione, bozza, validazione e salvataggio (UC05).
- * Da fare: versionamento, modifica e ricerca (UC10), accodamento alla sincronizzazione.
+ * Fatti anche: modifica con versionamento e ricerca (UC10, RF-12, RF-13).
+ * Da fare: accodamento alla sincronizzazione.
  *
  * Thread: i metodi che toccano il DAO (salvaComeBozza, salva, salvaSchedaSulDispositivo, elencoBozze,
  * apriBozza) vanno chiamati fuori dal thread principale. I metodi pubblici sono synchronized: la scheda
@@ -38,11 +42,13 @@ public class GestoreSchede {
     public static final String CAMPO_INCLINAZIONE = "inclinazione";
 
     private final SchedaRilevamentoDao dao;
+    private final VersioneSchedaDao versioniDao;
     private SchedaRilevamento schedaCorrente;
     private String autoreCorrente;
 
-    public GestoreSchede(SchedaRilevamentoDao dao) {
+    public GestoreSchede(SchedaRilevamentoDao dao, VersioneSchedaDao versioniDao) {
         this.dao = dao;
+        this.versioniDao = versioniDao;
     }
 
     /** Autore preso dalla sessione (RF-12); da collegare al login. */
@@ -196,31 +202,109 @@ public class GestoreSchede {
         // TODO: accodaPerSincronizzazione(scheda) quando CodaSincronizzazione sara' implementata (RF-10)
     }
 
-    public synchronized void salvaNuovaVersione(String autore, Date data) {
-        // RF-12 / UC10
-        // TODO
-    }
-
-    public synchronized List<VersioneScheda> richiediStoricoVersioni(String id) {
-        // RF-12 / UC10
-        // TODO
-        return new ArrayList<>();
-    }
-
+    /**
+     * UC10 passo 1: apre per la modifica una scheda sincronizzata (RF-12). Da chiamare fuori dal main thread.
+     * DA VERIFICARE: chi può modificare una scheda non è definito (GestorePermessi.verificaPermessiModifica
+     * è ancora da scrivere), qui non c'è nessun controllo sull'autore.
+     */
     public synchronized void selezionaERichiediModifica(String id) {
-        // RF-12 / UC10
-        // TODO
+        SchedaRilevamentoEntity e = dao.trovaPerId(id);
+        if (e == null) {
+            throw new IllegalArgumentException("Scheda non trovata: " + id);
+        }
+        SchedaRilevamento s = daEntita(e);
+        cambiaStato(s, StatoScheda.IN_MODIFICA); // solo una scheda sincronizzata si può modificare
+        schedaCorrente = s;
     }
 
+    /** UC10 passo 2: sostituisce i valori dei campi della scheda in modifica. */
     public synchronized void modificaCampi(Map<String, String> nuoviDati) {
-        // RF-12 / UC10
-        // TODO
+        SchedaRilevamento s = richiediSchedaCorrente();
+        if (s.getStato() != StatoScheda.IN_MODIFICA) {
+            throw new IllegalStateException("La scheda non è in modifica");
+        }
+        compilaCampi(nuoviDati);
     }
 
+    /**
+     * UC10 passi 3-5: se i campi sono validi registra la versione, rimette la scheda in attesa di
+     * sincronizzazione e restituisce true; altrimenti non cambia nulla e restituisce false.
+     * La prima volta registra anche la versione 1, cioè la scheda com'era prima della modifica.
+     * Da chiamare fuori dal main thread.
+     */
+    public synchronized boolean salvaNuovaVersione(String autore, Date data) {
+        SchedaRilevamento s = richiediSchedaCorrente();
+        if (s.getStato() != StatoScheda.IN_MODIFICA) {
+            throw new IllegalStateException("La scheda non è in modifica");
+        }
+        if (!validaCampi()) {
+            return false;
+        }
+        List<VersioneSchedaEntity> esistenti = versioniDao.perScheda(s.getId());
+        if (esistenti.isEmpty()) {
+            SchedaRilevamentoEntity originale = dao.trovaPerId(s.getId());
+            if (originale != null) {
+                versioniDao.inserisci(aVersione(s.getId(), 1, originale.autore,
+                        new Date(originale.dataOra), originale.campi));
+            }
+            esistenti = versioniDao.perScheda(s.getId());
+        }
+        int numero = esistenti.size() + 1;
+        StatoScheda prima = s.getStato();
+        cambiaStato(s, StatoScheda.IN_ATTESA_DI_SINCRONIZZAZIONE);
+        try {
+            versioniDao.inserisci(aVersione(s.getId(), numero, autore, data, codifica(s.getCampi())));
+            dao.inserisci(aEntita(s));
+        } catch (RuntimeException e) {
+            s.setStato(prima); // il salvataggio è fallito: si può riprovare
+            throw e;
+        }
+        // TODO: accodaPerSincronizzazione(scheda) quando CodaSincronizzazione sarà implementata (RF-10)
+        return true;
+    }
+
+    /** UC10: versioni di una scheda dalla più vecchia alla più recente. Da chiamare fuori dal main thread. */
+    public synchronized List<VersioneScheda> richiediStoricoVersioni(String id) {
+        List<VersioneScheda> storico = new ArrayList<>();
+        for (VersioneSchedaEntity e : versioniDao.perScheda(id)) {
+            VersioneScheda v = new VersioneScheda();
+            v.setNumero(e.numero);
+            v.setAutore(e.autore);
+            v.setData(new Date(e.data));
+            List<String> dati = new ArrayList<>();
+            for (Map.Entry<String, String> voce : decodifica(e.dati).entrySet()) {
+                dati.add(voce.getKey() + "=" + voce.getValue());
+            }
+            v.setDati(dati);
+            storico.add(v);
+        }
+        return storico;
+    }
+
+    /** RF-13: tutte le schede, dalla più recente. */
     public synchronized List<SchedaRilevamento> cercaFiltraOrdinaElenco(String criteri) {
-        // RF-13 / UC10
-        // TODO
-        return new ArrayList<>();
+        return cercaFiltraOrdinaElenco(criteri, null);
+    }
+
+    /**
+     * RF-13: schede il cui testo compare, senza badare alle maiuscole, nel nome della specie, nel
+     * gruppo, nello stop, nell'autore o nella disciplina, dalla più recente. Con una disciplina
+     * restano solo le schede di quella disciplina. Da chiamare fuori dal main thread.
+     * DA VERIFICARE: D3 (RF-13) non dice su quali campi si cerca né l'ordine.
+     */
+    public synchronized List<SchedaRilevamento> cercaFiltraOrdinaElenco(String criteri, String disciplina) {
+        String cercato = criteri == null ? "" : criteri.trim().toLowerCase(Locale.ROOT);
+        List<SchedaRilevamento> risultato = new ArrayList<>();
+        for (SchedaRilevamentoEntity e : dao.tutti()) {
+            if (disciplina != null && !disciplina.equals(e.disciplina)) {
+                continue;
+            }
+            if (cercato.isEmpty() || contiene(cercato, e.nomeSpecie, e.gruppo, e.stop, e.autore, e.disciplina)) {
+                risultato.add(daEntita(e));
+            }
+        }
+        Collections.sort(risultato, (a, b) -> Long.compare(tempo(b), tempo(a)));
+        return risultato;
     }
 
     // ---- interni ----
@@ -238,6 +322,30 @@ public class GestoreSchede {
                     "Transizione non ammessa: " + scheda.getStato() + " -> " + nuovo);
         }
         scheda.setStato(nuovo);
+    }
+
+    private static boolean contiene(String cercato, String... testi) {
+        for (String testo : testi) {
+            if (testo != null && testo.toLowerCase(Locale.ROOT).contains(cercato)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static long tempo(SchedaRilevamento s) {
+        return s.getData() == null ? 0 : s.getData().getTime();
+    }
+
+    private static VersioneSchedaEntity aVersione(String idScheda, int numero, String autore,
+                                                  Date data, String dati) {
+        VersioneSchedaEntity v = new VersioneSchedaEntity();
+        v.idScheda = idScheda;
+        v.numero = numero;
+        v.autore = autore;
+        v.data = data == null ? 0 : data.getTime();
+        v.dati = dati;
+        return v;
     }
 
     private static boolean vuoto(String testo) {
