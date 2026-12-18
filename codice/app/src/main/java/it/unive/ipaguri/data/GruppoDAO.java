@@ -19,18 +19,18 @@ public interface GruppoDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void inserisciMembro(GruppoStudenteEntity membro);
 
-    @Query("SELECT * FROM gruppi")
+    @Query("SELECT * FROM Gruppo")
     List<GruppoEntity> tutti();
 
-    @Query("SELECT * FROM gruppi WHERE id = :id")
+    @Query("SELECT * FROM Gruppo WHERE id = :id")
     GruppoEntity trovaPerId(String id);
 
-    @Query("SELECT idStudente FROM gruppi_studenti WHERE idGruppo = :idGruppo")
+    @Query("SELECT idStudente FROM GruppoStudenti WHERE idGruppo = :idGruppo")
     List<Integer> idStudentiDelGruppo(String idGruppo);
 
-    @Query("DELETE FROM gruppi_studenti WHERE idGruppo = :idGruppo")
+    @Query("DELETE FROM GruppoStudenti WHERE idGruppo = :idGruppo")
     void rimuoviMembri(String idGruppo);
 
-    @Query("DELETE FROM gruppi WHERE id = :id")
+    @Query("DELETE FROM Gruppo WHERE id = :id")
     void elimina(String id);
 }
