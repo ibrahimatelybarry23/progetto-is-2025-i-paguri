@@ -31,11 +31,47 @@ public class GestorePermessi {
         }
     }
 
-    public boolean verificaPermessoEsportazione() {
-        // RF-30 / UC13
+    public boolean verificaPermessoEsportazione(
+            /*
+            Utente utente,
+            SchedaRilevamento scheda,
+            Gruppo gruppoStudente,
+            String materiaDocente
+            */
+            ) {
         return true;
-        //if (ruolo == Ruolo.DOCENTE || ruolo == Ruolo.STUDENTE) return true;
-        //else return false;
+        /*
+        if (utente == null || scheda == null) {
+            return false;
+        }
+
+        if (ruolo == Ruolo.STUDENTE && utente instanceof Studente) {
+            if (gruppoStudente == null
+                    || gruppoStudente.getId() == null
+                    || gruppoStudente.getStudenti() == null
+                    || scheda.getGruppo() == null) {
+                return false;
+            }
+
+            boolean appartieneAlGruppo = false;
+            for (Studente membro : gruppoStudente.getStudenti()) {
+                if (membro != null && membro.getId() == utente.getId()) {
+                    appartieneAlGruppo = true;
+                    break;
+                }
+            }
+
+            return appartieneAlGruppo
+                    && gruppoStudente.getId().equals(scheda.getGruppo());
+        }
+
+        if (ruolo == Ruolo.DOCENTE && utente instanceof Docente) {
+            return materiaDocente != null
+                    && materiaDocente.equals(scheda.getDisciplina());
+        }
+
+        return false;
+        */
     }
 
     public List<SchedaRilevamento> filtraPerPermessi(Utente utente) {
