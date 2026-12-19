@@ -86,12 +86,6 @@ public class GestoreGruppi {
         return risultato;
     }
 
-
-    public void apriGestioneGruppi() {
-        // RF-03 / UC02
-        // TODO
-    }
-
     // crea il gruppo con gli studenti scelti prima e restituisce null se nome o disciplina mancano (TC-09)
     public Gruppo creaGruppo(String nome, String disciplina) {
         if (vuoto(nome) || vuoto(disciplina)) {
