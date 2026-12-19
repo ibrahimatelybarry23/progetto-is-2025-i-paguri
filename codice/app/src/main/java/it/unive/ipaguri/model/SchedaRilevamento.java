@@ -1,7 +1,9 @@
 package it.unive.ipaguri.model;
 
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Scheda di rilevamento (RF-06, RF-08, RF-09, RF-10, UC05). L'id e' generato sul client (RF-10). */
 public class SchedaRilevamento {
@@ -15,6 +17,10 @@ public class SchedaRilevamento {
     private ParametriAmbientali parametri;
     private List<Contenuto> contenuti;
     private List<VersioneScheda> versioni;
+    private String gruppo;
+    private String stop;
+    private String autore;
+    private Map<String, String> campi = new LinkedHashMap<>();
 
     public SchedaRilevamento() {
     }
@@ -97,5 +103,38 @@ public class SchedaRilevamento {
 
     public void setVersioni(List<VersioneScheda> versioni) {
         this.versioni = versioni;
+    }
+
+    public String getGruppo() {
+        return gruppo;
+    }
+
+    public void setGruppo(String gruppo) {
+        this.gruppo = gruppo;
+    }
+
+    public String getStop() {
+        return stop;
+    }
+
+    public void setStop(String stop) {
+        this.stop = stop;
+    }
+
+    public String getAutore() {
+        return autore;
+    }
+
+    public void setAutore(String autore) {
+        this.autore = autore;
+    }
+
+    /** Valori specifici della disciplina (es. direzione e inclinazione per la geologia). */
+    public Map<String, String> getCampi() {
+        return campi;
+    }
+
+    public void setCampi(Map<String, String> campi) {
+        this.campi = campi;
     }
 }
