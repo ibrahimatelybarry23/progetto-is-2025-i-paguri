@@ -86,6 +86,7 @@ public class GestoreGruppi {
         return risultato;
     }
 
+
     public void apriGestioneGruppi() {
         // RF-03 / UC02
         // TODO
