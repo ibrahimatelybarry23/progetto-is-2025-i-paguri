@@ -3,7 +3,7 @@ package it.unive.ipaguri.uscite;
 import it.unive.ipaguri.comunicazione.ServerCentrale;
 import it.unive.ipaguri.data.ElementoCodaSincronizzazione;
 import it.unive.ipaguri.data.ElementoCodaSincronizzazioneDao;
-import it.unive.ipaguri.data.GruppoDao;
+import it.unive.ipaguri.data.GruppoDAO;
 import it.unive.ipaguri.data.GruppoEntity;
 import it.unive.ipaguri.data.GruppoStudenteEntity;
 import it.unive.ipaguri.model.Gruppo;
@@ -22,7 +22,7 @@ public class GestoreGruppi {
 
     private static final String TIPO_CODA = "gruppo";
 
-    private final GruppoDao gruppoDao;
+    private final GruppoDAO gruppoDao;
     private final ElementoCodaSincronizzazioneDao coda;
     private final ServerCentrale serverCentrale;
 
@@ -71,7 +71,7 @@ public class GestoreGruppi {
         return testo == null || testo.trim().isEmpty();
     }
 
-    public GestoreGruppi(GruppoDao gruppoDao, ElementoCodaSincronizzazioneDao coda, ServerCentrale serverCentrale) {
+    public GestoreGruppi(GruppoDAO gruppoDao, ElementoCodaSincronizzazioneDao coda, ServerCentrale serverCentrale) {
         this.gruppoDao = gruppoDao;
         this.coda = coda;
         this.serverCentrale = serverCentrale;

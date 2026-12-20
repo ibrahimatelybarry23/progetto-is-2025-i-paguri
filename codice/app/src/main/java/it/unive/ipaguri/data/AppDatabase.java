@@ -43,8 +43,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract AvvisoSOSDao avvisoSOSDao();
     public abstract ElementoCodaSincronizzazioneDao elementoCodaSincronizzazioneDao();
 
-    public abstract GruppoDao gruppoDao();
+    public abstract GruppoDAO gruppoDao();
 
-    public abstract UscitaDao uscitaDao();
+    public abstract UsciteDAO uscitaDao();
 
 }
