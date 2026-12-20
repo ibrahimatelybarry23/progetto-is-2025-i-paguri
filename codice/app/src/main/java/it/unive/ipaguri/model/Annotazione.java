@@ -8,6 +8,11 @@ public class Annotazione {
     public Annotazione() {
     }
 
+    public Annotazione(String scritte, String disegni) {
+        this.scritte = scritte;
+        this.disegni = disegni;
+    }
+
     public String getScritte() {
         return scritte;
     }
@@ -22,5 +27,11 @@ public class Annotazione {
 
     public void setDisegni(String disegni) {
         this.disegni = disegni;
+    }
+
+    public boolean isVuota() {
+        boolean senzaScritte = scritte == null || scritte.trim().isEmpty();
+        boolean senzaDisegni = disegni == null || disegni.trim().isEmpty();
+        return senzaScritte && senzaDisegni;
     }
 }

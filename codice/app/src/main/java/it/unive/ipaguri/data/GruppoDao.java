@@ -8,7 +8,7 @@ import androidx.room.Update;
 import java.util.List;
 
 @Dao
-public interface GruppoDAO {
+public interface GruppoDao {
     // niente replace sul gruppo perchè sostituire una riga la cancellerebbe e con on delete cascade cancellerebbe anche i suoi membri
     @Insert
     void inserisci(GruppoEntity gruppo);

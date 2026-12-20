@@ -7,11 +7,20 @@ public class NotaTestuale extends Contenuto {
     public NotaTestuale() {
     }
 
+    public NotaTestuale(String testo) {
+        this.testo = testo;
+    }
+
     public String getTesto() {
         return testo;
     }
 
     public void setTesto(String testo) {
         this.testo = testo;
+    }
+
+    /** Una nota vuota o fatta solo di spazi non e' valida (TC-54). */
+    public boolean isValida() {
+        return testo != null && !testo.trim().isEmpty();
     }
 }
