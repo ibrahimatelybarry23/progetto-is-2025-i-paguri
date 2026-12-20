@@ -66,4 +66,23 @@
     <string name="campo_sito">Sito di campionamento</string>
     <string name="campo_valore">Valore misurato</string>
     <string name="campo_unita">Unità di misura</string>
+
+    <!-- Mappa e punti geografici (RF-14, RF-16) -->
+    <string name="mappa_titolo">Mappa sul campo</string>
+    <string name="mappa_modalita_offline">Solo offline</string>
+    <string name="mappa_gps_pronto">GPS pronto</string>
+    <string name="mappa_gps_ricerca">Ricerca posizione GPS…</string>
+    <string name="mappa_gps_non_disponibile">GPS non disponibile: usa l\'inserimento manuale</string>
+    <string name="mappa_permesso_negato">Permesso di posizione negato: puoi inserire le coordinate a mano</string>
+    <string name="mappa_registra_gps">Punto da GPS</string>
+    <string name="mappa_inserisci_manuale">Inserisci a mano</string>
+    <string name="mappa_nuovo_punto">Registra punto geografico</string>
+    <string name="mappa_salva_punto">Salva punto</string>
+    <string name="mappa_annulla">Annulla</string>
+    <string name="mappa_punto_salvato">Punto geografico salvato</string>
+    <string name="mappa_errore_salvataggio">Errore durante il salvataggio del punto</string>
+    <string name="punto_latitudine">Latitudine (-90..90)</string>
+    <string name="punto_longitudine">Longitudine (-180..180)</string>
+    <string name="punto_osservazioni">Osservazioni</string>
+    <string name="punto_coordinate_non_valide">Coordinate non valide (latitudine -90..90, longitudine -180..180)</string>
 </resources>

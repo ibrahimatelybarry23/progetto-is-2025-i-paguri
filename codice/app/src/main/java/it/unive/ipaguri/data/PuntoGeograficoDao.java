@@ -13,4 +13,16 @@ public interface PuntoGeograficoDao {
 
     @Query("SELECT * FROM punti_geografici")
     List<PuntoGeograficoEntity> tutti();
+
+    @Query("SELECT * FROM punti_geografici ORDER BY data DESC")
+    List<PuntoGeograficoEntity> tuttiOrdinati();
+
+    @Query("SELECT * FROM punti_geografici WHERE id = :id LIMIT 1")
+    PuntoGeograficoEntity trovaPerId(String id);
+
+    @Query("DELETE FROM punti_geografici WHERE id = :id")
+    void eliminaPerId(String id);
+
+    @Query("SELECT COUNT(*) FROM punti_geografici")
+    int conta();
 }

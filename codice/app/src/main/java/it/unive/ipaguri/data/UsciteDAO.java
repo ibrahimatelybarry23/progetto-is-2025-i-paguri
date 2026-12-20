@@ -8,7 +8,7 @@ import androidx.room.Update;
 import java.util.List;
 
 @Dao
-public interface UsciteDAO {
+public interface UscitaDao {
     // come per i gruppi inserisci() e aggiorna() senza REPLACE per non cancellare gli stop
     // per modificare si usa solo update
     @Insert
