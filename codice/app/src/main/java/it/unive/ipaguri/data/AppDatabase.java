@@ -15,7 +15,7 @@ import androidx.room.TypeConverters;
         GruppoEntity.class, GruppoStudenteEntity.class,
         UscitaEntity.class, StopEntity.class, StopGruppoEntity.class,
         VersioneSchedaEntity.class},
-        version = 3, exportSchema = false)
+        version = 4, exportSchema = false)
 @TypeConverters(Convertitori.class)
 public abstract class AppDatabase extends RoomDatabase {
     private static volatile AppDatabase istanza;

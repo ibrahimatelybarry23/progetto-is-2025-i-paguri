@@ -8,7 +8,7 @@ import androidx.room.Update;
 import java.util.List;
 
 @Dao
-public interface UscitaDao {
+public interface UscitaDAO {
     // come per i gruppi inserisci() e aggiorna() senza REPLACE per non cancellare gli stop
     // per modificare si usa solo update
     @Insert
@@ -25,6 +25,11 @@ public interface UscitaDao {
 
     @Query("DELETE FROM Uscita WHERE id = :id")
     void elimina(String id);
+
+    @Query("DELETE FROM Stop WHERE idUscita = :idUscita")
+    void eliminaStopDellUscita(String idUscita);
+    @Query("DELETE FROM StopGruppi WHERE idStop = :idStop")
+    void rimuoviAssegnazioniStop(String idStop);
 
     @Insert
     void inserisciStop(StopEntity stop);

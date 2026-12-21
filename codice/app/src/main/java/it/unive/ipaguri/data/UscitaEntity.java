@@ -17,4 +17,5 @@ public class UscitaEntity {
     // Impostazioni della mappa (RF-15)
     public boolean mappaAttiva;
     public String limitazioniGPS;
+    public String percorso;
 }
