@@ -127,31 +127,29 @@ public class GestoreUscite {
 
     // crea una nuova uscita e restituisce null se data o area mancano
     public Uscita creaUscita(Date data, String area) {
-        public Uscita creaUscita(Date data, String area) {
-            if (data == null || area == null || area.trim().isEmpty()) {
-                return null;
-            }
-            Uscita uscita = new Uscita();
-            uscita.setId(UUID.randomUUID().toString());
-            uscita.setData(data);
-            uscita.setArea(area.trim());
-            uscita.setPubblicata(false);
-            ImpostazioniUscita impostazioni = new ImpostazioniUscita();
-            impostazioni.setMappaAttiva(true);
-            impostazioni.setLimitazioniGPS("");
-            uscita.setImpostazioni(impostazioni);
-            Itinerario itinerario = new Itinerario();
-            itinerario.setPercorso(new ArrayList<Coordinate>());
-            uscita.setItinerario(itinerario);
-            uscita.setStop(new ArrayList<Stop>());
-            uscitaCorrente = uscita;
-            conservaSulDispositivo(uscita);
-            return uscita;
+        if (data == null || area == null || area.trim().isEmpty()) {
+            return null;
         }
+        Uscita uscita = new Uscita();
+        uscita.setId(UUID.randomUUID().toString());
+        uscita.setData(data);
+        uscita.setArea(area.trim());
+        uscita.setPubblicata(false);
+        ImpostazioniUscita impostazioni = new ImpostazioniUscita();
+        impostazioni.setMappaAttiva(true);
+        impostazioni.setLimitazioniGPS("");
+        uscita.setImpostazioni(impostazioni);
+        Itinerario itinerario = new Itinerario();
+        itinerario.setPercorso(new ArrayList<Coordinate>());
+        uscita.setItinerario(itinerario);
+        uscita.setStop(new ArrayList<Stop>());
+        uscitaCorrente = uscita;
+        conservaSulDispositivo(uscita);
+        return uscita;
     }
 
     // riapre un'uscita già salvata per modificarla (UC03, passo 1a) e restituisce null se non esiste
-    public void selezionaUscitaPubblicata(String idUscita) {
+    public Uscita selezionaUscitaPubblicata(String idUscita) {
         UscitaEntity e = uscitaDao.trovaPerId(idUscita);
         if (e == null) {
             return null;
