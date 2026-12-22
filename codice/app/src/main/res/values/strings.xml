@@ -85,4 +85,18 @@
     <string name="punto_longitudine">Longitudine (-180..180)</string>
     <string name="punto_osservazioni">Osservazioni</string>
     <string name="punto_coordinate_non_valide">Coordinate non valide (latitudine -90..90, longitudine -180..180)</string>
+    <string name="gruppi_titolo">Gruppi</string>
+    <string name="gruppi_nome">Nome del gruppo</string>
+    <string name="gruppi_scegli_studenti">Scegli gli studenti</string>
+    <string name="gruppi_studenti_scelti">Studenti scelti: %1$d</string>
+    <string name="gruppi_crea">Crea gruppo</string>
+    <string name="gruppi_vuoto">Nessun gruppo creato</string>
+    <string name="gruppi_dettaglio">%1$s, %2$d studenti</string>
+    <string name="gruppi_dati_mancanti">Inserisci il nome del gruppo</string>
+    <string name="gruppi_creato">Gruppo creato</string>
+    <string name="gruppi_solo_locale">Gruppo salvato solo sul telefono: server non raggiungibile</string>
+    <string name="gruppi_membri_titolo">Studenti del gruppo</string>
+    <string name="gruppi_ok">OK</string>
+    <string name="gruppi_annulla">Annulla</string>
+    <string name="gruppi_errore">Operazione sui gruppi non riuscita</string>
 </resources>

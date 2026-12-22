@@ -8,6 +8,7 @@ import it.unive.ipaguri.ui.LoginActivity;
 import it.unive.ipaguri.data.MemoriaLocale;
 import it.unive.ipaguri.model.Ruolo;
 import it.unive.ipaguri.auth.GestorePermessi;
+import it.unive.ipaguri.ui.GruppiActivity;
 
 /** Schermata principale: navigazione per ruolo e barra inferiore a quattro sezioni (D5, Sez. 5; RF-02). */
 public class MainActivity extends AppCompatActivity {
@@ -64,6 +65,9 @@ public class MainActivity extends AppCompatActivity {
             if(sezione != null && gestorePermessi.verificaPermessi(sezione)){
                 ((android.widget.TextView) findViewById(R.id.testo_sezione))
                         .setText(item.getTitle());
+                if (itemId == R.id.menu_docente_sezione_uscite) {
+                    startActivity(GruppiActivity.apri(this)); // per ora la sezione "Uscite" apre i gruppi
+                }
                 return true;
             }
             return false;
