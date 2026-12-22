@@ -7,7 +7,7 @@ import it.unive.ipaguri.R;
 import it.unive.ipaguri.MainActivity;
 import it.unive.ipaguri.auth.GestoreAuth;
 import it.unive.ipaguri.comunicazione.ServerCentraleStub;
-import it.unive.ipaguri.model.Ruolo;
+import it.unive.ipaguri.model.RisultatoLogin;
 import it.unive.ipaguri.data.MemoriaLocale;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -16,14 +16,15 @@ import android.util.Patterns;
 /** Schermata di accesso (UC01, RF-01). Stub: nessuna autenticazione. */
 public class LoginActivity extends AppCompatActivity {
     public static final String EXTRA_RUOLO = "ruolo";
+    public static final String EXTRA_ID_UTENTE = "id_utente";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Ruolo letturaSessione = new MemoriaLocale(this).leggiSessione();
+        RisultatoLogin letturaSessione = new MemoriaLocale(this).leggiSessione();
         if(letturaSessione != null) {
-            apri(letturaSessione.name());
+            apri(letturaSessione);
             return;
         }
 
@@ -57,12 +58,12 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            Ruolo ruolo = gestoreAuth.faiLogin(email, password);
-            if(ruolo == null){
+            RisultatoLogin risultatoLogin = gestoreAuth.faiLogin(email, password);
+            if(risultatoLogin == null){
                 Toast.makeText(this, "Credenziali errate", Toast.LENGTH_SHORT).show();
                 return;
             }
-            apri(ruolo.name());
+            apri(risultatoLogin);
         });
         findViewById(R.id.pulsante_studente).setOnClickListener(v -> apri("STUDENTE"));
         findViewById(R.id.pulsante_docente).setOnClickListener(v -> apri("DOCENTE"));
@@ -70,6 +71,14 @@ public class LoginActivity extends AppCompatActivity {
 
     private void apri(String ruolo) {
         startActivity(new Intent(this, MainActivity.class).putExtra(EXTRA_RUOLO, ruolo));
+        finish();
+    }
+
+    private void apri(RisultatoLogin risultatoLogin) {
+        Intent intent = new Intent(this, MainActivity.class)
+                .putExtra(EXTRA_RUOLO, risultatoLogin.getRuolo().name())
+                .putExtra(EXTRA_ID_UTENTE, risultatoLogin.getIdUtente());
+        startActivity(intent);
         finish();
     }
 }

@@ -17,7 +17,10 @@ public class ServerCentraleStub implements ServerCentrale {
     @Override public List<ElementoCodaSincronizzazione> richiediModifiche(Date ultimaSync) { return new ArrayList<>(); }
     @Override public boolean inviaAvviso(Coordinate coord) { return false; }
     @Override public boolean inviaMessaggio(String testo) { return false; }
-    @Override public Ruolo inviaCredenziali(String email, String pw) { return null; }
+
+    //l’implementazione dovrà verificare le credenziali online e restituire ID e ruolo.
+    @Override public RisultatoLogin inviaCredenziali(String email, String pw) { return null; }
+
     @Override public void rendiDisponibileAiGruppi(String idUscita) { }
     @Override public void gestisciConflitto() { }
 }
