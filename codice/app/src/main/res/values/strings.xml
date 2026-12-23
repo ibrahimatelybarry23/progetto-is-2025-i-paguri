@@ -99,4 +99,24 @@
     <string name="gruppi_ok">OK</string>
     <string name="gruppi_annulla">Annulla</string>
     <string name="gruppi_errore">Operazione sui gruppi non riuscita</string>
+    <!-- per le uscite -->
+    <string name="uscite_titolo">Uscite</string>
+    <string name="uscite_area">Area dell\'uscita</string>
+    <string name="uscite_data">Data: %1$s</string>
+    <string name="uscite_crea">Crea uscita</string>
+    <string name="uscite_vai_gruppi">Gruppi di lavoro</string>
+    <string name="uscite_vuoto">Nessuna uscita creata</string>
+    <string name="uscite_dettaglio">%1$s · %2$d stop · %3$s</string>
+    <string name="uscite_stato_pubblicata">pubblicata</string>
+    <string name="uscite_stato_non_pubblicata">non pubblicata</string>
+    <string name="uscite_area_mancante">Scrivi l\'area dell\'uscita</string>
+    <string name="uscite_creata">Uscita creata</string>
+    <string name="uscite_scegli_azione">Cosa vuoi fare?</string>
+    <string name="uscite_azione_pubblica">Pubblica l\'uscita</string>
+    <string name="uscite_azione_mappa">Attiva o disattiva la mappa</string>
+    <string name="uscite_pubblicata_ok">Uscita pubblicata</string>
+    <string name="uscite_pubblicata_no">Uscita non pubblicata: connessione assente</string>
+    <string name="uscite_mappa_attiva">Mappa attiva</string>
+    <string name="uscite_mappa_disattivata">Mappa disattivata</string>
+    <string name="uscite_errore">Operazione sulle uscite non riuscita</string>
 </resources>
