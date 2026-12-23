@@ -1,0 +1,45 @@
+\section{Scelte tecniche, deviazioni da D5 e sviluppi verso D7}
+
+L'implementazione della versione 1.0 ha introdotto alcune scelte tecniche e differenze rispetto al Documento di Progettazione (D5). Di seguito sono riportate le deviazioni principali e le voci lasciate aperte per la revisione del team.
+
+\subsection{Deviazioni principali rispetto a D5}
+
+\begin{longtblr}[label=none, entry=none]{
+  width=\linewidth, rowhead=1,
+  colspec={X[2,l] X[2.5,l] X[2.5,l]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+Elemento & Previsione in D5 & Scelta in D6 (v1.0) \\
+Persistenza schede e uscite & \texttt{MemoriaLocale} mostrava solo lettura e scrittura della sessione. & Introdotti \texttt{AppDatabase}, sette DAO ed entità Room dedicati; \texttt{MemoriaLocale} gestisce solo la sessione. \\
+Firme di \texttt{GestoreSchede} & Metodi con parametri generici (\texttt{dati}) e assenza di dipendenze nel costruttore. & Iniezione di \texttt{SchedaRilevamentoDao} e \texttt{VersioneSchedaDao}; \texttt{compilaCampi(Map<String, String>)}; \texttt{validaCampi()} senza argomenti e \texttt{apriBozza(String id)}. \\
+Campi variabili delle schede & Modello entità con \texttt{nomeSpecie} e \texttt{Giacitura}. & Mappa \texttt{chiave=valore} serializzata con codifica URL nella colonna \texttt{campi} di \texttt{SchedaRilevamentoEntity} e \texttt{VersioneSchedaEntity}. \\
+Libreria mappe & Non vincolata in modo definitivo. & Inclusa \texttt{osmdroid-android 6.1.20} per il supporto alle mappe offline. \\
+\end{longtblr}
+
+\subsection{Punti aperti da verificare con il team}
+
+I punti seguenti derivano direttamente da commenti \texttt{DA VERIFICARE} nel codice o da disallineamenti documentali rilevati durante l'analisi del repository:
+\begin{itemize}
+\item scelta definitiva tra \texttt{osmdroid} e \texttt{MapLibre} (D1, Sezione~5);
+% DA VERIFICARE: conferma libreria mappe da parte del gruppo
+\item elenco completo dei campi, dei menu a tendina e dei campi obbligatori per ciascuna delle quattro discipline (\texttt{botanica}, \texttt{biologia}, \texttt{geologia}, \texttt{chimica}), non specificati in D1--D5;
+% DA VERIFICARE: specifiche dei form disciplinari
+\item inclusione o esclusione degli estremi negli intervalli della giacitura (0--360 e 0--90 gradi);
+\item valori ammessi per l'enum \texttt{StatoMessaggio} (il D5 indica solo il tipo);
+\item rimozione di \texttt{fallbackToDestructiveMigration()} in \texttt{AppDatabase}, abilitazione di \texttt{exportSchema = true} e definizione delle migrazioni Room prima del rilascio finale (RNF-07);
+\item aggiornamento del commento Javadoc di \texttt{AppDatabase} (indica ``versione 3'' invece di \texttt{version = 4}) e allineamento di \texttt{codice/README.md} (indica ancora stato ``scheletro'' e AGP 9.4.0 rispetto a AGP 9.4.1 in \texttt{libs.versions.toml});
+\item rimozione dei pulsanti di accesso rapido in \texttt{LoginActivity} una volta collegato il backend reale al posto di \texttt{ServerCentraleStub}.
+\end{itemize}
+
+\subsection{Attività pianificate per la versione 1.1 (D7)}
+
+Per completare la versione 1.1 e riallineare la documentazione al codice definitivo sono previste le seguenti attività:
+\begin{itemize}
+\item implementazione del client REST/JSON su HTTPS (RNF-12) in sostituzione di \texttt{ServerCentraleStub} e attivazione di \texttt{GestoreSincronizzazione} con worker in background (RF-10, UC12);
+\item collegamento automatico di \texttt{GestoreSchede} a \texttt{CodaSincronizzazione} al salvataggio definitivo e dopo ogni modifica;
+\item completamento dei moduli ancora allo stato di \emph{stub} (\texttt{comunicazione}, \texttt{consultazione}, \texttt{GestoreContenuti}, \texttt{GestoreMisure}, \texttt{ServizioMeteo}, \texttt{GestoreMateriali});
+\item completamento della navigazione tra \texttt{MainActivity} e le Activity già realizzate (\texttt{ElencoSchedeActivity}, \texttt{SchedaActivity}, \texttt{MappaActivity});
+\item estensione dei test strumentati su database su file (TC-23), aggiunta di test Espresso sulle schermate principali e misurazione della copertura JaCoCo.
+\end{itemize}

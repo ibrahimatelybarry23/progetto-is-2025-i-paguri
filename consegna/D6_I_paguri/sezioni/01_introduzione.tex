@@ -1,0 +1,15 @@
+\section{Introduzione}
+
+Il presente documento descrive la versione 1.0 del codice sorgente dell'applicazione Android \emph{App Laboratorio in Campo}, sviluppata dal gruppo ``I paguri'' per il corso di Ingegneria del Software 2026/2027 dell'Università Ca' Foscari Venezia. Il codice risiede nella cartella \texttt{codice/} del repository ed è scritto interamente in Java (RNF-14).
+
+La relazione riporta la struttura reale del progetto Android Studio, i moduli implementati rispetto ai moduli ancora allo stato di \emph{stub}, il livello di persistenza locale, le schermate dell'interfaccia utente, i test presenti e le deviazioni emerse rispetto al Documento di Progettazione (D5). Le informazioni si basano sui requisiti definiti nel Documento dei Requisiti (D3), sulle tecniche e sui casi di test del Piano di Testing (D4), sull'architettura descritta nel D5 e sulla lettura diretta dei file sorgente presenti nel repository al 22/12/2026.
+
+\subsection{Stato generale della versione 1.0}
+
+La versione 1.0 copre l'architettura completa dei package previsti dal D5 e implementa le funzionalità principali del flusso \emph{offline-first}: autenticazione locale di sessione e controllo dei permessi per ruolo, gestione di uscite e gruppi con assegnazione degli stop, compilazione e validazione delle schede di rilevamento per quattro discipline con salvataggio di bozze e versionamento, raccolta sul campo (coordinate geografiche, mappa offline, audio e foto) e accodamento locale degli elementi per la sincronizzazione.
+
+Restano invece allo stato di \emph{stub} le funzionalità che richiedono il backend remoto o servizi aggiuntivi non ancora integrati: chat e avvisi SOS, consultazione avanzata e generazione report, client REST/JSON verso il server centrale, servizio meteo e sincronizzazione automatica in background. Il dettaglio completo è riportato nella Sezione~3 e nella Sezione~7.
+
+\subsection{Uso di strumenti di intelligenza artificiale}
+
+Nella redazione di questa relazione il team ha utilizzato Gemini come supporto per estrarre la struttura dei package e dei file di configurazione, organizzare le tabelle descrittive e uniformare lo stile LaTeX al modello dei deliverable precedenti. Tutti i dati tecnici (versioni delle librerie, conteggio delle classi, numero di metodi di test, entità del database e stato dei singoli file) sono stati verificati direttamente sui sorgenti in \texttt{codice/}. Le discrepanze trovate tra la documentazione di lavoro precedente e i file effettivi del progetto (ad esempio la versione del plugin Android Gradle e la versione dello schema di \texttt{AppDatabase}) sono state corrette e riportate nella Sezione~7.

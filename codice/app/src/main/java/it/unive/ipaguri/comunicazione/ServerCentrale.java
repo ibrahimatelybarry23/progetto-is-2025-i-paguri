@@ -20,7 +20,7 @@ public interface ServerCentrale {
     List<ElementoCodaSincronizzazione> richiediModifiche(Date ultimaSync); // RF-10 / UC12
     boolean inviaAvviso(Coordinate coord);                        // RF-28 / UC14
     boolean inviaMessaggio(String testo);                         // RF-27 / UC15
-    Ruolo inviaCredenziali(String email, String pw);              // RF-01 / UC01
+    RisultatoLogin inviaCredenziali(String email, String pw);              // RF-01 / UC01
     void rendiDisponibileAiGruppi(String idUscita);               // RF-05 / UC03
     void gestisciConflitto();                                     // RF-10 / UC12 (DA VERIFICARE, D5)
 }

@@ -3,12 +3,12 @@ package it.unive.ipaguri.auth;
 import android.content.Context;
 import it.unive.ipaguri.comunicazione.ServerCentrale;
 import it.unive.ipaguri.data.MemoriaLocale;
-import it.unive.ipaguri.model.Ruolo;
+import it.unive.ipaguri.model.RisultatoLogin;
 
 /**
- * Gestisce l'autenticazione dell'utente (RF-01, UC01).
- *  Verifica le credenziali tramite il server centrale e, in caso di successo,
- *  salva localmente il ruolo dell'utente.
+ * Legge la sessione corrente, composta dall'ID utente e dal ruolo.
+ *
+ * @return la sessione salvata, oppure null se manca o non è valida
  */
 public class GestoreAuth {
 
@@ -20,15 +20,15 @@ public class GestoreAuth {
         this.memoriaLocale = new MemoriaLocale(context);
     }
 
-    public Ruolo faiLogin(String email, String pw) {
+    public RisultatoLogin faiLogin(String email, String pw) {
         // RF-01 / UC01
-        Ruolo ruolo = verificaCredenziali(email, pw);
+        RisultatoLogin risultatoLogin = verificaCredenziali(email, pw);
 
-        if(ruolo != null) memoriaLocale.salvaSessione(ruolo);
-        return ruolo;
+        if(risultatoLogin != null) memoriaLocale.salvaSessione(risultatoLogin);
+        return risultatoLogin;
     }
 
-    public Ruolo verificaCredenziali(String email, String pw) {
+    public RisultatoLogin verificaCredenziali(String email, String pw) {
         return serverCentrale.inviaCredenziali(email, pw);
     }
 }

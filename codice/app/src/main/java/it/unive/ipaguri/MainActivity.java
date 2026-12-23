@@ -4,6 +4,8 @@ import android.os.Bundle;
 import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import it.unive.ipaguri.model.RisultatoLogin;
 import it.unive.ipaguri.ui.LoginActivity;
 import it.unive.ipaguri.data.MemoriaLocale;
 import it.unive.ipaguri.model.Ruolo;
@@ -18,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         String ruoloRicevuto = getIntent().getStringExtra(LoginActivity.EXTRA_RUOLO);
+        String idRicevuto = getIntent().getStringExtra(LoginActivity.EXTRA_ID_UTENTE);
         Ruolo ruolo = null;
 
         if(Ruolo.STUDENTE.name().equals(ruoloRicevuto)){
@@ -29,15 +32,19 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if(ruolo == null) {
-            ruolo = new MemoriaLocale(this).leggiSessione();
-        }
-        if (ruolo == null) {
-            startActivity(new android.content.Intent(this, LoginActivity.class));
-            finish();
-            return;
+            RisultatoLogin risultatoLogin = new MemoriaLocale(this).leggiSessione();
+            if(risultatoLogin != null && risultatoLogin.getRuolo() != null){
+                ruolo = risultatoLogin.getRuolo();
+                idRicevuto = risultatoLogin.getIdUtente();
+            } else {
+                Log.w(TAG, "Nessuna sessione valida trovata");
+                startActivity(new android.content.Intent(this, LoginActivity.class));
+                finish();
+                return;
+            }
         }
 
-        GestorePermessi gestorePermessi = new GestorePermessi(ruolo);
+        GestorePermessi gestorePermessi = new GestorePermessi(ruolo, idRicevuto);
 
         setContentView(R.layout.activity_main);
 

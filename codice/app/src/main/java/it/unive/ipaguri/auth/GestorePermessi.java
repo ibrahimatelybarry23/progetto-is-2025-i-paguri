@@ -10,9 +10,11 @@ import java.util.List;
  */
 public class GestorePermessi {
     private final Ruolo ruolo;
-    public GestorePermessi(Ruolo ruolo) {
+    private final String idUtente;
+    public GestorePermessi(Ruolo ruolo, String idUtente) {
         if(ruolo == null) throw new IllegalArgumentException("ruolo non valido");
         this.ruolo = ruolo;
+        this.idUtente = idUtente;
     }
     public boolean verificaPermessi(String sezione) {
         // RF-02 / UC01

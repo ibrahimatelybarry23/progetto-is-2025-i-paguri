@@ -1,0 +1,31 @@
+\section{Interfaccia utente}
+
+L'interfaccia grafica è costruita con layout XML, componenti Material Design 3 e tema chiaro/scuro definito in \texttt{res/values/} e \texttt{res/values-night/}. Le schermate implementate coprono l'accesso, la navigazione principale per ruolo, la gestione dei gruppi, l'elenco e la compilazione delle schede e la mappa offline.
+
+\subsection{Schermate implementate}
+
+\begin{longtblr}[label=none, entry=none]{
+  width=\linewidth, rowhead=1,
+  colspec={X[2,l] X[2,l] X[3,l]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+Activity & Layout principali & Funzione \\
+\texttt{LoginActivity} & \texttt{activity\_login.xml} & Accesso tramite email e password con controllo del formato; ripristino automatico della sessione da \texttt{MemoriaLocale}; pulsanti di sviluppo per accesso rapido come studente o docente (UC01, RF-01). \\
+\texttt{MainActivity} & \texttt{activity\_main.xml}, \texttt{menu\_studente.xml}, \texttt{menu\_docente.xml} & Barra inferiore a quattro sezioni filtrata tramite \texttt{GestorePermessi}. Per il docente la voce ``Uscite'' apre attualmente \texttt{GruppiActivity} (RF-02). \\
+\texttt{GruppiActivity} & \texttt{activity\_gruppi.xml} & Gestione locale dei gruppi di lavoro tramite \texttt{GestoreGruppi}. \\
+\texttt{ElencoSchedeActivity} & \texttt{activity\_elenco\_schede.xml}, \texttt{item\_scheda.xml}, \texttt{chip\_filtro.xml} & Visualizzazione dell'elenco delle schede con filtri e stato della scheda. \\
+\texttt{SchedaActivity} & \texttt{activity\_scheda.xml}, \texttt{scheda\_botanica.xml}, \texttt{scheda\_biologia.xml}, \texttt{scheda\_geologia.xml}, \texttt{scheda\_chimica.xml} & Compilazione, validazione, salvataggio come bozza o scheda in attesa di sincronizzazione; disposizione dei campi in colonna singola (UC05, RF-06, RF-09). \\
+\texttt{MappaActivity} & \texttt{activity\_mappa.xml}, \texttt{dialog\_punto\_geografico.xml} & Mappa OpenStreetMap (\texttt{osmdroid}) con interruttore ``Solo offline'', caricamento asincrono dei marker da Room e inserimento punti da GPS o manuale (UC06, RF-14, RF-16). \\
+\end{longtblr}
+
+\subsection{Ergonomia in campo e comportamento offline}
+
+In coerenza con il D5 (Sezione~5), i campi delle schede di rilevamento sono disposti in colonna singola e la segnalazione dello stato non è affidata al solo colore. Gli errori di validazione vengono visualizzati vicino al campo interessato tramite \texttt{setError}. Le operazioni su Room sono eseguite al di fuori del thread principale tramite esecutore dedicato, così da mantenere reattiva l'interfaccia (RNF-02).
+
+La mappa in \texttt{MappaActivity} include un interruttore ``Solo offline'' che disattiva le richieste di rete (\texttt{setUseDataConnection(false)}). L'acquisizione di un punto geografico richiede i permessi a runtime e, in assenza di segnale GPS o permessi, apre la finestra di dialogo \texttt{dialog\_punto\_geografico.xml} per l'inserimento manuale di latitudine e longitudine.
+
+\subsection{Integrazione ancora parziale tra schermate}
+
+Non tutte le voci della barra inferiore in \texttt{MainActivity} aprono ancora le relative Activity dedicate: nella versione 1.0 l'unico collegamento attivo dalla barra di navigazione è quello che apre \texttt{GruppiActivity} dalla sezione ``Uscite'' del docente. Il collegamento diretto verso \texttt{ElencoSchedeActivity}, \texttt{SchedaActivity} e \texttt{MappaActivity} e la rimozione dei pulsanti di accesso rapido in \texttt{LoginActivity} sono previsti nell'integrazione verso la versione 1.1 (D7).
