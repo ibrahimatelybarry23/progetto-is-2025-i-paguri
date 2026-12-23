@@ -6,8 +6,9 @@ In questa versione 1.0 i moduli seguono uno sviluppo incrementale: i flussi nece
 
 \begin{longtblr}[label=none, entry=none]{
   width=\linewidth, rowhead=1,
-  colspec={X[2,l] X[1.4,l] X[3.6,l]},
+  colspec={X[2.3,l] X[1.4,l] X[3.3,l]},
   cells={font=\small},
+  column{1}={font=\footnotesize},
   row{1}={bg=arancio, font=\small\bfseries},
   hline{2-Z}={wd=0.5pt, fg=arancio}
 }
@@ -16,15 +17,15 @@ Package / Classe & Stato & Copertura funzionale (RF / UC) \\
 \texttt{auth.GestorePermessi} & Parziale & Implementa \texttt{verificaPermessi(sezione)} per ruolo; \texttt{filtraPerPermessi} e \texttt{verificaPermessiModifica} restano stub; \texttt{verificaPermessoEsportazione} ritorna \texttt{true} con logica commentata (RF-02..RF-04, RF-30). \\
 \texttt{uscite.GestoreUscite} & Implementato & Creazione uscita, tracciamento itinerario e stop, assegnazione stop ai gruppi, impostazioni GPS/mappa e pubblicazione tramite \texttt{ServerCentraleStub} con accodamento offline (RF-05, RF-15, UC03). \\
 \texttt{uscite.GestoreGruppi} & Implementato (1 TODO) & Gestione gruppi e membri su database locale tramite \texttt{GruppoDAO}. \\
-\texttt{rilevamento.GestoreSchede} & Implementato (no sync auto) & Creazione rilevamento, scelta disciplina, metadati precompilati, compilazione, validazione, salvataggio bozza, modifica con versionamento e ricerca (RF-06, RF-08, RF-09, RF-11..RF-13, UC05, UC10). \\
-\texttt{rilevamento.SensoriDispositivo} & Implementato & Lettura posizione via \texttt{LocationManager} (\texttt{GPS\_PROVIDER} con ripiego su \texttt{NETWORK\_PROVIDER}) e controllo permessi a runtime (RF-16, UC06). \\
-\texttt{rilevamento.RegistratoreAudio} & Implementato & Registrazione locale in formato \texttt{.m4a} (\texttt{MediaRecorder}) e riproduzione offline (\texttt{MediaPlayer}) (RF-22, UC08). \\
-\texttt{rilevamento.ScattoFoto} & Implementato & Preparazione file \texttt{.jpg} tramite \texttt{FileProvider}, associazione metadati e rimozione del file se lo scatto viene annullato (RF-21, UC08). \\
-\texttt{sincronizzazione.CodaSincronizzazione} & Implementato & Inserimento in coda locale su \texttt{ElementoCodaSincronizzazioneDao} con rifiuto di elementi nulli (RF-10). \\
+\texttt{rilevamento.\allowbreak GestoreSchede} & Implementato (no sync auto) & Creazione rilevamento, scelta disciplina, metadati precompilati, compilazione, validazione, salvataggio bozza, modifica con versionamento e ricerca (RF-06, RF-08, RF-09, RF-11..RF-13, UC05, UC10). \\
+\texttt{rilevamento.\allowbreak SensoriDispositivo} & Implementato & Lettura posizione via \texttt{LocationManager} (\texttt{GPS\_PROVIDER} con ripiego su \texttt{NETWORK\_PROVIDER}) e controllo permessi a runtime (RF-16, UC06). \\
+\texttt{rilevamento.\allowbreak RegistratoreAudio} & Implementato & Registrazione locale in formato \texttt{.m4a} (\texttt{MediaRecorder}) e riproduzione offline (\texttt{MediaPlayer}) (RF-22, UC08). \\
+\texttt{rilevamento.\allowbreak ScattoFoto} & Implementato & Preparazione file \texttt{.jpg} tramite \texttt{FileProvider}, associazione metadati e rimozione del file se lo scatto viene annullato (RF-21, UC08). \\
+\texttt{sincronizzazione.\allowbreak CodaSincronizzazione} & Implementato & Inserimento in coda locale su \texttt{ElementoCodaSincronizzazioneDao} con rifiuto di elementi nulli (RF-10). \\
 \texttt{comunicazione.*} & Stub & \texttt{GestoreChat}, \texttt{GestoreSOS} e \texttt{ServerCentraleStub} espongono solo firme e comportamenti segnaposto (RF-28..RF-32). \\
 \texttt{consultazione.*} & Stub & \texttt{GestoreConsultazione}, \texttt{GestoreReport} e l'interfaccia \texttt{AssistenteLLMLocale} non contengono ancora logica. \\
-\texttt{rilevamento.GestoreContenuti}, \texttt{GestoreMisure}, \texttt{ServizioMeteo} & Stub & Predisposti secondo il D5 per l'integrazione futura (RF-18..RF-20). \\
-\texttt{sincronizzazione.GestoreSincronizzazione} & Stub & Da collegare al worker in background e al client di rete (RF-10, UC12). \\
+\texttt{rilevamento.\allowbreak GestoreContenuti}, \texttt{GestoreMisure}, \texttt{ServizioMeteo} & Stub & Predisposti secondo il D5 per l'integrazione futura (RF-18..RF-20). \\
+\texttt{sincronizzazione.\allowbreak GestoreSincronizzazione} & Stub & Da collegare al worker in background e al client di rete (RF-10, UC12). \\
 \texttt{uscite.GestoreMateriali} & Stub & Gestione materiali didattici e liste tassonomiche (RF-25). \\
 \end{longtblr}
 
