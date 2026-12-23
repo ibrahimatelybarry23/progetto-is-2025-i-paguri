@@ -99,6 +99,7 @@ public class GestoreUsciteTest {
         List<ElementoCodaSincronizzazione> elementi = new ArrayList<>();
         @Override public void inserisci(ElementoCodaSincronizzazione e) { elementi.add(e); }
         @Override public List<ElementoCodaSincronizzazione> tutti() { return elementi; }
+        @Override public void rimuovi(ElementoCodaSincronizzazione e) {elementi.remove(e); }
     }
 
     private UsciteDaoFinto uscitaDao;

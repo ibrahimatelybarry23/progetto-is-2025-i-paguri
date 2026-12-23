@@ -17,4 +17,9 @@ public class FakeDao implements ElementoCodaSincronizzazioneDao {
     public List<ElementoCodaSincronizzazione> tutti() {
         return elementi;
     }
+
+    @Override
+    public void rimuovi(ElementoCodaSincronizzazione e){
+        elementi.remove(e);
+    }
 }

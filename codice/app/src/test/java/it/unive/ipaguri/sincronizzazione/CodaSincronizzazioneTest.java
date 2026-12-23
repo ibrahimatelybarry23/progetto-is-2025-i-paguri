@@ -31,8 +31,23 @@ public class CodaSincronizzazioneTest {
         } );
 
         assertEquals(0, fake1.tutti().size());
-    }//Secondo test: null viene rifiutato. Prepari DAO e coda come prima, chiami il metodo con null e dici al test che ti aspetti l'eccezione che hai scelto tu nella classe.
-
+    }
+    @Test
+    public void accodaPiuElem(){
+        FakeDao fake2=new FakeDao();
+        CodaSincronizzazione coda =new CodaSincronizzazione(fake2);
+        ElementoCodaSincronizzazione elem1=new ElementoCodaSincronizzazione();
+        elem1.id=1;
+        elem1.tipo="foto";
+        elem1.idRiferimento="foto_001";
+        ElementoCodaSincronizzazione elem2=new ElementoCodaSincronizzazione();
+        elem2.id=2;
+        elem2.tipo="foto";
+        elem2.idRiferimento="foto_002";
+        coda.accodaPerSincronizzazione(elem1);
+        coda.accodaPerSincronizzazione(elem2);
+        assertEquals(2, fake2.tutti().size());
+        assertSame(elem1, fake2.tutti().get(0));
+        assertSame(elem2, fake2.tutti().get(1));
+    }
 }
-
-//3° test: accodare piu elementi
