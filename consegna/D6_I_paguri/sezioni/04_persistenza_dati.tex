@@ -1,0 +1,35 @@
+\section{Persistenza locale dei dati}
+
+Per garantire la disponibilità offline delle funzioni a priorità Alta (RF-08, RNF-06) e preservare i dati dopo la chiusura dell'app (RNF-07), il package \texttt{data} utilizza SQLite tramite la libreria Room 2.8.5.
+
+\subsection{Database Room e schema}
+
+La classe \texttt{AppDatabase} definisce un singleton \emph{thread-safe} sul file locale \texttt{ipaguri.db}. Nella versione 1.0 del codice lo schema è alla \texttt{version = 4} con \texttt{exportSchema = false} e registra dieci entità Room e sette interfacce DAO. I tipi non nativi di SQLite, tra cui \texttt{StatoScheda}, sono gestiti tramite \texttt{Convertitori}.
+
+\begin{longtblr}[label=none, entry=none]{
+  width=\linewidth, rowhead=1,
+  colspec={X[2.2,l] X[2,l] X[2.8,l]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+Entità Room & DAO associato & Scopo principale \\
+\texttt{SchedaRilevamentoEntity} & \texttt{SchedaRilevamentoDao} & Schede di rilevamento (chiave primaria UUID client, disciplina, data, ora, stato, gruppo, stop, autore, campi codificati). \\
+\texttt{VersioneSchedaEntity} & \texttt{VersioneSchedaDao} & Storico versioni (\texttt{idScheda}, \texttt{numero}), autore, data e snapshot dei dati (RF-12). \\
+\texttt{PuntoGeograficoEntity} & \texttt{PuntoGeograficoDao} & Punti geografici registrati su mappa con query cronologiche e conteggio (RF-14, RF-16). \\
+\texttt{AvvisoSOSEntity} & \texttt{AvvisoSOSDao} & Struttura locale per la memorizzazione degli avvisi SOS. \\
+\texttt{ElementoCodaSincronizzazione} & \texttt{ElementoCodaSincronizzazioneDao} & Coda dei dati in attesa di invio al server (RF-10). \\
+\texttt{GruppoEntity}, \texttt{GruppoStudenteEntity} & \texttt{GruppoDAO} & Gruppi di lavoro e associazioni con gli studenti. \\
+\texttt{UscitaEntity}, \texttt{StopEntity}, \texttt{StopGruppoEntity} & \texttt{UsciteDAO} & Uscite, itinerari, stop e assegnazione degli stop ai gruppi (RF-05, RF-15). \\
+\end{longtblr}
+
+\subsection{Serializzazione dei campi e sessione}
+
+In \texttt{SchedaRilevamentoEntity} e \texttt{VersioneSchedaEntity}, i campi variabili specifici della disciplina sono memorizzati nella colonna testuale \texttt{campi} (o \texttt{dati}) come coppie \texttt{chiave=valore} separate da \texttt{\&}, con codifica URL sui valori per preservare caratteri speciali come \texttt{=}, \texttt{\&} e virgole. La data e l'ora sono memorizzate come valori \texttt{long} in millisecondi.
+
+I dati della sessione utente (identificativo utente e ruolo) sono invece gestiti separatamente tramite \texttt{MemoriaLocale}, che incapsula la lettura e la scrittura su preferenze locali dell'app. Questa scelta mantiene separato lo stato di autenticazione dai dati scientifici raccolti in campo.
+
+\subsection{Limiti attuali della persistenza}
+
+La configurazione di \texttt{AppDatabase} richiama attualmente \texttt{fallbackToDestructiveMigration()} e imposta \texttt{exportSchema = false}. In caso di aggiornamento dello schema su un dispositivo esistente, Room ricreerebbe quindi il database cancellando i dati locali. Questa soluzione è accettabile solo in fase di sviluppo e contrasta con RNF-07 in esercizio: per il rilascio finale (D7) occorre abilitare l'esportazione dello schema e introdurre migrazioni esplicite. Il commento Javadoc di \texttt{AppDatabase} cita ancora ``versione 3'', mentre l'annotazione \texttt{@Database} dichiara \texttt{version = 4}.
+% DA VERIFICARE: definizione della strategia di migrazione Room e rimozione di fallbackToDestructiveMigration prima del rilascio D7

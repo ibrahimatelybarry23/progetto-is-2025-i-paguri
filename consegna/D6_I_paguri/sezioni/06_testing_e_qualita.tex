@@ -1,0 +1,38 @@
+\section{Testing e qualità del codice}
+
+La verifica della versione 1.0 utilizza test unitari locali basati su JUnit 4.13.2 in \texttt{codice/app/src/test/} e test strumentati Android in \texttt{codice/app/src/androidTest/}. La configurazione di build abilita la generazione del report di copertura JaCoCo tramite il task Gradle \texttt{createDebugUnitTestCoverageReport}, come previsto dal Piano di Testing (D4).
+
+\subsection{Test presenti nel repository}
+
+Nel repository sono presenti complessivamente 72 metodi di test unitari (\texttt{@Test}) e 2 metodi di test strumentati.
+
+\begin{longtblr}[label=none, entry=none]{
+  width=\linewidth, rowhead=1,
+  colspec={X[2.5,l] X[1,c] X[1,c] X[2.5,l]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+File di test & Tipo & Metodi & Ambito / riferimenti D4 \\
+\texttt{GestoreSchedeTest.java} & Unitario & 33 & Compilazione, bozze, validazione, versionamento e ricerca schede (RF-06, RF-09, RF-11..RF-13). \\
+\texttt{StatoSchedaTest.java} & Unitario & 9 & Etichette e transizioni ammesse/vietate tra stati (TC-24). \\
+\texttt{GestoreUsciteTest.java} & Unitario & 7 & Creazione uscita, ordine stop, assegnazione gruppi, impostazioni mappa e coda offline (TC-15, TC-16, TC-40..TC-42). \\
+\texttt{GestorePermessiTest.java} & Unitario & 6 & Controllo accessi alle sezioni per ruolo e rifiuto ruoli/sezioni nulli (RF-02). \\
+\texttt{CoordinateTest.java} & Unitario & 6 & Valori limite geografici, esclusione \texttt{NaN}/\texttt{Infinity} e separatore decimale (TC-45). \\
+\texttt{PuntoGeograficoTest.java} & Unitario & 4 & Generazione UUID/data e conversione con \texttt{PuntoGeograficoEntity} (TC-43, TC-44). \\
+\texttt{ContenutoRaccoltaTest.java} & Unitario & 4 & Validazione note testuali, vocali, foto e annotazioni (TC-54). \\
+\texttt{CodaSincronizzazioneTest.java} & Unitario & 2 & Inserimento in coda e rifiuto di elementi nulli (RF-10). \\
+\texttt{ExampleUnitTest.java} & Unitario & 1 & Test template generato da Android Studio. \\
+\texttt{SchedaRilevamentoDaoTest.java} & Strumentato & 1 & Inserimento e lettura di una \texttt{SchedaRilevamentoEntity} su database Room in memoria (RF-08). \\
+\texttt{ExampleInstrumentedTest.java} & Strumentato & 1 & Verifica \texttt{applicationId} sul dispositivo (template). \\
+\end{longtblr}
+
+\subsection{Conformità ai requisiti non funzionali di sviluppo}
+
+Il codice sorgente applicativo in \texttt{codice/app/src/main/java/} è scritto al 100\% in Java (RNF-14). La compatibilità minima è impostata a Android 8 (API 26, RNF-13). I nomi di classi, metodi e costanti seguono le convenzioni stabilite nel D2 (\emph{UpperCamelCase} per le classi, \emph{lowerCamelCase} per metodi e variabili, maiuscolo per le costanti).
+
+\subsection{Limiti dell'attuale suite di test}
+
+I test su \texttt{GestoreSchede}, \texttt{GestoreUscite} e \texttt{CodaSincronizzazione} utilizzano implementazioni \emph{fake} in memoria dei DAO. Le query SQL di Room, i convertitori di tipo e la persistenza effettiva su file dopo il riavvio dell'app (TC-23) non sono quindi ancora verificati automaticamente. In modo analogo, \texttt{SchedaRilevamentoDaoTest} usa \texttt{inMemoryDatabaseBuilder} e verifica il solo inserimento/lettura di base.
+
+Non sono ancora presenti test strumentati UI con Espresso sulle Activity implementate (\texttt{LoginActivity}, \texttt{SchedaActivity}, \texttt{ElencoSchedeActivity}, \texttt{MappaActivity}). Inoltre non sono ancora eseguiti i test di prestazione per le soglie temporali definite in D3 (RNF-02, RNF-03, RNF-05) né la misura finale della copertura JaCoCo sui moduli completi. Queste attività sono pianificate per la versione 1.1 (D7).

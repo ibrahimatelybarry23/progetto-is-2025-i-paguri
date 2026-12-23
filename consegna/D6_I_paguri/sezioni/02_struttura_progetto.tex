@@ -1,0 +1,64 @@
+\section{Struttura del progetto e configurazione}
+
+Il progetto Android Studio è organizzato in \texttt{codice/} con gestione delle dipendenze tramite Gradle e catalogo centralizzato in \texttt{gradle/libs.versions.toml}. Il package di base e l'\texttt{applicationId} coincidono con \texttt{it.unive.ipaguri}.
+
+\subsection{Configurazione di build e dipendenze}
+
+La Tabella seguente riassume le impostazioni di compilazione e le librerie effettivamente dichiarate in \texttt{codice/app/build.gradle} e \texttt{codice/gradle/libs.versions.toml}. Il valore \texttt{minSdk = 26} rispetta il supporto minimo ad Android 8 (RNF-13). La compatibilità sorgente e target è impostata a Java 11. Nel \emph{build type} \texttt{debug} è abilitata la copertura dei test unitari tramite JaCoCo (\texttt{enableUnitTestCoverage = true}), in coerenza con il Piano di Testing (D4).
+
+\begin{longtblr}[label=none, entry=none]{
+  width=\linewidth, rowhead=1,
+  colspec={X[2,l] X[2,l] X[3,l]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+Componente & Versione / Valore & Ruolo nel progetto \\
+Android Gradle Plugin & 9.4.1 & Build del modulo \texttt{app} \\
+Gradle wrapper & 9.9.3 & Automazione build da riga di comando \\
+\texttt{compileSdk} / \texttt{targetSdk} & 36 & Piattaforma di compilazione e destinazione \\
+\texttt{minSdk} & 26 (Android 8) & Versione minima supportata (RNF-13) \\
+Java (\texttt{source}/\texttt{target}) & 11 & Linguaggio dell'app al 100\% (RNF-14) \\
+\texttt{androidx.appcompat} & 1.7.1 & Compatibilità Activity e tema \\
+\texttt{material} & 1.13.0 & Componenti UI Material Design \\
+\texttt{androidx.activity} & 1.12.4 & Gestione ciclo di vita Activity \\
+\texttt{constraintlayout} & 2.2.1 & Layout flessibili delle schermate \\
+\texttt{room-runtime} / \texttt{room-compiler} & 2.8.5 & Database locale SQLite (RF-08, RNF-07) \\
+\texttt{osmdroid-android} & 6.1.20 & Mappa OpenStreetMap e uso offline \\
+\texttt{junit} & 4.13.2 & Test unitari in \texttt{src/test} \\
+\texttt{androidx.test.ext:junit} & 1.3.0 & Runner per test strumentati \\
+\texttt{espresso-core} & 3.7.0 & Dipendenza test UI strumentati \\
+\end{longtblr}
+% DA VERIFICARE: scelta definitiva tra osmdroid e MapLibre (D1, Sezione 5)
+
+\subsection{Permessi e configurazione del manifest}
+
+Il file \texttt{codice/app/src/main/AndroidManifest.xml} dichiara i permessi di rete (\texttt{INTERNET}, \texttt{ACCESS\_NETWORK\_STATE}), posizione (\texttt{ACCESS\_FINE\_LOCATION}, \texttt{ACCESS\_COARSE\_LOCATION}), fotocamera (\texttt{CAMERA}) e microfono (\texttt{RECORD\_AUDIO}).
+
+Per gestire il rischio di dispositivi privi di sensori dedicati (R5 in D2), le cinque dichiarazioni \texttt{uses-feature} relative a GPS, fotocamera, microfono, bussola e accelerometro sono impostate con \texttt{android:required="false"}. L'applicazione rimane quindi installabile e utilizzabile anche con inserimento manuale dei dati.
+
+Il manifest registra sei Activity: \texttt{LoginActivity} (schermata iniziale con intent \texttt{MAIN}/\texttt{LAUNCHER} ed \texttt{exported="true"}), \texttt{MainActivity}, \texttt{GruppiActivity}, \texttt{ElencoSchedeActivity}, \texttt{SchedaActivity} e \texttt{MappaActivity}. Per \texttt{SchedaActivity}, \texttt{ElencoSchedeActivity} e \texttt{MappaActivity} è dichiarato l'attributo \texttt{configChanges} con i valori \texttt{orientation}, \texttt{screenSize}, \texttt{smallestScreenSize}, \texttt{screenLayout}, \texttt{keyboardHidden} e \texttt{uiMode}, così da evitare la ricreazione dell'Activity durante la rotazione dello schermo (D4, Sezione~3). È inoltre configurato un \texttt{FileProvider} con autorità \texttt{\$\{applicationId\}.fileprovider} e percorsi definiti in \texttt{res/xml/file\_paths.xml} per la condivisione sicura dei file fotografici acquisiti localmente.
+
+\subsection{Mappa dei package}
+
+I sorgenti principali in \texttt{codice/app/src/main/java/it/unive/ipaguri/} comprendono 79 classi ed enum Java, suddivisi in package che ricalcano l'architettura progettata nel D5.
+
+\begin{longtblr}[label=none, entry=none]{
+  width=\linewidth, rowhead=1,
+  colspec={X[2,l] X[1,c] X[4,l]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+Package & File & Classi principali e responsabilità \\
+(radice) & 1 & \texttt{MainActivity}: navigazione per ruolo e barra inferiore \\
+\texttt{auth} & 2 & \texttt{GestoreAuth}, \texttt{GestorePermessi}: sessione e accessi (RF-01..RF-04) \\
+\texttt{comunicazione} & 4 & \texttt{GestoreChat}, \texttt{GestoreSOS}, \texttt{ServerCentrale}, \texttt{ServerCentraleStub} \\
+\texttt{consultazione} & 3 & \texttt{GestoreConsultazione}, \texttt{GestoreReport}, \texttt{AssistenteLLMLocale} \\
+\texttt{data} & 20 & \texttt{AppDatabase}, \texttt{Convertitori}, \texttt{MemoriaLocale}, entità e DAO Room \\
+\texttt{model} & 32 & Classi di dominio ed enum (\texttt{StatoScheda}, \texttt{Ruolo}, \texttt{Modalita}, ecc.) \\
+\texttt{rilevamento} & 7 & \texttt{GestoreSchede}, \texttt{GestoreContenuti}, \texttt{GestoreMisure}, \texttt{SensoriDispositivo}, \texttt{RegistratoreAudio}, \texttt{ScattoFoto}, \texttt{ServizioMeteo} \\
+\texttt{sincronizzazione} & 2 & \texttt{CodaSincronizzazione}, \texttt{GestoreSincronizzazione} \\
+\texttt{ui} & 5 & \texttt{LoginActivity}, \texttt{GruppiActivity}, \texttt{ElencoSchedeActivity}, \texttt{SchedaActivity}, \texttt{MappaActivity} \\
+\texttt{uscite} & 3 & \texttt{GestoreUscite}, \texttt{GestoreGruppi}, \texttt{GestoreMateriali} \\
+\end{longtblr}

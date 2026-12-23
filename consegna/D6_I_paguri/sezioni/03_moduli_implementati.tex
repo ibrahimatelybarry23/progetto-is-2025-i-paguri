@@ -1,0 +1,51 @@
+\section{Moduli implementati e stato di avanzamento}
+
+In questa versione 1.0 i moduli seguono uno sviluppo incrementale: i flussi necessari alla raccolta offline, all'organizzazione delle uscite e al controllo locale dei permessi contengono logica funzionante, mentre i moduli dipendenti dal server centrale restano predisposti tramite interfacce e \emph{stub}.
+
+\subsection{Riepilogo per modulo}
+
+\begin{longtblr}[label=none, entry=none]{
+  width=\linewidth, rowhead=1,
+  colspec={X[2,l] X[1.4,l] X[3.6,l]},
+  cells={font=\small},
+  row{1}={bg=arancio, font=\small\bfseries},
+  hline{2-Z}={wd=0.5pt, fg=arancio}
+}
+Package / Classe & Stato & Copertura funzionale (RF / UC) \\
+\texttt{auth.GestoreAuth} & Implementato (con stub server) & Salva e verifica la sessione tramite \texttt{ServerCentrale} e \texttt{MemoriaLocale} (RF-01, UC01). \\
+\texttt{auth.GestorePermessi} & Parziale & Implementa \texttt{verificaPermessi(sezione)} per ruolo; \texttt{filtraPerPermessi} e \texttt{verificaPermessiModifica} restano stub; \texttt{verificaPermessoEsportazione} ritorna \texttt{true} con logica commentata (RF-02..RF-04, RF-30). \\
+\texttt{uscite.GestoreUscite} & Implementato & Creazione uscita, tracciamento itinerario e stop, assegnazione stop ai gruppi, impostazioni GPS/mappa e pubblicazione tramite \texttt{ServerCentraleStub} con accodamento offline (RF-05, RF-15, UC03). \\
+\texttt{uscite.GestoreGruppi} & Implementato (1 TODO) & Gestione gruppi e membri su database locale tramite \texttt{GruppoDAO}. \\
+\texttt{rilevamento.GestoreSchede} & Implementato (no sync auto) & Creazione rilevamento, scelta disciplina, metadati precompilati, compilazione, validazione, salvataggio bozza, modifica con versionamento e ricerca (RF-06, RF-08, RF-09, RF-11..RF-13, UC05, UC10). \\
+\texttt{rilevamento.SensoriDispositivo} & Implementato & Lettura posizione via \texttt{LocationManager} (\texttt{GPS\_PROVIDER} con ripiego su \texttt{NETWORK\_PROVIDER}) e controllo permessi a runtime (RF-16, UC06). \\
+\texttt{rilevamento.RegistratoreAudio} & Implementato & Registrazione locale in formato \texttt{.m4a} (\texttt{MediaRecorder}) e riproduzione offline (\texttt{MediaPlayer}) (RF-22, UC08). \\
+\texttt{rilevamento.ScattoFoto} & Implementato & Preparazione file \texttt{.jpg} tramite \texttt{FileProvider}, associazione metadati e rimozione del file se lo scatto viene annullato (RF-21, UC08). \\
+\texttt{sincronizzazione.CodaSincronizzazione} & Implementato & Inserimento in coda locale su \texttt{ElementoCodaSincronizzazioneDao} con rifiuto di elementi nulli (RF-10). \\
+\texttt{comunicazione.*} & Stub & \texttt{GestoreChat}, \texttt{GestoreSOS} e \texttt{ServerCentraleStub} espongono solo firme e comportamenti segnaposto (RF-28..RF-32). \\
+\texttt{consultazione.*} & Stub & \texttt{GestoreConsultazione}, \texttt{GestoreReport} e l'interfaccia \texttt{AssistenteLLMLocale} non contengono ancora logica. \\
+\texttt{rilevamento.GestoreContenuti}, \texttt{GestoreMisure}, \texttt{ServizioMeteo} & Stub & Predisposti secondo il D5 per l'integrazione futura (RF-18..RF-20). \\
+\texttt{sincronizzazione.GestoreSincronizzazione} & Stub & Da collegare al worker in background e al client di rete (RF-10, UC12). \\
+\texttt{uscite.GestoreMateriali} & Stub & Gestione materiali didattici e liste tassonomiche (RF-25). \\
+\end{longtblr}
+
+\subsection{Autenticazione e permessi}
+
+\texttt{GestoreAuth} riceve il contesto Android e un'istanza di \texttt{ServerCentrale}. Il metodo \texttt{faiLogin(email, pw)} delega il controllo a \texttt{verificaCredenziali} e, se ottiene un \texttt{RisultatoLogin} valido, salva la sessione in \texttt{MemoriaLocale}. Al momento \texttt{LoginActivity} istanzia \texttt{ServerCentraleStub}, che simula l'assenza di connessione al server centrale; per consentire l'esplorazione dell'app durante lo sviluppo, la schermata mantiene due pulsanti dedicati all'accesso rapido come studente o docente.
+
+\texttt{GestorePermessi} riceve il ruolo e l'identificativo utente, rifiutando valori di ruolo nulli con \texttt{IllegalArgumentException}. Il metodo \texttt{verificaPermessi(sezione)} autorizza la sezione \texttt{rilevamento} al solo ruolo \texttt{STUDENTE}, la sezione \texttt{uscite} al solo ruolo \texttt{DOCENTE} e le sezioni condivise (\texttt{consultazione}, \texttt{mappa}, \texttt{comunicazione}) a entrambi i ruoli.
+
+\subsection{Gestione di uscite, itinerari e gruppi}
+
+\texttt{GestoreUscite} utilizza \texttt{UsciteDAO}, \texttt{GruppoDAO}, \texttt{ElementoCodaSincronizzazioneDao} e \texttt{ServerCentrale}. Consente di creare una nuova uscita verificando presenza di data e area non vuota, associare itinerario e stop ordinati progressivamente, assegnare gli stop ai soli gruppi esistenti nel database locale e salvare le impostazioni di mappa e limitazioni GPS. Se il server centrale non è raggiungibile al momento della pubblicazione, l'uscita resta non pubblicata in locale e viene inserita nella coda di sincronizzazione con tipo \texttt{uscita} (UC03, flusso alternativo 8a).
+
+\subsection{Schede di rilevamento e versionamento}
+
+\texttt{GestoreSchede} gestisce una scheda corrente alla volta attraverso \texttt{SchedaRilevamentoDao} e \texttt{VersioneSchedaDao}. Le quattro discipline ammesse sono definite nella costante \texttt{DISCIPLINE}: \texttt{botanica}, \texttt{biologia}, \texttt{geologia} e \texttt{chimica} (RF-06). I metodi pubblici della classe sono dichiarati \texttt{synchronized} per evitare accessi concorrenti sulla scheda corrente tra il thread principale dell'interfaccia e il thread esecutore dedicato alle operazioni sul database.
+
+La gestione degli stati utilizza l'enum \texttt{StatoScheda} (\texttt{BOZZA}, \texttt{IN\_COMPILAZIONE}, \texttt{IN\_ATTESA\_DI\_SINCRONIZZAZIONE}, \texttt{SINCRONIZZATA}, \texttt{IN\_MODIFICA}), coerente con il diagramma di stato del D5. Nei metodi di salvataggio su database (\texttt{salvaComeBozza} e \texttt{salva}), lo stato precedente viene ripristinato se la scrittura sul DAO lancia un'eccezione a runtime, così da permettere all'utente di ritentare l'operazione senza perdere i dati (RNF-07). La modifica di una scheda salva la nuova versione in \texttt{VersioneSchedaDao} mantenendo lo storico con numero progressivo, autore, data e valori dei campi (RF-12, UC10). L'accodamento automatico verso \texttt{CodaSincronizzazione} al termine del salvataggio è segnalato da un \texttt{TODO} da completare nella versione 1.1.
+
+\subsection{Raccolta dati sul campo}
+
+Il package \texttt{model} include controlli di validità sui tipi principali usati in campo: \texttt{Coordinate} verifica gli intervalli geografici latitudine $[-90, 90]$ e longitudine $[-180, 180]$, esclude valori \texttt{NaN} e infiniti e gestisce sia il punto sia la virgola come separatore decimale; \texttt{PuntoGeografico} genera automaticamente un identificativo UUID sul client e fornisce conversioni bidirezionali verso \texttt{PuntoGeograficoEntity}; \texttt{NotaTestuale}, \texttt{NotaVocale}, \texttt{Foto} e \texttt{Annotazione} rifiutano testi vuoti o costituiti da soli spazi e conservano metadati temporali e durata audio in millisecondi.
+
+In \texttt{rilevamento}, \texttt{SensoriDispositivo} acquisisce la posizione in modo asincrono e restituisce \texttt{null} in assenza di permessi o segnale, permettendo il passaggio immediato all'inserimento manuale. \texttt{RegistratoreAudio} salva file audio \texttt{.m4a} nella memoria privata dell'app e ne gestisce la riproduzione offline. \texttt{ScattoFoto} prepara i file immagine \texttt{.jpg} tramite \texttt{FileProvider} ed elimina il file temporaneo se lo scatto viene scartato dall'utente.
